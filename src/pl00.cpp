@@ -268,7 +268,7 @@ bool pl00::isClip() const {
 int pl00::Initialize() {
     cPlBase::Initialize();
 
-    const SCR_HEADER *model = (const SCR_HEADER *)SearchData(m_pData, "MD", 0);
+    const SCR_HEADER *pModel = (const SCR_HEADER *)SearchData(m_pData, "MD", 0);
     bool isT3L;
     u32 tex = (u32)SearchData(m_pData, "TM3", 0);
     if (tex) {
@@ -282,7 +282,7 @@ int pl00::Initialize() {
             isT3L = false;
         }
     }
-    setupModel(model, tex, false, isT3L);
+    setupModel(pModel, tex, false, isT3L);
 
     Sys.m_pPlayer = this;
     m_TransFlag |= TRANS_LIGHT;
@@ -296,15 +296,15 @@ int pl00::Initialize() {
     }
     setRotationOrder(4);
     KageInit(m_Kage, HUMAN_SHADOWLIST);
-    cParts *parts = getParts(MAN_CAMERA_EYE);
-    if (parts) {
-        parts->m_PartsFlag |= 0x100000;
-        parts->m_PartsFlag |= 0x1000000;
+    cParts *pParts = getParts(MAN_CAMERA_EYE);
+    if (pParts) {
+        pParts->m_PartsFlag |= 0x100000;
+        pParts->m_PartsFlag |= 0x1000000;
     }
-    parts = getParts(MAN_CAMERA_TARGET);
-    if (parts) {
-        parts->m_PartsFlag |= 0x100000;
-        parts->m_PartsFlag |= 0x2000000;
+    pParts = getParts(MAN_CAMERA_TARGET);
+    if (pParts) {
+        pParts->m_PartsFlag |= 0x100000;
+        pParts->m_PartsFlag |= 0x2000000;
     }
 
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
@@ -365,13 +365,13 @@ int pl00::Initialize() {
     m_pMeshHandL[2] = getMeshPtr("LH_02");
     m_pMeshHandL[3] = getMeshPtr("LH_03");
 
-    MESH *mesh;
+    MESH *pMesh;
     switch (CoreSave.getCostumeNo()) {
     default:
     case 0:
-        mesh = getMeshPtr("cort");
-        if (mesh) {
-            mesh->m_Flag2 |= MESH::TEX_KEEP;
+        pMesh = getMeshPtr("cort");
+        if (pMesh) {
+            pMesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
             m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
@@ -390,9 +390,9 @@ int pl00::Initialize() {
     case 3:
         break;
     case 2:
-        mesh = getMeshPtr("L_arm");
-        if (mesh) {
-            mesh->m_Flag2 |= MESH::TEX_KEEP;
+        pMesh = getMeshPtr("L_arm");
+        if (pMesh) {
+            pMesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
             m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
@@ -409,9 +409,9 @@ int pl00::Initialize() {
         break;
     case 4:
     case 6:
-        mesh = getMeshPtr("GHA_01");
-        if (mesh) {
-            mesh->m_Flag2 |= MESH::TEX_KEEP;
+        pMesh = getMeshPtr("GHA_01");
+        if (pMesh) {
+            pMesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
             m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
@@ -425,20 +425,20 @@ int pl00::Initialize() {
         if (m_pMeshHandL[3]) {
             m_pMeshHandL[3]->m_Flag2 |= 0x40000000;
         }
-        mesh = getMeshPtr("ZglabR");
-        if (mesh) {
-            mesh->m_Flag |= 1;
+        pMesh = getMeshPtr("ZglabR");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
         }
         break;
     case 5:
     case 7:
-        mesh = getMeshPtr("ZglabR");
-        if (mesh) {
-            mesh->m_Flag |= 1;
+        pMesh = getMeshPtr("ZglabR");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
         }
-        mesh = getMeshPtr("ZglabL");
-        if (mesh) {
-            mesh->m_Flag |= 1;
+        pMesh = getMeshPtr("ZglabL");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
         }
         break;
     }
@@ -726,8 +726,8 @@ void pl00::Move() {
     }
     if (isWall) {
         cVec hit;
-        AK_HIT_INFO *info;
-        if (ChkCollScrWall(*this, 0.4f, &hit, m_PlFlag & PLFLAG_NO_GROUND ? 0x224 : 0x200, &info, 0, 0)) {
+        AK_HIT_INFO *pInfo;
+        if (ChkCollScrWall(*this, 0.4f, &hit, m_PlFlag & PLFLAG_NO_GROUND ? 0x224 : 0x200, &pInfo, 0, 0)) {
             m_pPos->x = hit.x;
             m_pPos->z = hit.z;
         }
@@ -739,10 +739,10 @@ void pl00::Move() {
     if (!(m_PlFlag & PLFLAG_NO_GROUND)) {
         f32 y = m_pPos->y;
         cVec hit;
-        AK_HIT_INFO *info;
-        if (ChkCollScrGround(*this, 20.0f, &hit, &m_GroundNormal, &info)) {
+        AK_HIT_INFO *pInfo;
+        if (ChkCollScrGround(*this, 20.0f, &hit, &m_GroundNormal, &pInfo)) {
             y = hit.y;
-            m_FloorAttr = info->m_Material;
+            m_FloorAttr = pInfo->m_Material;
         } else {
             m_GroundNormal.x = 0.0f;
             m_GroundNormal.y = 1.0f;
@@ -818,7 +818,7 @@ void pl00::checkDamage() {
         return;
     }
     if (m_pDmgTake && flagTest(m_pDmgTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
-        cGameObj *em = m_pDmgTake->m_pHitObj;
+        cGameObj *pEm = m_pDmgTake->m_pHitObj;
         m_DodgeTime = 0;
         int damage = m_pDmgTake->m_Damage;
         m_DownDamage = 0;
@@ -861,18 +861,18 @@ void pl00::checkDamage() {
         }
         int blk = m_pDmgTake->m_SeBlk;
         s16 no = m_pDmgTake->m_SeNo;
-        cGameObj *obj = m_pDmgTake->m_pHitObj;
+        cGameObj *pObj = m_pDmgTake->m_pHitObj;
         if (~blk) {
-            Snd.SeCall((eSeBlk)blk, no, *this, obj, 0, 0, 0);
+            Snd.SeCall((eSeBlk)blk, no, *this, pObj, 0, 0, 0);
         } else {
             Snd.SeCall(SE_BLK_CORE, 110, *this, 0, 0, 0, 0);
         }
-        cGameObj *hitObj = m_pDmgTake->m_pHitObj;
+        cGameObj *pHitObj = m_pDmgTake->m_pHitObj;
         switch (m_pDmgTake->getDamageNo()) {
         case DAMAGE_NO_PL_HEAVY_BLADE:
         case DAMAGE_NO_PL_DOWN_BLADE:
-            if (hitObj && strcmp("cEm00", hitObj->m_pClassName) == 0) {
-                cOmWeapon *pWeapon = ((cEm00 *)hitObj)->m_pHandWeapon;
+            if (pHitObj && strcmp("cEm00", pHitObj->m_pClassName) == 0) {
+                cOmWeapon *pWeapon = ((cEm00 *)pHitObj)->m_pHandWeapon;
                 if (pWeapon && (pWeapon->m_Id == OBJ_ID_OM63 || pWeapon->m_Id == OBJ_ID_OMB7)) {
                     Snd.SeCall(SE_BLK_CORE, 311, *this, 0, 0, 0, 0);
                 }
@@ -886,9 +886,9 @@ void pl00::checkDamage() {
         }
         switch (m_pDmgTake->getDamageNo()) {
         default: {
-            cParts *parts = getParts(MAN_HEAD);
-            if (parts) {
-                SetEffectPos(eEffDataType_Core, eEffId_3, 0, *parts->m_pPos, 1.0f, -1);
+            cParts *pParts = getParts(MAN_HEAD);
+            if (pParts) {
+                SetEffectPos(eEffDataType_Core, eEffId_3, 0, *pParts->m_pPos, 1.0f, -1);
             }
             break;
         }
@@ -899,26 +899,26 @@ void pl00::checkDamage() {
             break;
         case 0x4A:
             SetEffect(eEffDataType_Em00, eEffId_2A, 0, 0, -1, EFF_OWNER_SAME);
-            if (em) {
-                Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x1F, *this, obj, 0, 0, 0);
+            if (pEm) {
+                Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, *this, pObj, 0, 0, 0);
             }
             break;
         case 0x4B:
             SetEffect(eEffDataType_Em50, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
-            if (em) {
-                Snd.SeCall(SE_BLK_EM, 54, *this, obj, 0, 0, 0);
+            if (pEm) {
+                Snd.SeCall(SE_BLK_EM, 54, *this, pObj, 0, 0, 0);
             }
             break;
         case 0x4C:
             SetEffect(eEffDataType_Em0b, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
-            if (em) {
-                Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x1F, *this, obj, 0, 0, 0);
+            if (pEm) {
+                Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, *this, pObj, 0, 0, 0);
             }
             break;
         case 0x4D:
             SetEffect(eEffDataType_Em65, eEffId_4, 0, 0, -1, EFF_OWNER_SAME);
-            if (em) {
-                Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x25, *this, obj, 0, 0, 0);
+            if (pEm) {
+                Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x25, *this, pObj, 0, 0, 0);
             }
             break;
         }
@@ -1579,22 +1579,22 @@ void pl00::moveAttack() {
 }
 
 int pl00::isAttackHit(int any) {
-    cGameObj *obj;
-    obj = m_DmgGive[0].m_pGive->m_pHitObj;
-    if (obj) {
+    cGameObj *pObj;
+    pObj = m_DmgGive[0].m_pGive->m_pHitObj;
+    if (pObj) {
         if (any) {
             return 1;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA2) {
+        if (pObj->m_EmKind == OBJ_ID_EMA2) {
             return 0;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA5) {
+        if (pObj->m_EmKind == OBJ_ID_EMA5) {
             return 0;
         }
-        if (isIdInRange(obj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+        if (isIdInRange(pObj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
             return 1;
         }
-        switch (obj->m_Id) {
+        switch (pObj->m_Id) {
         case OBJ_ID_OM1F:
         case OBJ_ID_OM59:
         case OBJ_ID_OM5A:
@@ -1604,21 +1604,21 @@ int pl00::isAttackHit(int any) {
             return 1;
         }
     }
-    obj = m_DmgGive[1].m_pGive->m_pHitObj;
-    if (obj) {
+    pObj = m_DmgGive[1].m_pGive->m_pHitObj;
+    if (pObj) {
         if (any) {
             return 1;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA2) {
+        if (pObj->m_EmKind == OBJ_ID_EMA2) {
             return 0;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA5) {
+        if (pObj->m_EmKind == OBJ_ID_EMA5) {
             return 0;
         }
-        if (isIdInRange(obj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+        if (isIdInRange(pObj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
             return 1;
         }
-        switch (obj->m_Id) {
+        switch (pObj->m_Id) {
         case OBJ_ID_OM1F:
         case OBJ_ID_OM59:
         case OBJ_ID_OM5A:
@@ -1628,21 +1628,21 @@ int pl00::isAttackHit(int any) {
             return 1;
         }
     }
-    obj = m_DmgGive[2].m_pGive->m_pHitObj;
-    if (obj) {
+    pObj = m_DmgGive[2].m_pGive->m_pHitObj;
+    if (pObj) {
         if (any) {
             return 1;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA2) {
+        if (pObj->m_EmKind == OBJ_ID_EMA2) {
             return 0;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA5) {
+        if (pObj->m_EmKind == OBJ_ID_EMA5) {
             return 0;
         }
-        if (isIdInRange(obj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+        if (isIdInRange(pObj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
             return 1;
         }
-        switch (obj->m_Id) {
+        switch (pObj->m_Id) {
         case OBJ_ID_OM1F:
         case OBJ_ID_OM59:
         case OBJ_ID_OM5A:
@@ -1652,21 +1652,21 @@ int pl00::isAttackHit(int any) {
             return 1;
         }
     }
-    obj = m_DmgGive[3].m_pGive->m_pHitObj;
-    if (obj) {
+    pObj = m_DmgGive[3].m_pGive->m_pHitObj;
+    if (pObj) {
         if (any) {
             return 1;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA2) {
+        if (pObj->m_EmKind == OBJ_ID_EMA2) {
             return 0;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA5) {
+        if (pObj->m_EmKind == OBJ_ID_EMA5) {
             return 0;
         }
-        if (isIdInRange(obj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+        if (isIdInRange(pObj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
             return 1;
         }
-        switch (obj->m_Id) {
+        switch (pObj->m_Id) {
         case OBJ_ID_OM1F:
         case OBJ_ID_OM59:
         case OBJ_ID_OM5A:
@@ -1676,21 +1676,21 @@ int pl00::isAttackHit(int any) {
             return 1;
         }
     }
-    obj = m_DmgGive[4].m_pGive->m_pHitObj;
-    if (obj) {
+    pObj = m_DmgGive[4].m_pGive->m_pHitObj;
+    if (pObj) {
         if (any) {
             return 1;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA2) {
+        if (pObj->m_EmKind == OBJ_ID_EMA2) {
             return 0;
         }
-        if (obj->m_EmKind == OBJ_ID_EMA5) {
+        if (pObj->m_EmKind == OBJ_ID_EMA5) {
             return 0;
         }
-        if (isIdInRange(obj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+        if (isIdInRange(pObj->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
             return 1;
         }
-        switch (obj->m_Id) {
+        switch (pObj->m_Id) {
         case OBJ_ID_OM1F:
         case OBJ_ID_OM59:
         case OBJ_ID_OM5A:
@@ -6181,7 +6181,7 @@ void pl00::R1_mashBlow() {
 }
 
 void pl00::R1_catched29() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -6193,8 +6193,8 @@ void pl00::R1_catched29() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(((1.0f / em->m_Scale.x) * -0.5842f), 0.0f, (1.0f / em->m_Scale.z) * 0.1376f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x38, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(((1.0f / pEm->m_Scale.x) * -0.5842f), 0.0f, (1.0f / pEm->m_Scale.z) * 0.1376f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x38, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         if (m_Hp <= 0) {
             m_Hp = 1;
@@ -6203,9 +6203,9 @@ void pl00::R1_catched29() {
         m_Rno2++;
     case 1:
         setPartsCam();
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             clearMotionCam(0, 0);
@@ -6218,7 +6218,7 @@ void pl00::R1_catched29() {
 }
 
 void pl00::R1_catched30() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -6230,15 +6230,15 @@ void pl00::R1_catched30() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.3293f, 0.0f, 1.6646f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x39, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.3293f, 0.0f, 1.6646f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x39, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -6253,7 +6253,7 @@ void pl00::R1_catched30() {
 
 void pl00::R1_catched31() {
     int wait;
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -6265,15 +6265,15 @@ void pl00::R1_catched31() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.1818f, 0.0f, 1.1786f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x3A, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.1818f, 0.0f, 1.1786f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x3A, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_SeTimer = 1;
         m_Rno2++;
     case 1:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -6283,8 +6283,8 @@ void pl00::R1_catched31() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        setCatchPos(em, cVec(-0.2336f, 0.0f, 1.2152f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x3B, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.2336f, 0.0f, 1.2152f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x3B, 0.0f, 0.0f);
         m_StateTimer = 90;
         m_WorkI[0] = 0;
         m_Rno2++;
@@ -6292,8 +6292,8 @@ void pl00::R1_catched31() {
         m_WorkI[2] = 0;
     case 3:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (m_StateTimer) {
             m_StateTimer--;
@@ -6374,12 +6374,12 @@ void pl00::R1_catched31() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        setCatchPos(em, cVec(-0.2542f, 0.0f, 1.1687f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x3C, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.2542f, 0.0f, 1.1687f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x3C, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 5:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
             *m_pPos += m_FramePosDiff;
         }
@@ -6404,7 +6404,7 @@ void pl00::R1_catched31() {
 }
 
 void pl00::R1_catched32() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -6416,8 +6416,8 @@ void pl00::R1_catched32() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.5191f, 0.0f, 0.0427f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x3D, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.5191f, 0.0f, 0.0427f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x3D, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         if (m_Hp <= 0) {
             m_Hp = 1;
@@ -6426,9 +6426,9 @@ void pl00::R1_catched32() {
         m_Rno2++;
     case 1:
         setPartsCam();
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             clearMotionCam(0, 0);
@@ -6442,7 +6442,7 @@ void pl00::R1_catched32() {
 
 void pl00::R1_catched33() {
     int wait;
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -6454,14 +6454,14 @@ void pl00::R1_catched33() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(0.3382f, 0.0f, -0.3403f), 0, PI);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x3E, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.3382f, 0.0f, -0.3403f), 0, PI);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x3E, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_Rno2++;
     case 1:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -6471,7 +6471,7 @@ void pl00::R1_catched33() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x3F, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x3F, 0.0f, 0.0f);
         m_StateTimer = 90;
         m_WorkI[0] = 0;
         m_Rno2++;
@@ -6479,8 +6479,8 @@ void pl00::R1_catched33() {
         m_WorkI[2] = 0;
     case 3:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (m_StateTimer) {
             m_StateTimer--;
@@ -6561,11 +6561,11 @@ void pl00::R1_catched33() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x41, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x41, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 5:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
             *m_pPos += m_FramePosDiff;
         }
@@ -6578,11 +6578,11 @@ void pl00::R1_catched33() {
         addNullSpeed(1.0f);
         break;
     case 6:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x40, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x40, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 7:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
             *m_pPos += m_FramePosDiff;
         }
@@ -6599,7 +6599,7 @@ void pl00::R1_catched33() {
 
 void pl00::R1_catched34() {
     int wait;
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -6611,15 +6611,15 @@ void pl00::R1_catched34() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(0.303f, 0.0f, 0.5846f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x42, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.303f, 0.0f, 0.5846f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x42, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_SeTimer = 1;
         m_Rno2++;
     case 1:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -6629,7 +6629,7 @@ void pl00::R1_catched34() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x43, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x43, 0.0f, 0.0f);
         m_StateTimer = 90;
         m_WorkI[0] = 0;
         m_Rno2++;
@@ -6637,8 +6637,8 @@ void pl00::R1_catched34() {
         m_WorkI[2] = 0;
     case 3:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (m_StateTimer) {
             m_StateTimer--;
@@ -6719,7 +6719,7 @@ void pl00::R1_catched34() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x44, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x44, 0.0f, 0.0f);
         m_Rno2++;
     case 5:
         setPartsCam();
@@ -6744,7 +6744,7 @@ void pl00::R1_catched34() {
 
 void pl00::R1_catched35() {
     int wait;
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -6756,15 +6756,15 @@ void pl00::R1_catched35() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(0.005f, 0.0f, 1.5413f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x45, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.005f, 0.0f, 1.5413f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x45, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_SeTimer = 1;
         m_Rno2++;
     case 1:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -6774,8 +6774,8 @@ void pl00::R1_catched35() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        setCatchPos(em, cVec(-0.051f, 0.0f, 0.1946f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x46, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.051f, 0.0f, 0.1946f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x46, 0.0f, 0.0f);
         m_StateTimer = 90;
         m_WorkI[0] = 0;
         m_Rno2++;
@@ -6783,8 +6783,8 @@ void pl00::R1_catched35() {
         m_WorkI[2] = 0;
     case 3:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (m_StateTimer) {
             m_StateTimer--;
@@ -6860,7 +6860,7 @@ void pl00::R1_catched35() {
         setPartsCam();
         if (moveMotion(this) && m_StateTimer <= 0) {
             m_Rno2 = 4;
-            if (em && em->m_Hp <= 30) {
+            if (pEm && pEm->m_Hp <= 30) {
                 m_Rno2 = 6;
             }
         }
@@ -6868,12 +6868,12 @@ void pl00::R1_catched35() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        setCatchPos(em, cVec(-0.051f, 0.0f, 0.2174f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x47, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.051f, 0.0f, 0.2174f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x47, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 5:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
             *m_pPos += m_FramePosDiff;
         }
@@ -6886,12 +6886,12 @@ void pl00::R1_catched35() {
         addNullSpeed(1.0f);
         break;
     case 6:
-        setCatchPos(em, cVec(-0.051f, 0.0f, 0.2174f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x48, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.051f, 0.0f, 0.2174f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x48, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 7:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
             *m_pPos += m_FramePosDiff;
         }
@@ -6908,7 +6908,7 @@ void pl00::R1_catched35() {
 
 void pl00::R1_catched36() {
     int wait;
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
     cMatrix mtx;
     cVec pos;
     cVec ofs;
@@ -6938,23 +6938,23 @@ void pl00::R1_catched36() {
             pos.z = -20.0f;
             break;
         }
-        *em->m_pPos = pos;
+        *pEm->m_pPos = pos;
         MtxInitRotY(mtx, m_Rot.y);
         ofs.x = 1.8033f;
         ofs.y = 0.0f;
         ofs.z = -4.3902f;
         ofs *= mtx;
-        *m_pPos = *em->m_pPos + ofs;
-        em->m_Rot.y = m_Rot.y + PI;
-        em->m_Rot.y = Adjust_theta(em->m_Rot.y);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x49, 0.0f, 0.0f);
+        *m_pPos = *pEm->m_pPos + ofs;
+        pEm->m_Rot.y = m_Rot.y + PI;
+        pEm->m_Rot.y = Adjust_theta(pEm->m_Rot.y);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x49, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_SeTimer = 1;
         m_Rno2++;
     case 1:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -6964,7 +6964,7 @@ void pl00::R1_catched36() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x4A, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x4A, 0.0f, 0.0f);
         m_StateTimer = 90;
         m_WorkI[0] = 0;
         m_Rno2++;
@@ -6972,8 +6972,8 @@ void pl00::R1_catched36() {
         m_WorkI[2] = 0;
     case 3:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (m_StateTimer) {
             m_StateTimer--;
@@ -7056,11 +7056,11 @@ void pl00::R1_catched36() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x4B, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x4B, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 5:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
             *m_pPos += m_FramePosDiff;
         }
@@ -7077,7 +7077,7 @@ void pl00::R1_catched36() {
 
 void pl00::R1_catched37() {
     int wait;
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -7089,15 +7089,15 @@ void pl00::R1_catched37() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(0.0085f, 0.0f, 3.0808f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x4C, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.0085f, 0.0f, 3.0808f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x4C, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_SeTimer = 1;
         m_Rno2++;
     case 1:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -7107,7 +7107,7 @@ void pl00::R1_catched37() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x4D, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x4D, 0.0f, 0.0f);
         m_StateTimer = 90;
         m_WorkI[0] = 0;
         m_Rno2++;
@@ -7115,8 +7115,8 @@ void pl00::R1_catched37() {
         m_WorkI[2] = 0;
     case 3:
         setMashActBtn();
-        if (em) {
-            *m_pPos += em->m_FramePosDiff;
+        if (pEm) {
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (m_StateTimer) {
             m_StateTimer--;
@@ -7199,11 +7199,11 @@ void pl00::R1_catched37() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x4E, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x4E, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 5:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
             *m_pPos += m_FramePosDiff;
         }
@@ -7220,7 +7220,7 @@ void pl00::R1_catched37() {
 
 void pl00::R1_catched38() {
     int wait;
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -7235,18 +7235,18 @@ void pl00::R1_catched38() {
         m_ComboCnt = 0;
         m_ComboNo = 0;
         clearTarget();
-        if (em) {
+        if (pEm) {
             cVec pos;
             pos.x = -0.01001f;
             pos.y = 0.0f;
             pos.z = 0.86998f;
-            sceVu0ApplyMatrix(pos, em->m_Mtx, pos);
+            sceVu0ApplyMatrix(pos, pEm->m_Mtx, pos);
             m_pPos->x = pos.x;
             m_pPos->z = pos.z;
-            m_Rot.y = em->m_Rot.y + PI;
+            m_Rot.y = pEm->m_Rot.y + PI;
             m_Rot.y = Adjust_theta(m_Rot.y);
         }
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x4F, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x4F, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_SeTimer = 1;
         m_Rno2++;
@@ -7259,7 +7259,7 @@ void pl00::R1_catched38() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x50, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x50, 0.0f, 0.0f);
         m_StateTimer = 90;
         m_WorkI[0] = 0;
         m_Rno2++;
@@ -7348,7 +7348,7 @@ void pl00::R1_catched38() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x51, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x51, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 5:
@@ -7364,7 +7364,7 @@ void pl00::R1_catched38() {
 }
 
 void pl00::R1_catched39() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -7376,18 +7376,18 @@ void pl00::R1_catched39() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        if (em) {
+        if (pEm) {
             cVec pos;
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.99630004f;
-            sceVu0ApplyMatrix(pos, em->m_Mtx, pos);
+            sceVu0ApplyMatrix(pos, pEm->m_Mtx, pos);
             m_pPos->x = pos.x;
             m_pPos->z = pos.z;
-            m_Rot.y = em->m_Rot.y + PI;
+            m_Rot.y = pEm->m_Rot.y + PI;
             m_Rot.y = Adjust_theta(m_Rot.y);
         }
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x52, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x52, 0.0f, 0.0f);
         m_ComboCnt = 0;
         m_ComboNo = 0;
         clearTarget();
@@ -7414,7 +7414,7 @@ void pl00::R1_catched39() {
 }
 
 void pl00::R1_catchWeak() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_ModelFlag |= MODEL_CLIP_OFF;
     m_MutekiTime = 5.0f;
@@ -7429,8 +7429,8 @@ void pl00::R1_catchWeak() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(0.0f, 0.0f, 1.8f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0x53, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.0f, 0.0f, 1.8f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0x53, 0.0f, 0.0f);
         m_ComboCnt = 0;
         m_ComboNo = 0;
         clearTarget();
@@ -7998,7 +7998,7 @@ void pl00::R1_fall() {
 }
 
 void pl00::R1_catched00() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8007,17 +8007,17 @@ void pl00::R1_catched00() {
     switch (m_Rno2) {
     case 0:
         Snd.SeCall(SE_BLK_CORE, 207, *this, 0, 0, 0, 0);
-        setCatchPos(em, cVec(-0.167f, 0.0f, 1.0176f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)0, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.167f, 0.0f, 1.0176f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)0, 0.0f, 0.0f);
         dropWeapon();
         dropThrowObj();
         m_WorkI[0] = 30;
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8027,7 +8027,7 @@ void pl00::R1_catched00() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)1, 3.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)1, 3.0f, 0.0f);
         m_WorkI[0] = 25;
         m_Rno2++;
     case 3:
@@ -8046,8 +8046,8 @@ void pl00::R1_catched00() {
             m_WorkI[0]--;
             if (m_WorkI[0] == 0) {
                 CoreSave.addGameLevelPoint(-320);
-                if (em) {
-                    addDamage(em->m_AttackRate * 30.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 30.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -8064,7 +8064,7 @@ void pl00::R1_catched00() {
         break;
     case 4:
         CoreSave.addGameLevelPoint(100);
-        em->GetPlMotion((EM00_PLMOT_TYPE)2, 3.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)2, 3.0f, 0.0f);
         m_Rno2++;
     case 5:
         setPartsCam();
@@ -8083,7 +8083,7 @@ void pl00::R1_catched00() {
 }
 
 void pl00::R1_catched01() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8092,17 +8092,17 @@ void pl00::R1_catched01() {
     switch (m_Rno2) {
     case 0:
         Snd.SeCall(SE_BLK_CORE, 207, *this, 0, 0, 0, 0);
-        setCatchPos(em, cVec(-0.0437f, 0.0f, 1.227f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)3, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.0437f, 0.0f, 1.227f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)3, 0.0f, 0.0f);
         dropWeapon();
         dropThrowObj();
         m_WorkI[0] = 30;
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8112,7 +8112,7 @@ void pl00::R1_catched01() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)4, 3.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)4, 3.0f, 0.0f);
         m_WorkI[0] = 5;
         m_Rno2++;
     case 3:
@@ -8131,8 +8131,8 @@ void pl00::R1_catched01() {
             m_WorkI[0]--;
             if (m_WorkI[0] == 0) {
                 CoreSave.addGameLevelPoint(-320);
-                if (em) {
-                    addDamage(em->m_AttackRate * 50.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 50.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -8149,7 +8149,7 @@ void pl00::R1_catched01() {
         break;
     case 4:
         CoreSave.addGameLevelPoint(100);
-        em->GetPlMotion((EM00_PLMOT_TYPE)5, 3.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)5, 3.0f, 0.0f);
         m_Rno2++;
     case 5:
         setPartsCam();
@@ -8168,7 +8168,7 @@ void pl00::R1_catched01() {
 }
 
 void pl00::R1_catched02() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8176,17 +8176,17 @@ void pl00::R1_catched02() {
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
     case 0:
-        setCatchPos(em, cVec(-0.5068f, 0.0f, 0.1395f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)6, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.5068f, 0.0f, 0.1395f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)6, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         dropWeapon();
         dropThrowObj();
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8201,9 +8201,9 @@ void pl00::R1_catched02() {
         addNullSpeed(1.0f);
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
-            if (em->m_EmKind != OBJ_ID_EM3B) {
-                if (em) {
-                    addDamage(em->m_AttackRate * 50.0f);
+            if (pEm->m_EmKind != OBJ_ID_EM3B) {
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 50.0f);
                 }
                 CoreSave.addGameLevelPoint(-320);
             }
@@ -8223,7 +8223,7 @@ void pl00::R1_catched02() {
 }
 
 void pl00::R1_catched03() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8231,17 +8231,17 @@ void pl00::R1_catched03() {
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
     case 0:
-        setCatchPos(em, cVec(-0.0746f, 0.0f, 0.6372f), 0, 0.0f);
+        setCatchPos(pEm, cVec(-0.0746f, 0.0f, 0.6372f), 0, 0.0f);
         dropWeapon();
         dropThrowObj();
-        em->GetPlMotion((EM00_PLMOT_TYPE)7, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)7, 0.0f, 0.0f);
         m_StateCount = 15;
         CoreSave.addGameLevelPoint(-320);
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8251,8 +8251,8 @@ void pl00::R1_catched03() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        setCatchPos(em, cVec(-0.0746f, 0.0f, 0.6372f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)8, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.0746f, 0.0f, 0.6372f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)8, 0.0f, 0.0f);
         m_WorkI[0] = 5;
         m_Rno2++;
     case 3:
@@ -8263,8 +8263,8 @@ void pl00::R1_catched03() {
         if (m_WorkI[0]) {
             m_WorkI[0]--;
             if (m_WorkI[0] == 0) {
-                if (em) {
-                    addDamage(em->m_AttackRate * 10.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 10.0f);
                 }
                 setVib(0);
             }
@@ -8273,7 +8273,7 @@ void pl00::R1_catched03() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        em->GetPlMotion((EM00_PLMOT_TYPE)9, 3.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)9, 3.0f, 0.0f);
         m_WorkI[0] = 30;
         Snd.DieDemoStart();
         CoreSave.addGameLevelPoint(-1000);
@@ -8288,7 +8288,7 @@ void pl00::R1_catched03() {
         addNullSpeed(1.0f);
         break;
     case 6:
-        em->GetPlMotion((EM00_PLMOT_TYPE)10, 3.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)10, 3.0f, 0.0f);
         m_Rno2++;
     case 7:
         setPartsCam();
@@ -8302,7 +8302,7 @@ void pl00::R1_catched03() {
 }
 
 void pl00::R1_catched04() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8312,8 +8312,8 @@ void pl00::R1_catched04() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.0822f, 0.0f, 0.0009f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)11, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.0822f, 0.0f, 0.0009f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)11, 0.0f, 0.0f);
         switch (CoreSave.getGameLevel()) {
         case GAME_LEVEL_MAX:
             break;
@@ -8334,7 +8334,7 @@ void pl00::R1_catched04() {
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        *m_pPos += em->m_FramePosDiff;
+        *m_pPos += pEm->m_FramePosDiff;
         setPartsCam();
         if (moveMotion(this)) {
             m_Rno2++;
@@ -8343,8 +8343,8 @@ void pl00::R1_catched04() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        setCatchPos(em, cVec(-0.0822f, 0.0f, 0.0009f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)12, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.0822f, 0.0f, 0.0009f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)12, 0.0f, 0.0f);
         switch (CoreSave.getGameLevel()) {
         case GAME_LEVEL_MAX:
             break;
@@ -8364,9 +8364,9 @@ void pl00::R1_catched04() {
         m_StateCount = 15;
         m_Rno2++;
     case 3:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         moveMotion(this);
@@ -8375,8 +8375,8 @@ void pl00::R1_catched04() {
             m_WorkI[0]--;
         } else {
             m_WorkI[0] = 10;
-            if (em) {
-                addDamage(2.0f * em->m_AttackRate);
+            if (pEm) {
+                addDamage(2.0f * pEm->m_AttackRate);
             }
             if (m_Hp <= 0) {
                 m_Hp = 1;
@@ -8387,8 +8387,8 @@ void pl00::R1_catched04() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        setCatchPos(em, cVec(0.1133f, 0.0f, 0.7251f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)13, 3.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.1133f, 0.0f, 0.7251f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)13, 3.0f, 0.0f);
         m_Rno2++;
     case 5:
         setPartsCam();
@@ -8401,8 +8401,8 @@ void pl00::R1_catched04() {
         addNullSpeed(1.0f);
         break;
     case 6:
-        setCatchPos(em, cVec(-0.1007f, 0.0f, 0.3456f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)14, 3.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.1007f, 0.0f, 0.3456f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)14, 3.0f, 0.0f);
         m_Rno2++;
     case 7:
         setPartsCam();
@@ -8416,7 +8416,7 @@ void pl00::R1_catched04() {
 }
 
 void pl00::R1_catched05() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8426,16 +8426,16 @@ void pl00::R1_catched05() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(0.0464f, 0.0f, 0.6251f), 0, PI);
-        em->GetPlMotion((EM00_PLMOT_TYPE)15, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.0464f, 0.0f, 0.6251f), 0, PI);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)15, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 15;
         CoreSave.addGameLevelPoint(-320);
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8450,8 +8450,8 @@ void pl00::R1_catched05() {
         addNullSpeed(1.0f);
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
-            if (em) {
-                addDamage(em->m_AttackRate * 50.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 50.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -8469,7 +8469,7 @@ void pl00::R1_catched05() {
 }
 
 void pl00::R1_catched06() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8479,17 +8479,17 @@ void pl00::R1_catched06() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.4165f, 0.0f, 1.1225f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)16, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.4165f, 0.0f, 1.1225f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)16, 0.0f, 0.0f);
         m_StateCount = 15;
         m_WorkI[0] = 1;
         m_WorkI[1] = 1;
         CoreSave.addGameLevelPoint(-320);
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8505,8 +8505,8 @@ void pl00::R1_catched06() {
         if (m_SeqFlag & SEQ_ATTACK1) {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
-                if (em) {
-                    addDamage(em->m_AttackRate * 8.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 8.0f);
                 }
                 setVib(0);
             }
@@ -8516,8 +8516,8 @@ void pl00::R1_catched06() {
         if (m_SeqFlag & SEQ_ATTACK2) {
             if (m_WorkI[1]) {
                 m_WorkI[1] = 0;
-                if (em) {
-                    addDamage(em->m_AttackRate * 16.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 16.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -8540,7 +8540,7 @@ void pl00::R1_catched06() {
 }
 
 void pl00::R1_catched07() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
     cEmBase *pPartner = g_EmManage.m_pPairEm;
 
     if (pPartner && pPartner->m_Hp <= 0) {
@@ -8555,7 +8555,7 @@ void pl00::R1_catched07() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        if (em) {
+        if (pEm) {
             cMatrix mtx;
             cVec ofs;
             cVec pos;
@@ -8579,11 +8579,11 @@ void pl00::R1_catched07() {
             ofs.x = -0.605f;
             ofs.y = 0.0f;
             ofs.z = -0.0731f;
-            *em->m_pPos = mtx * ofs + *m_pPos;
-            em->m_Rot.y = m_Rot.y + PI;
-            em->m_Rot.y = Adjust_theta(em->m_Rot.y);
+            *pEm->m_pPos = mtx * ofs + *m_pPos;
+            pEm->m_Rot.y = m_Rot.y + PI;
+            pEm->m_Rot.y = Adjust_theta(pEm->m_Rot.y);
         } else {
-            setCatchPos(em, cVec(-0.605f, 0.0f, -0.0731f), 0, 0.0f);
+            setCatchPos(pEm, cVec(-0.605f, 0.0f, -0.0731f), 0, 0.0f);
         }
         if (pPartner) {
             cMatrix mtx;
@@ -8596,10 +8596,10 @@ void pl00::R1_catched07() {
             *pPartner->m_pPos = *m_pPos + ofs;
             pPartner->m_Rot.y = m_Rot.y + PI / 2.0f;
             setRno(pPartner, cEm00::R0_ACT, cEm00::R1_CATCH07, 2, 0);
-            em->GetPlMotion((EM00_PLMOT_TYPE)17, 0.0f, 0.0f);
+            pEm->GetPlMotion((EM00_PLMOT_TYPE)17, 0.0f, 0.0f);
             m_Rno3 = 1;
         } else {
-            em->GetPlMotion((EM00_PLMOT_TYPE)18, 0.0f, 0.0f);
+            pEm->GetPlMotion((EM00_PLMOT_TYPE)18, 0.0f, 0.0f);
             m_Rno3 = 0;
         }
         CoreSave.addGameLevelPoint(-320);
@@ -8619,11 +8619,11 @@ void pl00::R1_catched07() {
         addNullSpeed(1.0f);
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
-            if (em) {
+            if (pEm) {
                 if (m_Rno3) {
-                    addDamage(em->m_AttackRate * 40.0f);
+                    addDamage(pEm->m_AttackRate * 40.0f);
                 } else {
-                    addDamage(em->m_AttackRate * 25.0f);
+                    addDamage(pEm->m_AttackRate * 25.0f);
                 }
             }
             if (m_Hp <= 0) {
@@ -8642,7 +8642,7 @@ void pl00::R1_catched07() {
 }
 
 void pl00::R1_catched08() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8652,14 +8652,14 @@ void pl00::R1_catched08() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.1148f, 0.0f, 1.013f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)19, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.1148f, 0.0f, 1.013f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)19, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_WorkI[1] = 1;
         m_StateCount = 15;
         CoreSave.addGameLevelPoint(-320);
-        if (em) {
-            addDamage(em->m_AttackRate * 50.0f);
+        if (pEm) {
+            addDamage(pEm->m_AttackRate * 50.0f);
             if (m_Hp <= 0) {
                 m_Hp = 1;
             }
@@ -8667,9 +8667,9 @@ void pl00::R1_catched08() {
         setVib(0);
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8686,8 +8686,8 @@ void pl00::R1_catched08() {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
                 CoreSave.addGameLevelPoint(-320);
-                if (em) {
-                    addDamage(em->m_AttackRate * 50.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 50.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -8706,16 +8706,16 @@ void pl00::R1_catched08() {
         m_WorkI[0] = 1;
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)20, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)20, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_WorkI[1] = 1;
         m_StateCount = 15;
         CoreSave.addGameLevelPoint(100);
         m_Rno2++;
     case 3:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8729,7 +8729,7 @@ void pl00::R1_catched08() {
 }
 
 void pl00::R1_catched12() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -8739,17 +8739,17 @@ void pl00::R1_catched12() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(0.1473f, 0.0f, 1.406f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)21, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.1473f, 0.0f, 1.406f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)21, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_WorkI[1] = 0;
         m_StateCount = 60;
         CoreSave.addGameLevelPoint(-320);
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -8767,8 +8767,8 @@ void pl00::R1_catched12() {
         }
         if ((m_SeqFlag & SEQ_ATTACK1) && (m_WorkI[1] <= 0)) {
             m_WorkI[1] = 5;
-            if (em) {
-                addDamage(em->m_AttackRate * 10.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 10.0f);
                 if (m_Hp < 2) {
                     m_Hp = 1;
                 }
@@ -8778,8 +8778,8 @@ void pl00::R1_catched12() {
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
-            if (em) {
-                addDamage(em->m_AttackRate * 20.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 20.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -8791,7 +8791,7 @@ void pl00::R1_catched12() {
         }
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)22, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)22, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_Rno2++;
     case 3:
@@ -8810,7 +8810,7 @@ void pl00::R1_catched12() {
 }
 
 void pl00::R1_catched13() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
     cMatrix mtx;
     cVec pos;
     cVec ofs;
@@ -8854,10 +8854,10 @@ void pl00::R1_catched13() {
         ofs.y = 0.0f;
         ofs.z = 0.9874f;
         ofs *= mtx;
-        *em->m_pPos = *m_pPos + ofs;
-        em->m_Rot.y = m_Rot.y + PI;
-        em->m_Rot.y = Adjust_theta(em->m_Rot.y);
-        em->GetPlMotion((EM00_PLMOT_TYPE)23, 0.0f, 0.0f);
+        *pEm->m_pPos = *m_pPos + ofs;
+        pEm->m_Rot.y = m_Rot.y + PI;
+        pEm->m_Rot.y = Adjust_theta(pEm->m_Rot.y);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)23, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 60;
         m_Rno2++;
@@ -8873,14 +8873,14 @@ void pl00::R1_catched13() {
         if ((m_SeqFlag & SEQ_ATTACK1) && (m_WorkI[1] == 0)) {
             m_WorkI[1] = 1;
             CoreSave.addGameLevelPoint(-160);
-            if (em) {
-                addDamage(em->m_AttackRate * 5.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 5.0f);
             }
             setVib(2);
         }
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)24, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)24, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_WorkI[1] = 0;
         m_StateCount = 60;
@@ -8901,8 +8901,8 @@ void pl00::R1_catched13() {
         if ((m_SeqFlag & SEQ_ATTACK1) && (m_WorkI[1] == 0)) {
             m_WorkI[1] = 1;
             CoreSave.addGameLevelPoint(-320);
-            if (em) {
-                addDamage(em->m_AttackRate * 25.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 25.0f);
             }
             setVib(2);
             if (m_Hp <= 0) {
@@ -8920,7 +8920,7 @@ void pl00::R1_catched13() {
 }
 
 void pl00::R1_catched14() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
     cMatrix mtx;
     cVec pos;
     cVec ofs;
@@ -8964,10 +8964,10 @@ void pl00::R1_catched14() {
         ofs.y = 0.0f;
         ofs.z = 0.9874f;
         ofs *= mtx;
-        *em->m_pPos = *m_pPos + ofs;
-        em->m_Rot.y = m_Rot.y + PI;
-        em->m_Rot.y = Adjust_theta(em->m_Rot.y);
-        em->GetPlMotion((EM00_PLMOT_TYPE)25, 0.0f, 0.0f);
+        *pEm->m_pPos = *m_pPos + ofs;
+        pEm->m_Rot.y = m_Rot.y + PI;
+        pEm->m_Rot.y = Adjust_theta(pEm->m_Rot.y);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)25, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 60;
         m_Rno2++;
@@ -8983,14 +8983,14 @@ void pl00::R1_catched14() {
         if ((m_SeqFlag & SEQ_ATTACK1) && (m_WorkI[1] == 0)) {
             m_WorkI[1] = 1;
             CoreSave.addGameLevelPoint(-160);
-            if (em) {
-                addDamage(em->m_AttackRate * 5.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 5.0f);
             }
             setVib(2);
         }
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)26, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)26, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_WorkI[1] = 0;
         m_StateCount = 60;
@@ -9011,8 +9011,8 @@ void pl00::R1_catched14() {
         if ((m_SeqFlag & SEQ_ATTACK1) && (m_WorkI[1] == 0)) {
             m_WorkI[1] = 1;
             CoreSave.addGameLevelPoint(-320);
-            if (em) {
-                addDamage(em->m_AttackRate * 50.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 50.0f);
             }
             setVib(2);
             if (m_Hp <= 0) {
@@ -9030,7 +9030,7 @@ void pl00::R1_catched14() {
 }
 
 void pl00::R1_catched15() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
     int isCenter = 0;
 
     m_MutekiTime = 5.0f;
@@ -9043,16 +9043,16 @@ void pl00::R1_catched15() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        if (Sys.m_RoomNo == 0x203 && em) {
+        if (Sys.m_RoomNo == 0x203 && pEm) {
             isCenter = 1;
         }
-        if (Sys.m_RoomNo == 0x403 && em) {
+        if (Sys.m_RoomNo == 0x403 && pEm) {
             isCenter = 1;
         }
-        if (Sys.m_RoomNo == 0x803 && em) {
+        if (Sys.m_RoomNo == 0x803 && pEm) {
             isCenter = 1;
         }
-        if (Sys.m_RoomNo == 0x4F && em) {
+        if (Sys.m_RoomNo == 0x4F && pEm) {
             isCenter = 1;
         }
         if (isCenter) {
@@ -9063,17 +9063,17 @@ void pl00::R1_catched15() {
             pos.y = m_pPos->y;
             pos.z = 0.0f;
             MtxInitRotY(mtx, m_Rot.y);
-            *em->m_pPos = pos;
+            *pEm->m_pPos = pos;
             ofs.x = 0.0706f;
             ofs.y = 0.0f;
             ofs.z = -3.9432f;
-            *m_pPos = mtx * ofs + *em->m_pPos;
-            em->m_Rot.y = m_Rot.y + PI;
-            em->m_Rot.y = Adjust_theta(em->m_Rot.y);
+            *m_pPos = mtx * ofs + *pEm->m_pPos;
+            pEm->m_Rot.y = m_Rot.y + PI;
+            pEm->m_Rot.y = Adjust_theta(pEm->m_Rot.y);
         } else {
-            setCatchPos(em, cVec(-0.0706f, 0.0f, 3.9432f), 0, 0.0f);
+            setCatchPos(pEm, cVec(-0.0706f, 0.0f, 3.9432f), 0, 0.0f);
         }
-        em->GetPlMotion((EM00_PLMOT_TYPE)27, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)27, 0.0f, 0.0f);
         m_WorkI[1] = 0;
         m_WorkI[0] = 1;
         m_StateCount = 60;
@@ -9096,15 +9096,15 @@ void pl00::R1_catched15() {
         }
         if ((m_SeqFlag & SEQ_ATTACK1) && (m_WorkI[1] <= 0)) {
             m_WorkI[1] = 5;
-            if (em) {
-                addDamage(em->m_AttackRate * 12.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 12.0f);
             }
             setVib(2);
         }
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
-            if (em) {
-                addDamage(em->m_AttackRate * 12.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 12.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -9119,7 +9119,7 @@ void pl00::R1_catched15() {
 }
 
 void pl00::R1_catched16() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9129,8 +9129,8 @@ void pl00::R1_catched16() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(0.0969f, 0.0f, 0.6003f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)28, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.0969f, 0.0f, 0.6003f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)28, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_WorkI[1] = 1;
         m_StateCount = 60;
@@ -9149,8 +9149,8 @@ void pl00::R1_catched16() {
         addNullSpeed(1.0f);
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[1]) {
             m_WorkI[1] = 0;
-            if (em) {
-                addDamage(em->m_AttackRate * 3.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 3.0f);
             }
             setVib(2);
         } else {
@@ -9158,8 +9158,8 @@ void pl00::R1_catched16() {
         }
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
-            if (em) {
-                addDamage(em->m_AttackRate * 8.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 8.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 1;
@@ -9175,7 +9175,7 @@ void pl00::R1_catched16() {
         }
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)29, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)29, 0.0f, 0.0f);
         m_Hp = 0;
         setVib(2);
         Snd.DieDemoStart();
@@ -9194,7 +9194,7 @@ void pl00::R1_catched16() {
 }
 
 void pl00::R1_catched17() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9202,13 +9202,13 @@ void pl00::R1_catched17() {
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
     case 0:
-        setCatchPos(em, cVec(0.0392f, 0.0f, 0.0984f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)30, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.0392f, 0.0f, 0.0984f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)30, 0.0f, 0.0f);
         dropWeapon();
         dropThrowObj();
         CoreSave.addGameLevelPoint(-320);
-        if (em) {
-            addDamage(em->m_AttackRate * 20.0f);
+        if (pEm) {
+            addDamage(pEm->m_AttackRate * 20.0f);
         }
         if (m_Hp <= 0) {
             m_Hp = 1;
@@ -9218,9 +9218,9 @@ void pl00::R1_catched17() {
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -9236,8 +9236,8 @@ void pl00::R1_catched17() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
-            if (em) {
-                addDamage(em->m_AttackRate * 50.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 50.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -9252,14 +9252,14 @@ void pl00::R1_catched17() {
         }
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)31, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)31, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
     case 3:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -9273,7 +9273,7 @@ void pl00::R1_catched17() {
 }
 
 void pl00::R1_catched18() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
     cVec posTbl[2] = { cVec(-0.5f, 0.0f, -11.0f), cVec(-1.8f, 0.0f, -32.0f) };
     cVec place;
     cMatrix mtx;
@@ -9292,35 +9292,35 @@ void pl00::R1_catched18() {
             place = posTbl[0];
             f32 distMin = 1e16f;
             for (u32 i = 0; i < 2; i++) {
-                f32 dist = capVu0MagnitudeSqXZ(*em->m_pPos, posTbl[i]);
+                f32 dist = capVu0MagnitudeSqXZ(*pEm->m_pPos, posTbl[i]);
                 if (dist > distMin) {
                     continue;
                 }
                 distMin = dist;
                 place = posTbl[i];
             }
-            *em->m_pPos = place;
-            MtxInitRotY(mtx, em->m_Rot.y);
+            *pEm->m_pPos = place;
+            MtxInitRotY(mtx, pEm->m_Rot.y);
             ofs.x = -0.2067f;
             ofs.y = 0.0f;
             ofs.z = 4.6215f;
-            *m_pPos = mtx * ofs + *em->m_pPos;
-            m_Rot.y = em->m_Rot.y + PI;
+            *m_pPos = mtx * ofs + *pEm->m_pPos;
+            m_Rot.y = pEm->m_Rot.y + PI;
             m_Rot.y = Adjust_theta(m_Rot.y);
         } else {
-            setCatchPos(em, cVec(-0.2067f, 0.0f, 4.6215f), 0, PI);
+            setCatchPos(pEm, cVec(-0.2067f, 0.0f, 4.6215f), 0, PI);
         }
-        if (em) {
-            em->m_pPos->y = m_pPos->y + 3.7757f;
+        if (pEm) {
+            pEm->m_pPos->y = m_pPos->y + 3.7757f;
         }
-        em->GetPlMotion((EM00_PLMOT_TYPE)32, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)32, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -9336,8 +9336,8 @@ void pl00::R1_catched18() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
-            if (em) {
-                addDamage(em->m_AttackRate * 100.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 100.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -9355,12 +9355,12 @@ void pl00::R1_catched18() {
 }
 
 void pl00::R1_catched19() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
     u32 motion;
     u32 seq;
 
     m_TargetTime = 30;
-    m_pTarget = em;
+    m_pTarget = pEm;
     m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, false);
     g_EmManage.SetPlCatched();
@@ -9369,7 +9369,7 @@ void pl00::R1_catched19() {
         clearMotionCam(0, 0);
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.1f, 0.0f, 1.0f), 0, 0.0f);
+        setCatchPos(pEm, cVec(-0.1f, 0.0f, 1.0f), 0, 0.0f);
         switch (irand() % 3) {
         default:
         case 0:
@@ -9391,17 +9391,17 @@ void pl00::R1_catched19() {
         m_Rno2++;
         m_StateWork = 0;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         m_MutekiTime = 5.0f;
         setMashActBtn();
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (em) {
-            if (em->m_SeqFlag & 3) {
+        if (pEm) {
+            if (pEm->m_SeqFlag & 3) {
                 switch (irand() % 3) {
                 default:
                 case 0:
@@ -9438,17 +9438,17 @@ void pl00::R1_catched19() {
         m_SeTimer--;
         if (m_SeTimer <= 0) {
             m_SeTimer = 10;
-            if (em) {
-                addDamage(em->m_AttackRate * 12.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 12.0f);
             }
         }
         break;
     case 2:
-        setCatchPos(em, cVec(-0.1f, 0.0f, 1.0f), 0, 0.0f);
+        setCatchPos(pEm, cVec(-0.1f, 0.0f, 1.0f), 0, 0.0f);
         if (m_Rno3) {
-            em->GetPlMotion((EM00_PLMOT_TYPE)38, 0.0f, 0.0f);
+            pEm->GetPlMotion((EM00_PLMOT_TYPE)38, 0.0f, 0.0f);
         } else {
-            em->GetPlMotion((EM00_PLMOT_TYPE)39, 0.0f, 0.0f);
+            pEm->GetPlMotion((EM00_PLMOT_TYPE)39, 0.0f, 0.0f);
         }
         m_WorkI[0] = 0;
         m_WorkI[2] = 0;
@@ -9562,7 +9562,7 @@ void pl00::R1_catched19() {
         }
         break;
     case 4:
-        setCatchPos(em, cVec(-0.1f, 0.0f, 1.5f), 0, 0.0f);
+        setCatchPos(pEm, cVec(-0.1f, 0.0f, 1.5f), 0, 0.0f);
         if (m_Rno3) {
             motion = DATA(427);
             seq = DATA(428);
@@ -9575,9 +9575,9 @@ void pl00::R1_catched19() {
         m_MutekiTime = 2.0f;
         m_Rno2++;
     case 5:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         if (m_StateWork) {
             m_MutekiTime = 5.0f;
@@ -9595,7 +9595,7 @@ void pl00::R1_catched19() {
 }
 
 void pl00::R1_catched20() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9605,8 +9605,8 @@ void pl00::R1_catched20() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.1346f, 0.0f, 0.7623f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)35, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.1346f, 0.0f, 0.7623f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)35, 0.0f, 0.0f);
         m_StateCount = 60;
         m_WorkI[0] = 1;
         m_WorkI[1] = 1;
@@ -9625,8 +9625,8 @@ void pl00::R1_catched20() {
         addNullSpeed(1.0f);
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[1]) {
             m_WorkI[1] = 0;
-            if (em) {
-                addDamage(em->m_AttackRate * 5.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 5.0f);
             }
             setVib(2);
         } else {
@@ -9634,8 +9634,8 @@ void pl00::R1_catched20() {
         }
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
-            if (em) {
-                addDamage(em->m_AttackRate * 10.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 10.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 1;
@@ -9651,7 +9651,7 @@ void pl00::R1_catched20() {
         }
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)37, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)37, 0.0f, 0.0f);
         m_Hp = 0;
         setVib(2);
         CoreSave.addGameLevelPoint(-320);
@@ -9669,7 +9669,7 @@ void pl00::R1_catched20() {
         break;
     case 4:
         clearMotionCam(1, 0);
-        em->GetPlMotion((EM00_PLMOT_TYPE)36, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)36, 0.0f, 0.0f);
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
@@ -9682,7 +9682,7 @@ void pl00::R1_catched20() {
 }
 
 void pl00::R1_catched09() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9692,19 +9692,19 @@ void pl00::R1_catched09() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        if (em) {
-            addDamage(em->m_AttackRate * 50.0f);
+        if (pEm) {
+            addDamage(pEm->m_AttackRate * 50.0f);
         }
         CoreSave.addGameLevelPoint(-320);
-        setCatchPos(em, cVec(0.0631f, 0.0f, 1.1214f), 0, PI);
-        em->GetPlMotion((EM00_PLMOT_TYPE)33, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.0631f, 0.0f, 1.1214f), 0, PI);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)33, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -9726,7 +9726,7 @@ void pl00::R1_catched09() {
 }
 
 void pl00::R1_catched10() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9736,12 +9736,12 @@ void pl00::R1_catched10() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        if (em) {
-            addDamage(em->m_AttackRate * 30.0f);
+        if (pEm) {
+            addDamage(pEm->m_AttackRate * 30.0f);
         }
         CoreSave.addGameLevelPoint(-320);
-        setCatchPos(em, cVec(0.0273f, 0.0f, 1.369f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)34, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.0273f, 0.0f, 1.369f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)34, 0.0f, 0.0f);
         if (m_Hp <= 0) {
             Snd.SeCall(SE_BLK_CORE, 214, *this, 0, 0, 0, 0);
             setVib(2);
@@ -9769,7 +9769,7 @@ void pl00::R1_catched10() {
 }
 
 void pl00::R1_catched11() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9778,11 +9778,11 @@ void pl00::R1_catched11() {
     switch (m_Rno2) {
     case 0:
         Snd.SeCall(SE_BLK_CORE, 207, *this, 0, 0, 0, 0);
-        if (em) {
-            addDamage(em->m_AttackRate * 30.0f);
+        if (pEm) {
+            addDamage(pEm->m_AttackRate * 30.0f);
         }
-        setCatchPos(em, cVec(-0.07f, 0.0f, 1.0074f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)40, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.07f, 0.0f, 1.0074f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)40, 0.0f, 0.0f);
         dropWeapon();
         dropThrowObj();
         CoreSave.addGameLevelPoint(-320);
@@ -9790,9 +9790,9 @@ void pl00::R1_catched11() {
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -9802,8 +9802,8 @@ void pl00::R1_catched11() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        setCatchPos(em, cVec(-0.07f, 0.0f, 0.4842f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)41, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.07f, 0.0f, 0.4842f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)41, 0.0f, 0.0f);
         m_Rno2++;
     case 3:
         setPartsCam();
@@ -9812,16 +9812,16 @@ void pl00::R1_catched11() {
         addNullSpeed(1.0f);
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[1]) {
             m_WorkI[1] = 0;
-            if (em) {
-                addDamage(em->m_AttackRate * 30.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 30.0f);
             }
         } else {
             m_WorkI[1] = 1;
         }
         break;
     case 4:
-        setCatchPos(em, cVec(-0.066f, 0.0f, 0.488f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)43, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.066f, 0.0f, 0.488f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)43, 0.0f, 0.0f);
         m_WorkI[0] = 40;
         m_Rno2++;
     case 5:
@@ -9842,8 +9842,8 @@ void pl00::R1_catched11() {
         addNullSpeed(1.0f);
         break;
     case 6:
-        setCatchPos(em, cVec(-0.066f, 0.0f, 0.488f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)42, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.066f, 0.0f, 0.488f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)42, 0.0f, 0.0f);
         m_Rno2++;
     case 7:
         setPartsCam();
@@ -9862,7 +9862,7 @@ void pl00::R1_catched11() {
 }
 
 void pl00::R1_catched21() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9872,21 +9872,21 @@ void pl00::R1_catched21() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.2378f, 0.0f, 1.5403f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)44, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.2378f, 0.0f, 1.5403f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)44, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_WorkI[1] = 1;
         m_StateCount = 15;
-        if (em) {
-            addDamage(em->m_AttackRate * 15.0f);
+        if (pEm) {
+            addDamage(pEm->m_AttackRate * 15.0f);
         }
         setVib(2);
         CoreSave.addGameLevelPoint(-320);
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -9902,8 +9902,8 @@ void pl00::R1_catched21() {
         if (m_SeqFlag & SEQ_ATTACK1) {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
-                if (em) {
-                    addDamage(em->m_AttackRate * 15.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 15.0f);
                 }
                 setVib(2);
             }
@@ -9913,8 +9913,8 @@ void pl00::R1_catched21() {
         if (m_SeqFlag & SEQ_ATTACK2) {
             if (m_WorkI[1]) {
                 m_WorkI[1] = 0;
-                if (em) {
-                    addDamage(em->m_AttackRate * 20.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 20.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -9934,7 +9934,7 @@ void pl00::R1_catched21() {
 }
 
 void pl00::R1_catched22() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9944,16 +9944,16 @@ void pl00::R1_catched22() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        setCatchPos(em, cVec(-0.2571f, 0.0f, 1.6413f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)45, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.2571f, 0.0f, 1.6413f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)45, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 15;
         CoreSave.addGameLevelPoint(100);
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -9970,7 +9970,7 @@ void pl00::R1_catched22() {
 }
 
 void pl00::R1_catched23() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -9982,11 +9982,11 @@ void pl00::R1_catched23() {
         dropThrowObj();
         m_pPos->x = 0;
         m_pPos->z = 0;
-        if (em) {
-            *em->m_pPos = *m_pPos;
+        if (pEm) {
+            *pEm->m_pPos = *m_pPos;
         }
-        setCatchPos(em, cVec(-0.12813334f, 0.0f, 0.8702667f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)46, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.12813334f, 0.0f, 0.8702667f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)46, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
@@ -10006,8 +10006,8 @@ void pl00::R1_catched23() {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
                 CoreSave.addGameLevelPoint(-320);
-                if (em) {
-                    addDamage(em->m_AttackRate * 100.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 100.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -10022,7 +10022,7 @@ void pl00::R1_catched23() {
         }
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)47, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)47, 0.0f, 0.0f);
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
@@ -10039,7 +10039,7 @@ void pl00::R1_catched23() {
 }
 
 void pl00::R1_catched24() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, false);
@@ -10047,17 +10047,17 @@ void pl00::R1_catched24() {
     m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
-        setCatchPos(em, cVec(0.124f, 0.0f, 0.871f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)48, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.124f, 0.0f, 0.871f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)48, 0.0f, 0.0f);
         dropWeapon();
         dropThrowObj();
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -10073,8 +10073,8 @@ void pl00::R1_catched24() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
-            if (em) {
-                addDamage(em->m_AttackRate * 30.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 30.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -10089,8 +10089,8 @@ void pl00::R1_catched24() {
         }
         break;
     case 2:
-        setCatchPos(em, cVec(-0.016f, 0.0f, 0.208f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)49, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.016f, 0.0f, 0.208f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)49, 0.0f, 0.0f);
         CoreSave.addGameLevelPoint(100);
         m_Rno2++;
     case 3:
@@ -10109,7 +10109,7 @@ void pl00::R1_catched24() {
 }
 
 void pl00::R1_catched25() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, false);
@@ -10117,17 +10117,17 @@ void pl00::R1_catched25() {
     m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
-        setCatchPos(em, cVec(-0.416f, 0.0f, -0.4255f), 0, PI);
-        em->GetPlMotion((EM00_PLMOT_TYPE)50, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.416f, 0.0f, -0.4255f), 0, PI);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)50, 0.0f, 0.0f);
         dropWeapon();
         dropThrowObj();
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -10143,8 +10143,8 @@ void pl00::R1_catched25() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
-            if (em) {
-                addDamage(em->m_AttackRate * 30.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 30.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -10162,7 +10162,7 @@ void pl00::R1_catched25() {
 }
 
 void pl00::R1_catched26() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, false);
@@ -10170,17 +10170,17 @@ void pl00::R1_catched26() {
     m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
-        setCatchPos(em, cVec(0.0174f, 0.0f, 0.5424f), 0, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)51, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.0174f, 0.0f, 0.5424f), 0, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)51, 0.0f, 0.0f);
         dropWeapon();
         dropThrowObj();
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -10196,8 +10196,8 @@ void pl00::R1_catched26() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
-            if (em) {
-                addDamage(em->m_AttackRate * 30.0f);
+            if (pEm) {
+                addDamage(pEm->m_AttackRate * 30.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -10215,7 +10215,7 @@ void pl00::R1_catched26() {
 }
 
 void pl00::R1_catched27() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, false);
@@ -10223,17 +10223,17 @@ void pl00::R1_catched27() {
     m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
-        setCatchPos(em, cVec(-0.284f, 0.0f, 0.587f), 0, 0.0f);
+        setCatchPos(pEm, cVec(-0.284f, 0.0f, 0.587f), 0, 0.0f);
         dropWeapon();
         dropThrowObj();
-        em->GetPlMotion((EM00_PLMOT_TYPE)52, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)52, 0.0f, 0.0f);
         m_StateCount = 15;
         CoreSave.addGameLevelPoint(-320);
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -10243,8 +10243,8 @@ void pl00::R1_catched27() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        setCatchPos(em, cVec(-0.17f, 0.0f, 0.414f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)53, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.17f, 0.0f, 0.414f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)53, 0.0f, 0.0f);
         m_WorkI[0] = 5;
         m_Rno2++;
     case 3:
@@ -10255,8 +10255,8 @@ void pl00::R1_catched27() {
         if (m_SeqFlag & SEQ_ATTACK1) {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
-                if (em) {
-                    addDamage(em->m_AttackRate * 30.0f);
+                if (pEm) {
+                    addDamage(pEm->m_AttackRate * 30.0f);
                 }
                 setVib(0);
             }
@@ -10267,8 +10267,8 @@ void pl00::R1_catched27() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        setCatchPos(em, cVec(-0.18f, 0.0f, 0.4f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)54, 3.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.18f, 0.0f, 0.4f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)54, 3.0f, 0.0f);
         m_WorkI[0] = 30;
         if (m_Hp <= 0) {
             m_Hp = 0;
@@ -10295,8 +10295,8 @@ void pl00::R1_catched27() {
         addNullSpeed(1.0f);
         break;
     case 6:
-        setCatchPos(em, cVec(-0.17f, 0.0f, 0.414f), 1, 0.0f);
-        em->GetPlMotion((EM00_PLMOT_TYPE)55, 3.0f, 0.0f);
+        setCatchPos(pEm, cVec(-0.17f, 0.0f, 0.414f), 1, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)55, 3.0f, 0.0f);
         m_WorkI[0] = 30;
         m_Rno2++;
     case 7:
@@ -10312,21 +10312,21 @@ void pl00::R1_catched27() {
 }
 
 void pl00::R1_catched40() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, false);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
     case 0:
-        setCatchPos(em, cVec(0.5174f, 0.0f, 0.5303f), 0, 0.0f);
-        ((cEma2 *)em)->GetPlMotion(0, 0.0f, 0.0f);
+        setCatchPos(pEm, cVec(0.5174f, 0.0f, 0.5303f), 0, 0.0f);
+        ((cEma2 *)pEm)->GetPlMotion(0, 0.0f, 0.0f);
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (m_StateCount && em) {
+        if (m_StateCount && pEm) {
             m_StateCount--;
-            *m_pPos += em->m_FramePosDiff;
+            *m_pPos += pEm->m_FramePosDiff;
         }
         setPartsCam();
         if (moveMotion(this)) {
@@ -10340,7 +10340,7 @@ void pl00::R1_catched40() {
 }
 
 void pl00::R1_catched41() {
-    cEm00 *em = m_pCatchEm;
+    cEm00 *pEm = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, false);
@@ -10351,11 +10351,11 @@ void pl00::R1_catched41() {
     case 0:
         dropWeapon();
         dropThrowObj();
-        if (em) {
-            *em->m_pPos = *m_pPos;
-            em->m_Rot.y = m_Rot.y;
+        if (pEm) {
+            *pEm->m_pPos = *m_pPos;
+            pEm->m_Rot.y = m_Rot.y;
         }
-        em->GetPlMotion((EM00_PLMOT_TYPE)84, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)84, 0.0f, 0.0f);
         m_Rno2++;
     case 1:
         setPartsCam();
@@ -10366,7 +10366,7 @@ void pl00::R1_catched41() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        em->GetPlMotion((EM00_PLMOT_TYPE)85, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)85, 0.0f, 0.0f);
         m_Rno2++;
     case 3:
         setPartsCam();
@@ -10377,7 +10377,7 @@ void pl00::R1_catched41() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        em->GetPlMotion((EM00_PLMOT_TYPE)86, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)86, 0.0f, 0.0f);
         m_Rno2++;
     case 5:
         setPartsCam();
@@ -10388,7 +10388,7 @@ void pl00::R1_catched41() {
         addNullSpeed(1.0f);
         break;
     case 6:
-        em->GetPlMotion((EM00_PLMOT_TYPE)87, 0.0f, 0.0f);
+        pEm->GetPlMotion((EM00_PLMOT_TYPE)87, 0.0f, 0.0f);
         m_Rno2++;
     case 7:
         setPartsCam();
@@ -10847,19 +10847,19 @@ int pl00::checkCommand(int isInAction) {
             }
         }
         if (m_ComboCnt == 0) {
-            cGameObj *obj = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 2.5f, PI / 2.0f, 0, 0, 0);
-            if (obj) {
-                f32 diff = m_pPos->y - obj->getLockOnPos()->y;
+            cGameObj *pObj = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 2.5f, PI / 2.0f, 0, 0, 0);
+            if (pObj) {
+                f32 diff = m_pPos->y - pObj->getLockOnPos()->y;
                 diff = absF(diff);
-                if (isDownEm(obj) && diff < 0.5f) {
+                if (isDownEm(pObj) && diff < 0.5f) {
                     if (m_PushTriangle && m_StickOnL && m_StickAngAbsL < PI / 4.0f) {
-                        m_pTarget = obj;
+                        m_pTarget = pObj;
                         m_TargetTime = 60;
                         setRno(this, R0_MOVE, R1_DOWN_BLOW, 0, 0);
                         return 1;
                     }
                     if (!m_pThrowObj && !m_pWeapon) {
-                        SetActionStamp(obj);
+                        SetActionStamp(pObj);
                     }
                 }
             }
@@ -11091,7 +11091,7 @@ int pl00::checkCommand(int isInAction) {
 }
 
 int pl00::searchTarget(int type) {
-    cGameObj *obj;
+    cGameObj *pObj;
 
     if (type != 2) {
         checkTarget(1);
@@ -11146,9 +11146,9 @@ int pl00::searchTarget(int type) {
         break;
     case 2:
         m_pTarget = (cGameObj *)g_EmManage.GetTargetNear(*m_pPos, m_Rot.y, 4.0f, PI / 6.0f, 0, 0);
-        obj = (cGameObj *)g_EmManage.GetTargetNear(*m_pPos, m_Rot.y, 5.5f, PI, m_pTarget, 0);
-        if (obj) {
-            m_pTarget = obj;
+        pObj = (cGameObj *)g_EmManage.GetTargetNear(*m_pPos, m_Rot.y, 5.5f, PI, m_pTarget, 0);
+        if (pObj) {
+            m_pTarget = pObj;
         }
         break;
     case 3:
@@ -11207,16 +11207,16 @@ void pl00::checkTarget(int isDistance) {
     }
     if (m_pTarget) {
         if (isIdInRange(m_pTarget->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
-            cEmBase *em = (cEmBase *)m_pTarget;
-            if (!g_EmManage.ChkActiveEm(em)) {
+            cEmBase *pEm = (cEmBase *)m_pTarget;
+            if (!g_EmManage.ChkActiveEm(pEm)) {
                 clearTarget();
                 return;
             }
-            if (em->m_LockOff) {
+            if (pEm->m_LockOff) {
                 clearTarget();
                 return;
             }
-            if (em->m_Hp <= 0 && !em->isDeadHit()) {
+            if (pEm->m_Hp <= 0 && !pEm->isDeadHit()) {
                 clearTarget();
                 return;
             }
@@ -11287,9 +11287,9 @@ int pl00::ckMotionCam() {
     return ret;
 }
 
-bool pl00::isDownEm(cGameObj *obj) {
-    if (isIdInRange(obj->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(obj->m_Id, OBJ_ID_EMA0, OBJ_ID_OM)) {
-        return ((cEm00 *)obj)->ckDown() != 0;
+bool pl00::isDownEm(cGameObj *pObj) {
+    if (isIdInRange(pObj->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pObj->m_Id, OBJ_ID_EMA0, OBJ_ID_OM)) {
+        return ((cEm00 *)pObj)->ckDown() != 0;
     }
     return false;
 }
@@ -13859,7 +13859,7 @@ void pl00::selectSize() {
     DebugPrintf(1, 6, 0, "Change <-L1 - R1->");
 }
 
-void pl00::setCatched(cEm00 *em, int no) {
+void pl00::setCatched(cEm00 *pEm, int no) {
     switch (no) {
     case 0:
         setRno(this, R0_DAMAGE, R1_CATCHED00, 0, 0);
@@ -13996,39 +13996,39 @@ void pl00::setCatched(cEm00 *em, int no) {
     m_LoopSe = SND_ID_0;
     g_EmManage.SetPlCatched();
     g_EmManage.SetSlotWait(2);
-    m_pCatchEm = em;
+    m_pCatchEm = pEm;
 }
 
-void pl00::setCatchPos(cEm00 *em, const cVec &ofs, int mode, f32 angY) {
-    if (em) {
+void pl00::setCatchPos(cEm00 *pEm, const cVec &ofs, int mode, f32 angY) {
+    if (pEm) {
         switch (mode) {
         default:
         case 0:
-            m_Rot.y += Turn_dest(*m_pPos, m_Rot.y, *em->m_pPos, PI);
+            m_Rot.y += Turn_dest(*m_pPos, m_Rot.y, *pEm->m_pPos, PI);
             m_Rot.y = Adjust_theta(m_Rot.y);
-            em->m_Rot.y = m_Rot.y + PI;
-            em->m_Rot.y = Adjust_theta(em->m_Rot.y);
+            pEm->m_Rot.y = m_Rot.y + PI;
+            pEm->m_Rot.y = Adjust_theta(pEm->m_Rot.y);
             m_Rot.y += angY;
             m_Rot.y = Adjust_theta(m_Rot.y);
             break;
         case 1:
-            em->m_Rot.y = m_Rot.y + PI;
-            em->m_Rot.y = Adjust_theta(em->m_Rot.y);
+            pEm->m_Rot.y = m_Rot.y + PI;
+            pEm->m_Rot.y = Adjust_theta(pEm->m_Rot.y);
             break;
         }
         cMatrix mtx;
         cVec pos;
-        MtxInitRotY(mtx, em->m_Rot.y);
-        pos.x = ofs.x * em->m_Scale.x;
+        MtxInitRotY(mtx, pEm->m_Rot.y);
+        pos.x = ofs.x * pEm->m_Scale.x;
         pos.y = 0.0f;
-        pos.z = ofs.z * em->m_Scale.z;
+        pos.z = ofs.z * pEm->m_Scale.z;
         pos = mtx * pos;
-        pos += *em->m_pPos;
+        pos += *pEm->m_pPos;
         m_pPos->x = pos.x;
         m_pPos->z = pos.z;
-        em->m_FramePosDiff.x = 0.0f;
-        em->m_FramePosDiff.y = 0.0f;
-        em->m_FramePosDiff.z = 0.0f;
+        pEm->m_FramePosDiff.x = 0.0f;
+        pEm->m_FramePosDiff.y = 0.0f;
+        pEm->m_FramePosDiff.z = 0.0f;
         m_FramePosDiff.x = 0.0f;
         m_FramePosDiff.y = 0.0f;
         m_FramePosDiff.z = 0.0f;
@@ -14431,11 +14431,11 @@ void pl00::DiscardWeapon() {
 
 void pl00::throwWeapon() {
     if (m_pWeapon) {
-        cParts *hand = getParts(MAN_HAND_R);
-        if (hand) {
+        cParts *pHand = getParts(MAN_HAND_R);
+        if (pHand) {
             cVec speed;
             cVec pos;
-            pos = *hand->m_pPos;
+            pos = *pHand->m_pPos;
             if (m_pTarget) {
                 cVec to;
                 if (!isIdInRange(m_pTarget->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
@@ -14489,9 +14489,9 @@ void pl00::throwWeapon(cOmWeapon *pWeapon) {
             pos = *body->m_pPos;
             if (m_pTarget) {
                 cVec to;
-                cParts *parts = m_pTarget->getParts(0);
-                if (parts) {
-                    to = *parts->m_pPos;
+                cParts *pParts = m_pTarget->getParts(0);
+                if (pParts) {
+                    to = *pParts->m_pPos;
                     to.y += 0.5f;
                 } else {
                     const cVec *lock = m_pTarget->getLockOnPos();
@@ -14757,9 +14757,9 @@ void pl00::setOmBE(int type, u32 no) {
             pos.y = 1.3f;
             pos.z = 0.0f;
             pos *= m_Mtx;
-            cParts *hand = getParts(MAN_HAND_R);
-            if (hand) {
-                pos = *hand->m_pPos;
+            cParts *pHand = getParts(MAN_HAND_R);
+            if (pHand) {
+                pos = *pHand->m_pPos;
             }
             break;
         }
@@ -15177,15 +15177,15 @@ void pl00::setGodReelEffect() {
             SetEffect(eEffDataType_Core, eEffId_61, m_pGodReelEm, 0, 6, EFF_OWNER_SAME);
         } else {
             SetEffect(eEffDataType_Core, eEffId_79, m_pGodReelEm, 0, 6, EFF_OWNER_SAME);
-            cEm00 *em = (cEm00 *)m_pGodReelEm;
-            if (em->m_pEm6b) {
-                SetEffect(eEffDataType_Core, eEffId_79, em->m_pEm6b, 0, 6, EFF_OWNER_SAME);
+            cEm00 *pEm = (cEm00 *)m_pGodReelEm;
+            if (pEm->m_pEm6b) {
+                SetEffect(eEffDataType_Core, eEffId_79, pEm->m_pEm6b, 0, 6, EFF_OWNER_SAME);
             }
-            if (em->m_pEm6c) {
-                SetEffect(eEffDataType_Core, eEffId_79, em->m_pEm6c, 0, 6, EFF_OWNER_SAME);
+            if (pEm->m_pEm6c) {
+                SetEffect(eEffDataType_Core, eEffId_79, pEm->m_pEm6c, 0, 6, EFF_OWNER_SAME);
             }
-            if (em->m_pEm6c2) {
-                SetEffect(eEffDataType_Core, eEffId_79, em->m_pEm6c2, 0, 6, EFF_OWNER_SAME);
+            if (pEm->m_pEm6c2) {
+                SetEffect(eEffDataType_Core, eEffId_79, pEm->m_pEm6c2, 0, 6, EFF_OWNER_SAME);
             }
         }
     }

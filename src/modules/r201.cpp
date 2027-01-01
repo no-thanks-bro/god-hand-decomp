@@ -438,11 +438,11 @@ static void taskFirst() {
             }
             if (num == 2 && !bitCk(&Sys.m_RoomWorkFlag, BIT_KEY)) {
                 g_SceAt.getCenterPos(AT_KEY_POS, pos);
-                cOmItem *key = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
-                if (key) {
+                cOmItem *pKey = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
+                if (pKey) {
                     step++;
-                    key->Initialize();
-                    key->setPos(pos);
+                    pKey->Initialize();
+                    pKey->setPos(pos);
                 }
             }
             break;

@@ -24,20 +24,20 @@ void initStageData() {
 }
 
 void saveCheckPoint(const cVec *pos, const cVec *ang) {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     if (pos == 0) {
-        CheckPoint.m_Pos[0] = pl->m_pPos->x;
-        CheckPoint.m_Pos[1] = pl->m_pPos->y;
-        CheckPoint.m_Pos[2] = pl->m_pPos->z;
+        CheckPoint.m_Pos[0] = pPl->m_pPos->x;
+        CheckPoint.m_Pos[1] = pPl->m_pPos->y;
+        CheckPoint.m_Pos[2] = pPl->m_pPos->z;
     } else {
         CheckPoint.m_Pos[0] = pos->x;
         CheckPoint.m_Pos[1] = pos->y;
         CheckPoint.m_Pos[2] = pos->z;
     }
     if (ang == 0) {
-        CheckPoint.m_Ang[0] = pl->m_Rot.x;
-        CheckPoint.m_Ang[1] = pl->m_Rot.y;
-        CheckPoint.m_Ang[2] = pl->m_Rot.z;
+        CheckPoint.m_Ang[0] = pPl->m_Rot.x;
+        CheckPoint.m_Ang[1] = pPl->m_Rot.y;
+        CheckPoint.m_Ang[2] = pPl->m_Rot.z;
     } else {
         CheckPoint.m_Ang[0] = ang->x;
         CheckPoint.m_Ang[1] = ang->y;
@@ -48,16 +48,16 @@ void saveCheckPoint(const cVec *pos, const cVec *ang) {
 }
 
 void loadCheckPoint() {
-    cPlBase *pl = Getplayer();
-    pl->m_pPos->x = CheckPoint.m_Pos[0];
-    pl->m_pPos->y = CheckPoint.m_Pos[1];
-    pl->m_pPos->z = CheckPoint.m_Pos[2];
-    pl->m_PosOld.x = CheckPoint.m_Pos[0];
-    pl->m_PosOld.y = CheckPoint.m_Pos[1];
-    pl->m_PosOld.z = CheckPoint.m_Pos[2];
-    pl->m_Rot.x = CheckPoint.m_Ang[0];
-    pl->m_Rot.y = CheckPoint.m_Ang[1];
-    pl->m_Rot.z = CheckPoint.m_Ang[2];
+    cPlBase *pPl = Getplayer();
+    pPl->m_pPos->x = CheckPoint.m_Pos[0];
+    pPl->m_pPos->y = CheckPoint.m_Pos[1];
+    pPl->m_pPos->z = CheckPoint.m_Pos[2];
+    pPl->m_PosOld.x = CheckPoint.m_Pos[0];
+    pPl->m_PosOld.y = CheckPoint.m_Pos[1];
+    pPl->m_PosOld.z = CheckPoint.m_Pos[2];
+    pPl->m_Rot.x = CheckPoint.m_Ang[0];
+    pPl->m_Rot.y = CheckPoint.m_Ang[1];
+    pPl->m_Rot.z = CheckPoint.m_Ang[2];
     g_HeatSys.SetHeatGageMax(CheckPoint.m_HeatGageMax);
     g_HeatSys.SetHeatGage(CheckPoint.m_HeatGage);
 }
@@ -76,7 +76,7 @@ void createPlayer() {
 }
 
 void placePlayer() {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     f32 angY = Sys.m_NextAngY;
     cVec pos(0.0f, 0.0f, 0.0f);
     pos.x = Sys.m_NextPos.x;
@@ -94,24 +94,24 @@ void placePlayer() {
             pos.y = to.y;
         }
     }
-    pl->m_pPos->x = pos.x;
-    pl->m_pPos->y = pos.y;
-    pl->m_pPos->z = pos.z;
-    pl->m_Rot.y = angY;
-    pl->m_Rot.x = 0.0f;
-    pl->m_Rot.z = 0.0f;
-    pl->m_PosOld.x = pos.x;
-    pl->m_PosOld.y = pos.y;
-    pl->m_PosOld.z = pos.z;
-    pl->m_Mtx.m[3][0] = pos.x;
-    pl->m_Mtx.m[3][1] = pos.y;
-    pl->m_Mtx.m[3][2] = pos.z;
-    pl->m_LocalMtx.m[3][0] = pos.x;
-    pl->m_LocalMtx.m[3][1] = pos.y;
-    pl->m_LocalMtx.m[3][2] = pos.z;
-    MtxInitTransVec(pl->m_Mtx, *pl->m_pPos);
-    MtxMulRotVec(pl->m_Mtx, pl->m_Mtx, pl->m_Rot, pl->m_RotOrder);
-    pl->calcParts();
+    pPl->m_pPos->x = pos.x;
+    pPl->m_pPos->y = pos.y;
+    pPl->m_pPos->z = pos.z;
+    pPl->m_Rot.y = angY;
+    pPl->m_Rot.x = 0.0f;
+    pPl->m_Rot.z = 0.0f;
+    pPl->m_PosOld.x = pos.x;
+    pPl->m_PosOld.y = pos.y;
+    pPl->m_PosOld.z = pos.z;
+    pPl->m_Mtx.m[3][0] = pos.x;
+    pPl->m_Mtx.m[3][1] = pos.y;
+    pPl->m_Mtx.m[3][2] = pos.z;
+    pPl->m_LocalMtx.m[3][0] = pos.x;
+    pPl->m_LocalMtx.m[3][1] = pos.y;
+    pPl->m_LocalMtx.m[3][2] = pos.z;
+    MtxInitTransVec(pPl->m_Mtx, *pPl->m_pPos);
+    MtxMulRotVec(pPl->m_Mtx, pPl->m_Mtx, pPl->m_Rot, pPl->m_RotOrder);
+    pPl->calcParts();
     CamManager.m_PlCamera.SetNormalZoomOutMode(0, false);
 }
 

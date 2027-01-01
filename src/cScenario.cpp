@@ -489,10 +489,10 @@ void cScenario::waitMess() {
     endMess();
 }
 
-void cScenario::moveObjPos(cGameObj *obj, f32 x, f32 y, f32 z, f32 angY) {
-    bool isPlayer = obj->m_Id == OBJ_ID_PL;
+void cScenario::moveObjPos(cGameObj *pObj, f32 x, f32 y, f32 z, f32 angY) {
+    bool isPlayer = pObj->m_Id == OBJ_ID_PL;
     if (!isPlayer) {
-        obj->setPosAng(cVec(x, y, z), angY);
+        pObj->setPosAng(cVec(x, y, z), angY);
     } else {
         setPlayerPos(cVec(x, y, z), angY);
     }
@@ -734,9 +734,9 @@ static void skipTask() {
 }
 
 SCE_ROOM_DATA *cScenario::getRoomData(u16 room) {
-    for (SCE_ROOM_DATA *data = SceRoomTable; data->room != ROOM_NONE; data++) {
-        if (data->room == room) {
-            return data;
+    for (SCE_ROOM_DATA *pData = SceRoomTable; pData->room != ROOM_NONE; pData++) {
+        if (pData->room == room) {
+            return pData;
         }
     }
     return 0;
@@ -744,27 +744,27 @@ SCE_ROOM_DATA *cScenario::getRoomData(u16 room) {
 
 void cScenario::setOmSuspend(bool on) {
     for (cObjBase **p = objbaseArray.begin(); p < objbaseArray.end(); p++) {
-        cOmBase *om = (cOmBase *)*p;
-        if (isIdInRange(om->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
+        cOmBase *pOm = (cOmBase *)*p;
+        if (isIdInRange(pOm->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
             if (on == true) {
-                if (!bitTest(om->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND)) {
-                    om->m_ModelFlag |= cObj::MODEL_SUSPEND;
+                if (!bitTest(pOm->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND)) {
+                    pOm->m_ModelFlag |= cObj::MODEL_SUSPEND;
                 }
             } else {
-                om->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
+                pOm->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
             }
         }
     }
 }
 
-int cScenario::isOmBreak(cOmBase *om) {
-    if (!om) {
+int cScenario::isOmBreak(cOmBase *pOm) {
+    if (!pOm) {
         return 1;
     }
-    if (g_RoomSave.isOmBreak(om->m_SaveName) == 1) {
+    if (g_RoomSave.isOmBreak(pOm->m_SaveName) == 1) {
         return 1;
     }
-    if (bitTest(om->m_OmStat, cOmBase::OM_STAT_NO_BREAK)) {
+    if (bitTest(pOm->m_OmStat, cOmBase::OM_STAT_NO_BREAK)) {
         return 1;
     }
     return 0;

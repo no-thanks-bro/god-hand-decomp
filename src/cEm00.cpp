@@ -51,7 +51,7 @@
 #include "debugParam.h"
 #include "turn.h"
 
-int GetEm00CharIndex(eObjId id, eObjId kind);
+int GetEm00CharIndex(eObjId fileId, eObjId id);
 void KillMotionEffectSub(cGameObj *pObj);
 
 /* m_Rno0 */

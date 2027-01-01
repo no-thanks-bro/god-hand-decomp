@@ -40,24 +40,24 @@ int cAreaCamManager::search(const cVec &pos) {
     if (!m_pArea) {
         return 0;
     }
-    AREA_CAM *hit = false;
+    AREA_CAM *pHit = false;
     u8 priority = 0xFF;
     for (u32 i = 0; i < m_Head.m_Num; i++) {
         AREA_CAM *area = &m_pArea[i];
         if (area == m_pHit) {
             if (area->isIn(pos, area->m_LeaveScale) && area->m_Priority < priority) {
-                hit = area;
+                pHit = area;
                 priority = area->m_Priority;
             }
         } else {
             if (area->isIn(pos) && area->m_Priority < priority) {
-                hit = area;
+                pHit = area;
                 priority = area->m_Priority;
             }
         }
     }
-    if (hit) {
-        m_pHit = hit;
+    if (pHit) {
+        m_pHit = pHit;
         return 1;
     }
     m_pHit = 0;
@@ -106,8 +106,8 @@ f32 cAreaCamManager::calcLookAtRate(cVec dir, cVec rot) {
 }
 
 void cAreaCamManager::move(cPlCamera *camera) {
-    cPlBase *pl = Getplayer();
-    search(*pl->m_pPos);
+    cPlBase *pPl = Getplayer();
+    search(*pPl->m_pPos);
     f32 angle = camera->m_Normal.m_Rot.x;
     f32 dist = camera->m_Normal.m_Dist;
     AREA_CAM *area = m_pHit;
@@ -120,8 +120,8 @@ void cAreaCamManager::move(cPlCamera *camera) {
             camera->m_Normal.m_Offset.y = m_Head.m_Height;
             break;
         case AREA_CAM::KIND_LOOK_AT: {
-            cVec pos = *pl->m_pPos;
-            cVec rot = pl->m_Rot;
+            cVec pos = *pPl->m_pPos;
+            cVec rot = pPl->m_Rot;
             f32 newAngle;
             f32 newDist;
             calcLookAt(&newAngle, &newDist, pos, rot);

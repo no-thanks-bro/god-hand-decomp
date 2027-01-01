@@ -104,10 +104,10 @@ public:
     int getFreeNode();         /* -1: all are used */
     int getGroupEmNum(int group);
     cEmBase *EntryEm(SET_EM_DATA *pData, int group, cEmBase *pParent); /* 0: it could not be made */
-    int ReleaseEm(cEmBase *em);
+    int ReleaseEm(cEmBase *pEm);
     cEm00 *GetEm(u8 no); /* 0: there is none */
     void ReleaseEmAll();
-    bool ChkActiveEm(cEmBase *em);
+    bool ChkActiveEm(cEmBase *pEm);
     /* the enemy or object nearest to the direction ang. type 0 and 2: only one that can be seen; 2: also at another height */
     cObj *GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, u32 type);
     cEmBase *SetEmAnger(cVec pos, f32 ang, f32 range, f32 angRange); /* the nearest one that took notice */

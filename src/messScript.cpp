@@ -501,12 +501,12 @@ inline void pushVoice(MessScript *mess, int no) {
 }
 
 void MessScript::playVoice() {
-    cObj *obj = 0;
+    cObj *pObj = 0;
     int id = m_VoiceId;
     if (m_VoiceKind == VOICE_OBJ) {
-        obj = m_pObj;
+        pObj = m_pObj;
     }
-    playSe(id, 0, obj);
+    playSe(id, 0, pObj);
     pushVoice(this, 0);
     m_Flag &= ~FLAG_SPEAK;
 }
@@ -694,16 +694,16 @@ int MessScript::codeStop() {
 }
 
 int MessScript::codeEffect() {
-    cObj *obj = getSpeaker((const char *)&m_pScript[4]);
+    cObj *pObj = getSpeaker((const char *)&m_pScript[4]);
     eEffId id = (eEffId)(m_pScript[3] + 1);
     switch ((u32)((m_pScript[2] << 16) | m_pScript[1])) {
     case 0x45524F43: /* "CORE" */
     case 0x65726F63: /* "core" */
-        SetEffect(eEffDataType_Core, id, obj, 0, -1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Core, id, pObj, 0, -1, EFF_OWNER_SAME);
         break;
     case 0x4D4F4F52: /* "ROOM" */
     case 0x6D6F6F72: /* "room" */
-        SetEffect(eEffDataType_Room, id, obj, 0, -1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Room, id, pObj, 0, -1, EFF_OWNER_SAME);
         break;
     }
     return CODE_NEXT;
@@ -970,10 +970,10 @@ cObj *MessScript::getSpeaker(const char *name) {
     return getNearestObj(id, &pos, -1.0f);
 }
 
-void MessScript::playSe(int blk, s16 no, cObj *obj) {
+void MessScript::playSe(int blk, s16 no, cObj *pObj) {
     if (!flagTest(Sys.m_Flag58c, cSys::FLAG58C_NO_MESSAGE)) {
-        if (obj != 0) {
-            Snd.SeCall((eSeBlk)blk, no, *obj, 0, 0, 0, 0);
+        if (pObj != 0) {
+            Snd.SeCall((eSeBlk)blk, no, *pObj, 0, 0, 0, 0);
         } else {
             Snd.SeCall((eSeBlk)blk, no, -1, -1, 0, 0);
         }

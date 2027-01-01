@@ -47,26 +47,26 @@ static void (cEma2::*R1_move_func[])() = {
 };
 
 /* GUESS: the names of both */
-inline void fadeOut(cObj *obj) {
-    if (obj->m_Color.w > 1.0f) {
-        obj->m_Color.w = 1.0f;
+inline void fadeOut(cObj *pObj) {
+    if (pObj->m_Color.w > 1.0f) {
+        pObj->m_Color.w = 1.0f;
     }
-    obj->m_Color.w -= 0.1f;
-    obj->m_ModelFlag |= cObj::MODEL_FADE;
-    if (obj->m_Color.w <= 0.15f) {
-        obj->m_Color.w = 0.0f;
-        obj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
-        obj->m_ModelFlag &= ~cObj::MODEL_FADE;
+    pObj->m_Color.w -= 0.1f;
+    pObj->m_ModelFlag |= cObj::MODEL_FADE;
+    if (pObj->m_Color.w <= 0.15f) {
+        pObj->m_Color.w = 0.0f;
+        pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        pObj->m_ModelFlag &= ~cObj::MODEL_FADE;
     }
 }
 
-inline void fadeIn(cObj *obj) {
-    obj->m_Color.w += 0.1f;
-    if (obj->m_Color.w >= 1.0f) {
-        obj->m_Color.w = 1.0f;
-        obj->m_ModelFlag &= ~cObj::MODEL_FADE;
+inline void fadeIn(cObj *pObj) {
+    pObj->m_Color.w += 0.1f;
+    if (pObj->m_Color.w >= 1.0f) {
+        pObj->m_Color.w = 1.0f;
+        pObj->m_ModelFlag &= ~cObj::MODEL_FADE;
     } else {
-        obj->m_ModelFlag |= cObj::MODEL_FADE;
+        pObj->m_ModelFlag |= cObj::MODEL_FADE;
     }
 }
 
@@ -762,21 +762,21 @@ void cEma2::R1_move_wait() {
 }
 
 /* GUESS: the name */
-inline void setRunMotion(cEma2 *em) {
-    if (em->m_Hp < em->m_HpMax) {
-        if (em->m_EmKind != OBJ_ID_EMA7 && em->m_EmKind != OBJ_ID_EMAB) {
-            SetMotion(em, em->m_pData[cEma2::DATA_RUN_HURT] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN_HURT + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+inline void setRunMotion(cEma2 *pEm) {
+    if (pEm->m_Hp < pEm->m_HpMax) {
+        if (pEm->m_EmKind != OBJ_ID_EMA7 && pEm->m_EmKind != OBJ_ID_EMAB) {
+            SetMotion(pEm, pEm->m_pData[cEma2::DATA_RUN_HURT] + (u32)pEm->m_pData, pEm->m_pData[cEma2::DATA_RUN_HURT + 1] + (u32)pEm->m_pData, 10, 0.0f, 0, 0);
         } else {
-            SetMotion(em, em->m_pData[cEma2::DATA_RUN_2] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN_2 + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+            SetMotion(pEm, pEm->m_pData[cEma2::DATA_RUN_2] + (u32)pEm->m_pData, pEm->m_pData[cEma2::DATA_RUN_2 + 1] + (u32)pEm->m_pData, 10, 0.0f, 0, 0);
         }
-    } else if (em->m_EmKind != OBJ_ID_EMA7 && em->m_EmKind != OBJ_ID_EMAB) {
+    } else if (pEm->m_EmKind != OBJ_ID_EMA7 && pEm->m_EmKind != OBJ_ID_EMAB) {
         if (irand() & 1) {
-            SetMotion(em, em->m_pData[cEma2::DATA_RUN] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+            SetMotion(pEm, pEm->m_pData[cEma2::DATA_RUN] + (u32)pEm->m_pData, pEm->m_pData[cEma2::DATA_RUN + 1] + (u32)pEm->m_pData, 10, 0.0f, 0, 0);
         } else {
-            SetMotion(em, em->m_pData[cEma2::DATA_RUN_2] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN_2 + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+            SetMotion(pEm, pEm->m_pData[cEma2::DATA_RUN_2] + (u32)pEm->m_pData, pEm->m_pData[cEma2::DATA_RUN_2 + 1] + (u32)pEm->m_pData, 10, 0.0f, 0, 0);
         }
     } else {
-        SetMotion(em, em->m_pData[cEma2::DATA_RUN] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+        SetMotion(pEm, pEm->m_pData[cEma2::DATA_RUN] + (u32)pEm->m_pData, pEm->m_pData[cEma2::DATA_RUN + 1] + (u32)pEm->m_pData, 10, 0.0f, 0, 0);
     }
 }
 

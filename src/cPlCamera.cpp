@@ -41,12 +41,12 @@ void cPlCamera::calc() {
     m_Rot = calcRotation(m_Pos, m_Target);
 }
 
-void cPlCamera::SetNormalZoomOutMode(SET_PL_CAM_ZOOM_OUT_PARAM *param, bool keep) {
-    if (param) {
-        m_Normal.m_pObj = param->m_pObj;
-        m_Normal.m_Offset = param->m_Offset;
-        m_Normal.m_Rot = param->m_Rot;
-        m_Normal.m_Dist = param->m_Dist;
+void cPlCamera::SetNormalZoomOutMode(SET_PL_CAM_ZOOM_OUT_PARAM *pParam, bool keep) {
+    if (pParam) {
+        m_Normal.m_pObj = pParam->m_pObj;
+        m_Normal.m_Offset = pParam->m_Offset;
+        m_Normal.m_Rot = pParam->m_Rot;
+        m_Normal.m_Dist = pParam->m_Dist;
     } else if (Sys.m_RoomNo != 0x104) {
         m_Normal.m_pObj = Getplayer();
         m_Normal.m_Offset.x = -0.2f;
@@ -293,9 +293,9 @@ void cPlCamera::calcNormal() {
         if (m_AddHeight > 1.0f) {
             CamKind() = 1;
         }
-        cEm00 *em = (cEm00 *)((pl00 *)Getplayer())->m_pTarget;
-        if (isIdInRange(em->m_Id, OBJ_ID_EM00, OBJ_ID_OM00)) {
-            switch (em->m_EmKind) {
+        cEm00 *pEm = (cEm00 *)((pl00 *)Getplayer())->m_pTarget;
+        if (isIdInRange(pEm->m_Id, OBJ_ID_EM00, OBJ_ID_OM00)) {
+            switch (pEm->m_EmKind) {
             case OBJ_ID_EM04:
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -340,7 +340,7 @@ void cPlCamera::calcNormal() {
                 CamKind() = 6;
                 break;
             case OBJ_ID_EM64:
-                if (em->isEm63Shooting()) {
+                if (pEm->isEm63Shooting()) {
                     CamKind() = 10;
                 } else {
                     CamKind() = 7;

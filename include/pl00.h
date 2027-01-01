@@ -358,8 +358,8 @@ public:
     void dropThrowObj();
     void damageWeapon(int damage);
     void selectSize(); /* GUESS: the name */
-    void setCatched(cEm00 *em, int no); /* the state in which this enemy holds him */
-    void setCatchPos(cEm00 *em, const cVec &ofs, int mode, f32 angY);
+    void setCatched(cEm00 *pEm, int no); /* the state in which this enemy holds him */
+    void setCatchPos(cEm00 *pEm, const cVec &ofs, int mode, f32 angY);
     /* GUESS: the name */
     void stopAttackSe() {
         Snd.SeStop(m_AttackSe);
@@ -381,7 +381,7 @@ public:
     void moveHeat();  /* the gauge runs down, the light of his arm */
     void checkPlCamera(); /* does nothing */
     void checkTarget(int isDistance); /* clearTarget() when it is dead, gone, or with isDistance behind him or more than 6 m away */
-    bool isDownEm(cGameObj *obj); /* an enemy that lies on the ground */
+    bool isDownEm(cGameObj *pObj); /* an enemy that lies on the ground */
     int searchTarget(int type); /* m_pTarget: the nearest enemy, first in front of him; how far and how wide is chosen by type. GUESS: the name */
     /* the damage of his own blows does not kill him. GUESS: the name */
     void keepHp(int min) {

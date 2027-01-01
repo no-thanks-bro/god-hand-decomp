@@ -25,7 +25,7 @@ public:
     void alloc(u32 num);
     void clear();
     void add(u32 no, void *first, void *last);
-    void link(cOt *next);
+    void link(cOt *pNext);
 
     u64 *m_pTag;      /* 0x00 a tag of 16 bytes for each entry */
     u64 m_End[2] __attribute__((aligned(16))); /* 0x10 the tag behind the last entry: the end, or the next list */

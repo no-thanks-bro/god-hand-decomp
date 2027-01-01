@@ -236,13 +236,13 @@ static void initFloat() {
     cVec from;
     cVec to;
     for (int i = 0; i < cR608::FLOAT_NUM; i++) {
-        cOl21 *obj = (cOl21 *)objbaseArray.SearchOM(name[i]);
-        Room()->m_pFloat[i] = obj;
+        cOl21 *pObj = (cOl21 *)objbaseArray.SearchOM(name[i]);
+        Room()->m_pFloat[i] = pObj;
         if (Room()->m_pFloat[i]) {
-            cSceAtUnit *unit = g_SceAt.getUnit(AT_JUMP + i);
+            cSceAtUnit *pUnit = g_SceAt.getUnit(AT_JUMP + i);
             for (int j = 0; j < 4; j++) {
-                Room()->m_Corner[j].x = unit->m_Area.m_Corner[j].x - Room()->m_pFloat[i]->getPos()->x;
-                Room()->m_Corner[j].z = unit->m_Area.m_Corner[j].z - Room()->m_pFloat[i]->getPos()->z;
+                Room()->m_Corner[j].x = pUnit->m_Area.m_Corner[j].x - Room()->m_pFloat[i]->getPos()->x;
+                Room()->m_Corner[j].z = pUnit->m_Area.m_Corner[j].z - Room()->m_pFloat[i]->getPos()->z;
             }
             g_SceAt.getCenterPos(AT_FLOAT_MOVE + i * 2, from);
             g_SceAt.getCenterPos(AT_FLOAT_MOVE + 1 + i * 2, to);
@@ -259,12 +259,12 @@ static void initFloat() {
 static void taskJumpArea() {
     while (1) {
         for (int i = 0; i < cR608::FLOAT_NUM; i++) {
-            cSceAtUnit *unit = g_SceAt.getUnit(AT_JUMP + i);
+            cSceAtUnit *pUnit = g_SceAt.getUnit(AT_JUMP + i);
             if (Room()->m_pFloat[i]) {
                 cVec pos = *Room()->m_pFloat[i]->getPos();
                 for (int j = 0; j < 4; j++) {
-                    unit->m_Area.m_Corner[j].x = pos.x + Room()->m_Corner[j].x;
-                    unit->m_Area.m_Corner[j].z = pos.z + Room()->m_Corner[j].z;
+                    pUnit->m_Area.m_Corner[j].x = pos.x + Room()->m_Corner[j].x;
+                    pUnit->m_Area.m_Corner[j].z = pos.z + Room()->m_Corner[j].z;
                 }
             }
         }

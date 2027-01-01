@@ -118,13 +118,13 @@ void R305Init() {
     const u32 atNo[DOG_NUM] = {2,  3,  4,  5,  6,  7,  8,  9,  10, 11, 12, 13, 14, 15,
                                16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28};
     for (int i = 0; i < DOG_NUM; i++) {
-        cSceAtUnit *unit = g_SceAt.getUnit(atNo[i]);
-        if (!unit) {
+        cSceAtUnit *pUnit = g_SceAt.getUnit(atNo[i]);
+        if (!pUnit) {
             continue;
         }
         cVec pos;
         g_SceAt.getCenterPos(atNo[i], pos);
-        Room()->m_Dog[i].Create(pos, unit->m_Dir * 2 * (PI / 180.0f), 1.0f - (int)(Rnd() % 20) * 0.01f, Rnd() % cOm71::COLOR_NUM);
+        Room()->m_Dog[i].Create(pos, pUnit->m_Dir * 2 * (PI / 180.0f), 1.0f - (int)(Rnd() % 20) * 0.01f, Rnd() % cOm71::COLOR_NUM);
         Room()->m_Dog[i].setStat(cOm71::STAT_CHK_GROUND);
         Room()->m_Dog[i].setStat(cOm71::STAT_CHK_WALL);
         Room()->m_Dog[i].setStat(cOm71::STAT_CHK_SOLID);
@@ -410,10 +410,10 @@ void cR305_Chihuahua::SetParam() {
         cVec dir = (m_HomePos - m_Pos).normalize();
         m_HomeDot = sceVu0InnerProduct(dir.v, mtx.m[3]);
     }
-    cPlBase *player = Getplayer();
-    if (player) {
-        m_PlPos = *player->m_pPos;
-        m_PlRot = player->m_Rot;
+    cPlBase *pPlayer = Getplayer();
+    if (pPlayer) {
+        m_PlPos = *pPlayer->m_pPos;
+        m_PlRot = pPlayer->m_Rot;
         {
             cVec d = m_PlPos - m_Pos;
             m_PlDist = sqrtf(d.magnitudeSq());

@@ -38,7 +38,7 @@ public:
     virtual void calc();
     virtual ~cPlCamera();
 
-    void SetNormalZoomOutMode(SET_PL_CAM_ZOOM_OUT_PARAM *param, bool keep); /* param 0: as usual; keep: starts from the last camera */
+    void SetNormalZoomOutMode(SET_PL_CAM_ZOOM_OUT_PARAM *pParam, bool keep); /* pParam 0: as usual; keep: starts from the last camera */
     void setCamUpdate(u32 keep);
     /* GUESS: all names that follow */
     void moveNormal();

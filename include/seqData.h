@@ -66,8 +66,8 @@ struct SEQ_EFFECT {
 class cObjBase;
 struct SEQ_DATA_HEADER_1;
 
-int isSeqData(SEQ_DATA_HEADER_1 *seq); /* does the file begin as it must? GUESS: the name */
-void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq); /* what the sequence of the motion says for this frame */
+int isSeqData(SEQ_DATA_HEADER_1 *pSeq); /* does the file begin as it must? GUESS: the name */
+void Motion_seq_ctr(cObjBase *pObj, SEQ_DATA_HEADER_1 *pSeq); /* what the sequence of the motion says for this frame */
 SEQ_SPD_DATA Motion_seq_readSpdData(void *pData, u8 version);
 SEQ_SE_DATA Motion_seq_readSeData(void *pData, u8 version);
 SEQ_FLAG_DATA Motion_seq_readFlagData(void *pData, u8 version);

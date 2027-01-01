@@ -41,14 +41,14 @@ public:
         KIND_UNIT
     };
     /* GUESS: the names of these two */
-    void clear(cOtTag *next) {
-        m_pNext = next;
+    void clear(cOtTag *pNext) {
+        m_pNext = pNext;
         m_Kind = KIND_TAG;
     }
-    void add(cOtTag *unit) {
-        cUnit *next = m_pNext;
-        m_pNext = unit;
-        unit->m_pNext = next;
+    void add(cOtTag *pUnit) {
+        cUnit *pNext = m_pNext;
+        m_pNext = pUnit;
+        pUnit->m_pNext = pNext;
     }
 
     int m_Kind; /* 0x0C */
@@ -131,11 +131,11 @@ public:
     void move();
     void hide();
     void moveUnit();
-    void show(cActionButtonUnit *unit);
+    void show(cActionButtonUnit *pUnit);
     cActionButtonUnit *getFreeUnit();
     void clearOt();
-    void addOt(eScePriority priority, cActionButtonUnit *unit);
-    void delOt(cActionButtonUnit *unit);
+    void addOt(eScePriority priority, cActionButtonUnit *pUnit);
+    void delOt(cActionButtonUnit *pUnit);
     void set(eScePriority priority, eActType act, eActBtnType btn, void *func, void *arg, eActFunc kind);
     cActionButtonUnit *setCommandList(eScePriority priority, const cMatrix &mtx, COMMAND_LIST *list, u32 num);
 

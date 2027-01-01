@@ -63,7 +63,7 @@ public:
 
     const u16 *getMessageAddr(u16 no) const;
     const u16 *getRubyAddr(u16 no) const; /* 0: it has none; only the Japanese texts do */
-    int create(u32 no, cObj *obj, u8 group, s16 priority); /* MESS_NONE: it could not be made */
+    int create(u32 no, cObj *pObj, u8 group, s16 priority); /* MESS_NONE: it could not be made */
     u16 getMessNo(u16 kind, u16 no); /* GUESS: the name; the number of a message of the room */
     bool ckMessage(u16 no);
     int deleteMessNo(u16 no);

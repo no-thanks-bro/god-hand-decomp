@@ -37,7 +37,7 @@ struct MODEL_DATA {
 /* the joints behind the head of a mesh. GUESS: the name */
 class cModelData {
 public:
-    cModelData(const MESH_INFO *info) { m_pData = (const MODEL_DATA *)(info->m_Offset + (u32)info); }
+    cModelData(const MESH_INFO *pInfo) { m_pData = (const MODEL_DATA *)(pInfo->m_Offset + (u32)pInfo); }
     cModelData(const MODEL_DATA *const &data) { m_pData = data; }
     ~cModelData() {}
     const JOINT *getJoint(int no) const { return m_pData->getJoint(no); }
@@ -136,11 +136,11 @@ public:
 
     cModel();
     virtual ~cModel();
-    int setupModel(const SCR_HEADER *data, u32 tex, bool unused, bool isArchive);
+    int setupModel(const SCR_HEADER *pData, u32 tex, bool unused, bool isArchive);
     int setTextureExchange(const u32 *pTex, const void *pExchange, int no); /* no: of the lists in pExchange */
     /* GUESS: the names of these */
     cParts *searchParts(int no);           /* along the list, before m_ppParts stands */
-    int createParts(const MODEL_DATA *data); /* 0: no part is left */
+    int createParts(const MODEL_DATA *pData); /* 0: no part is left */
     void removeParts();
     void calcParts();
     void calcWorldParts();

@@ -192,9 +192,9 @@ static int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true &&
-            em->m_HpBarType != 1) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && pEm->checkDeadFlag() != true &&
+            pEm->m_HpBarType != 1) {
             num++;
         }
     }
@@ -289,9 +289,9 @@ static void taskKeyEm() {
     em.StartAction();
     Room()->m_EmNum++;
     em.SetKeepLength(25.0f);
-    cGameObj *obj = (cGameObj *)g_EmManage.GetEm(em.m_No);
-    if (obj) {
-        g_CollSolidManage.SetPriority(obj, (cCollisionSolidManageUnit::ePRIORITY)4);
+    cGameObj *pObj = (cGameObj *)g_EmManage.GetEm(em.m_No);
+    if (pObj) {
+        g_CollSolidManage.SetPriority(pObj, (cCollisionSolidManageUnit::ePRIORITY)4);
     }
     while (em.isDead() != true) {
         Sce()->sleep(1);
@@ -395,8 +395,8 @@ static void taskCabin() {
     Sce()->sleep(15);
     while (1) {
         bool found = false;
-        for (EM_NODE *node = g_EmManage.m_List.m_pTop; node; node = node->m_pNext) {
-            if (node->m_pEm && node->m_pEm->m_HpBarType) {
+        for (EM_NODE *pNode = g_EmManage.m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+            if (pNode->m_pEm && pNode->m_pEm->m_HpBarType) {
                 found = true;
             }
         }
@@ -423,9 +423,9 @@ static void setDropItems() {
             items[no] = old;
         }
         for (int i = 0; i < ITEM_BOX_NUM; i++) {
-            cOmBase *box = objbaseArray.SearchOM(names[i]);
-            if (box) {
-                box->m_DropItem = items[i];
+            cOmBase *pBox = objbaseArray.SearchOM(names[i]);
+            if (pBox) {
+                pBox->m_DropItem = items[i];
             }
         }
     }
@@ -445,13 +445,13 @@ static void setDropItems() {
             }
         }
     }
-    cOmBase *obj = objbaseArray.SearchOM("tre00");
-    if (obj) {
-        obj->m_DropItem = OBJ_ID_ITEM_KEY;
+    cOmBase *pObj = objbaseArray.SearchOM("tre00");
+    if (pObj) {
+        pObj->m_DropItem = OBJ_ID_ITEM_KEY;
     }
-    obj = objbaseArray.SearchOM("tre01");
-    if (obj) {
-        obj->m_DropItem = 0x90A;
+    pObj = objbaseArray.SearchOM("tre01");
+    if (pObj) {
+        pObj->m_DropItem = 0x90A;
     }
 }
 
@@ -563,9 +563,9 @@ static void taskCloseCabin() {
 /* GUESS: the name; the thing that turns about its foot goes away at once */
 static void removeOl16() {
     for (cObj **p = objArray.begin(); p != objArray.end(); p++) {
-        cObj *obj = *p;
-        if (obj->m_Id == OBJ_ID_OL16) {
-            obj->m_Rno0 = 2; /* R0_die */
+        cObj *pObj = *p;
+        if (pObj->m_Id == OBJ_ID_OL16) {
+            pObj->m_Rno0 = 2; /* R0_die */
         }
     }
 }

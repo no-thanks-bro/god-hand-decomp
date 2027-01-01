@@ -135,9 +135,9 @@ static void checkTrap() {
         Sce()->sleep(1);
     }
     cEmWrap em0(0); /* not used */
-    cEm00 *em = g_EmManage.GetEm(0);
-    if (em) {
-        if (em->m_Hp <= 0) {
+    cEm00 *pEm = g_EmManage.GetEm(0);
+    if (pEm) {
+        if (pEm->m_Hp <= 0) {
             Sce()->exit();
         }
     } else {
@@ -179,8 +179,8 @@ static void checkTrapBattle() {
     Sce()->sleep(15);
     while (1) {
         bool found = false;
-        for (EM_NODE *node = g_EmManage.m_List.m_pTop; node; node = node->m_pNext) {
-            if (node->m_pEm && node->m_pEm->m_HpBarType) {
+        for (EM_NODE *pNode = g_EmManage.m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+            if (pNode->m_pEm && pNode->m_pEm->m_HpBarType) {
                 found = true;
             }
         }

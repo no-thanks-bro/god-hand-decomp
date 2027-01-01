@@ -108,11 +108,11 @@ static void initSlot1() {
     objScroll *zfiverL = (objScroll *)scrArray.SearchScroll("zfiver_l");
     objScroll *wfiver = (objScroll *)scrArray.SearchScroll("wfiver");
     objScroll *wfiverL = (objScroll *)scrArray.SearchScroll("wfiver_l");
-    Slot1 *slot = &Room()->m_Slot1;
-    slot->m_pZfiver = zfiver;
-    slot->m_pZfiverL = zfiverL;
-    slot->m_pWfiver = wfiver;
-    slot->m_pWfiverL = wfiverL;
+    Slot1 *pSlot = &Room()->m_Slot1;
+    pSlot->m_pZfiver = zfiver;
+    pSlot->m_pZfiverL = zfiverL;
+    pSlot->m_pWfiver = wfiver;
+    pSlot->m_pWfiverL = wfiverL;
     Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_PRICE] = 300;
     Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_777] = 50000;
     Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_BAR] = 10000;

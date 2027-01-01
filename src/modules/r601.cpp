@@ -107,7 +107,7 @@ static void taskGate();
 static void taskEm();
 static void initBattle();
 static void taskBattle();
-static void startEscape(cEmWrap *em);
+static void startEscape(cEmWrap *pEm);
 static void taskWheel();
 static void setDoor(int mode, int no);
 static void setGate(int mode);
@@ -168,9 +168,9 @@ void cR601::Initialize() {
 static void taskOm50() {
     Sce()->sleep(30);
     while (1) {
-        cObjBase *obj = (cObjBase *)CreateObj(OBJ_ID_OM50, OBJ_ID_NONE);
-        if (obj) {
-            obj->Initialize();
+        cObjBase *pObj = (cObjBase *)CreateObj(OBJ_ID_OM50, OBJ_ID_NONE);
+        if (pObj) {
+            pObj->Initialize();
         }
         f32 time = 280.0f;
         while (1) {
@@ -441,11 +441,11 @@ static void taskBattle() {
         u32 itemId[] = {0xA67, OBJ_ID_ITEM_GOLD_2000, OBJ_ID_ITEM_3D1};
         for (int i = 0; i < cR601::HUMAN_NUM; i++) {
             if (alive[i]) {
-                cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
-                if (item) {
-                    item->Initialize();
-                    item->setPos(itemPos[i]);
-                    item->m_DropItem = itemId[i];
+                cOmItem *pItem = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
+                if (pItem) {
+                    pItem->Initialize();
+                    pItem->setPos(itemPos[i]);
+                    pItem->m_DropItem = itemId[i];
                 }
             }
         }
@@ -466,7 +466,7 @@ static void taskBattle() {
     Sce()->exit();
 }
 
-static void startEscape(cEmWrap *em) {
+static void startEscape(cEmWrap *pEm) {
 }
 
 /* turns the wheel and the three people on it */

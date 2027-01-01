@@ -57,10 +57,10 @@ static CLOTH_COLLISION ClothCollision[] = {
 
 int cEm7a::Initialize() {
     int ret = 0;
-    const SCR_HEADER *model = (const SCR_HEADER *)DATA(1);
+    const SCR_HEADER *pModel = (const SCR_HEADER *)DATA(1);
     u32 tex = DATA(2);
 
-    if (setupModel(model, tex, false, false)) {
+    if (setupModel(pModel, tex, false, false)) {
         ret = 1;
         m_ObjFlag |= CLOTH_READY;
         m_RaderMark = -1;
@@ -106,17 +106,17 @@ void cEm7a::Move() {
     if (m_ObjFlag & CLOTH_FOLLOW) {
         if (m_pParentObj) {
             cVec diff;
-            cParts *root = getParts(0);
-            cParts *parent = m_pParentObj->getParts(m_ParentPartsNo);
-            if (root) {
-                if (parent) {
-                    diff = *parent->m_pPos - *root->m_pPos;
-                    cParts *parts = m_pNext;
+            cParts *pRoot = getParts(0);
+            cParts *pParent = m_pParentObj->getParts(m_ParentPartsNo);
+            if (pRoot) {
+                if (pParent) {
+                    diff = *pParent->m_pPos - *pRoot->m_pPos;
+                    cParts *pParts = m_pNext;
                     for (int i = 0; i < m_PartsNum; i++) {
-                        parts->m_Mtx.m[3][0] += diff.x;
-                        parts->m_Mtx.m[3][1] += diff.y;
-                        parts->m_Mtx.m[3][2] += diff.z;
-                        parts = parts->m_pNext;
+                        pParts->m_Mtx.m[3][0] += diff.x;
+                        pParts->m_Mtx.m[3][1] += diff.y;
+                        pParts->m_Mtx.m[3][2] += diff.z;
+                        pParts = pParts->m_pNext;
                     }
                     ClothReset(this, &m_Cloth, m_Pen);
                 }
@@ -124,12 +124,12 @@ void cEm7a::Move() {
         }
     }
     if (m_pParentObj) {
-        cParts *parent = m_pParentObj->getParts(m_ParentPartsNo);
+        cParts *pParent = m_pParentObj->getParts(m_ParentPartsNo);
         *m_pPos = *m_pParentObj->m_pPos;
-        if (parent) {
-            *getParts(0)->m_pPos = *parent->m_pPos;
+        if (pParent) {
+            *getParts(0)->m_pPos = *pParent->m_pPos;
         }
-        m_Rot = parent->m_Rot;
+        m_Rot = pParent->m_Rot;
         m_Color.w = m_pParentObj->m_Color.w;
         m_ModelFlag &= ~MODEL_FADE;
         m_ModelFlag |= m_pParentObj->m_ModelFlag & MODEL_FADE;
@@ -181,13 +181,13 @@ void cEm7a::moveCloth() {
         cMatrix mtx;
         cVec wind;
         f32 ang;
-        cParts *parts = body->getParts(MAN_CHEST);
-        if (parts) {
+        cParts *pParts = body->getParts(MAN_CHEST);
+        if (pParts) {
             wind.x = 0.0f;
             wind.y = 0.0f;
             wind.z = 1.0f;
-            wind *= parts->m_Mtx;
-            wind -= *parts->m_pPos;
+            wind *= pParts->m_Mtx;
+            wind -= *pParts->m_pPos;
             ang = capVu0Atan2(wind.x, wind.z);
         } else {
             ang = body->m_Rot.y;
@@ -203,16 +203,16 @@ void cEm7a::moveCloth() {
     ClothMove(this, &m_Cloth, m_Pen);
 }
 
-void cEm7a::SetParent(cObj *parent, u32 partsNo) {
-    if (parent) {
-        cParts *root = getParts(0);
-        if (root) {
-            cParts *parts = parent->getParts(partsNo);
-            if (parts) {
-                root->m_pParentParts = parts;
-                m_pParentObj = (cGameObj *)parent;
+void cEm7a::SetParent(cObj *pParent, u32 partsNo) {
+    if (pParent) {
+        cParts *pRoot = getParts(0);
+        if (pRoot) {
+            cParts *pParts = pParent->getParts(partsNo);
+            if (pParts) {
+                pRoot->m_pParentParts = pParts;
+                m_pParentObj = (cGameObj *)pParent;
                 m_ParentPartsNo = partsNo;
-                m_Cloth.m_pBody = parent;
+                m_Cloth.m_pBody = pParent;
                 m_Cloth.m_CollisionNum = sizeof(ClothCollision) / sizeof(ClothCollision[0]);
             }
         }

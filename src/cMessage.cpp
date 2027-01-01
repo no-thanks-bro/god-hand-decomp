@@ -14,13 +14,13 @@ void cMessage::systemInit() {
 }
 
 void cMessage::roomInit() {
-    MESS_DATA *data = (MESS_DATA *)SearchData(Sys.m_pRoomData, "MSD", Sys.m_Language);
-    getMessage()->m_pData[DATA_ROOM] = data;
+    MESS_DATA *pData = (MESS_DATA *)SearchData(Sys.m_pRoomData, "MSD", Sys.m_Language);
+    getMessage()->m_pData[DATA_ROOM] = pData;
     MessScript *mess = m_Mess;
     for (int i = 0; i < MESS_NUM - 1; i++) {
-        MessScript *next = mess + 1;
-        mess->link(0, next, 0, 0);
-        mess = next;
+        MessScript *pNext = mess + 1;
+        mess->link(0, pNext, 0, 0);
+        mess = pNext;
     }
     mess->link(0, 0, 0, 0);
     m_NextId = 1;
@@ -29,16 +29,16 @@ void cMessage::roomInit() {
 }
 
 const u16 *cMessage::getMessageAddr(u16 no) const {
-    MESS_DATA *data = m_pData[no >> 12];
-    return (const u16 *)((u8 *)data + data->m_Entry[no & 0xFFF].m_Text);
+    MESS_DATA *pData = m_pData[no >> 12];
+    return (const u16 *)((u8 *)pData + pData->m_Entry[no & 0xFFF].m_Text);
 }
 
 const u16 *cMessage::getRubyAddr(u16 no) const {
     if (Sys.m_Language == cSys::LANGUAGE_JP) {
-        MESS_DATA *data = m_pData[no >> 12];
-        int ruby = data->m_Entry[no & 0xFFF].m_Ruby;
+        MESS_DATA *pData = m_pData[no >> 12];
+        int ruby = pData->m_Entry[no & 0xFFF].m_Ruby;
         if (ruby != 0) {
-            return (const u16 *)((u8 *)data + ruby);
+            return (const u16 *)((u8 *)pData + ruby);
         }
         return 0;
     }
@@ -50,13 +50,13 @@ u16 cMessage::getMessNo(u16 kind, u16 no) {
     return messNo | (DATA_ROOM << 12);
 }
 
-int cMessage::create(u32 no, cObj *obj, u8 group, s16 priority) {
+int cMessage::create(u32 no, cObj *pObj, u8 group, s16 priority) {
     closeGroup(group);
     MessScript *mess = newWork(priority);
     if (mess == 0) {
         return MESS_NONE;
     }
-    mess->init(no, group, obj);
+    mess->init(no, group, pObj);
     return mess->m_Id;
 }
 
@@ -146,20 +146,20 @@ MessScript *cMessage::newWork(s16 priority) {
     }
     m_pFree = mess->unlink();
     mess->clear();
-    MessScript *prev = 0;
-    MessScript *next;
-    for (next = m_pTop; next; next = next->m_pNext) {
-        if (priority >= next->m_Priority) {
+    MessScript *pPrev = 0;
+    MessScript *pNext;
+    for (pNext = m_pTop; pNext; pNext = pNext->m_pNext) {
+        if (priority >= pNext->m_Priority) {
             break;
         }
-        prev = next;
+        pPrev = pNext;
     }
     m_NextId++;
     if (m_NextId == MESS_NONE) {
         m_NextId = 0;
     }
-    mess->link(prev, next, priority, m_NextId);
-    if (prev == 0) {
+    mess->link(pPrev, pNext, priority, m_NextId);
+    if (pPrev == 0) {
         m_pTop = mess;
     }
     return mess;
@@ -170,10 +170,10 @@ MessScript *cMessage::deleteWork(MessScript *mess) {
         m_pTop = mess->m_pNext;
     }
     mess->end();
-    MessScript *next = mess->unlink();
+    MessScript *pNext = mess->unlink();
     mess->link(0, m_pFree, 0, 0);
     m_pFree = mess;
-    return next;
+    return pNext;
 }
 
 u8 cMessage::isCamKeep() {

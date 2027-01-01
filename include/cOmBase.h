@@ -57,14 +57,14 @@ public:
     cOmBase();
     virtual ~cOmBase();
     virtual int Initialize();
-    virtual int setOmData(const OM_SET_DATA *data);
+    virtual int setOmData(const OM_SET_DATA *pData);
     virtual void Move();
     void setMeshColorFromLayer(u32 layer, f32 r, f32 g, f32 b);
     void setMeshAlphaFromLayer(u32 layer, f32 alpha);
     void setMeshDispFromLayer(u32 layer, bool disp);
     void setMeshTransFromLayer(u32 layer, bool trans);
-    int checkDamage(cDamageTake *take);
-    void setDamageFlag(cDamageTake *take);
+    int checkDamage(cDamageTake *pTake);
+    void setDamageFlag(cDamageTake *pTake);
     void setScrSollEnable(bool enable);
     int moveBegin(); /* 0 while the game stands still */
     void moveEnd();

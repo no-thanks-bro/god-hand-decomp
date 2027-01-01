@@ -61,18 +61,18 @@ f32 PathFinding::search(int *pPointNo, u32 max, int start, int goal, int depth) 
             }
             len = length[route[num - 1]];
         } else {
-            PATH_LINE *line = &m_pLine[point->m_pLineNo[lineNo[num - 1]]];
-            if (!bitCkTop(&line->m_Flag, PATH_LINE::ENABLE) && bitCkTop(&line->m_Flag, PATH_LINE::DISABLE)) {
+            PATH_LINE *pLine = &m_pLine[point->m_pLineNo[lineNo[num - 1]]];
+            if (!bitCkTop(&pLine->m_Flag, PATH_LINE::ENABLE) && bitCkTop(&pLine->m_Flag, PATH_LINE::DISABLE)) {
                 continue;
             }
-            if (bitCkTop(&line->m_Flag, PATH_LINE::ONE_WAY) && line->m_PointNo[1] == no) {
+            if (bitCkTop(&pLine->m_Flag, PATH_LINE::ONE_WAY) && pLine->m_PointNo[1] == no) {
                 continue;
             }
-            int next = line->getOther(no);
+            int next = pLine->getOther(no);
             if (isUsed[next] == true) {
                 continue;
             }
-            f32 nextLen = len + line->m_Length;
+            f32 nextLen = len + pLine->m_Length;
             if (length[next] < nextLen) {
                 continue;
             }

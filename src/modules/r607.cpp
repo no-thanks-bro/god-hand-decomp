@@ -209,11 +209,11 @@ static void addEm() {
     data.m_AppPattern = cEm00::APP_WAIT;
     data.m_No = 0xFF;
     Room()->m_pTorchEm = g_EmManage.EntryEm(&data, 0, 0);
-    cEm00 *em = (cEm00 *)Room()->m_pTorchEm;
-    if (em) {
+    cEm00 *pEm = (cEm00 *)Room()->m_pTorchEm;
+    if (pEm) {
         g_SceAt.getCenterPos(no + AT_ADD_EM_GOAL, pos);
-        em->StartAction();
-        em->setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+        pEm->StartAction();
+        pEm->setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
     }
     Room()->m_AddTimer = 450.0f;
     Room()->field_0x14 = 900.0f;
@@ -229,11 +229,11 @@ static void taskFire() {
         checkEmStart();
         checkAddEm();
         for (int i = 0; i < cR607::FIRE_NUM; i++) {
-            cSceAtUnit *unit = g_SceAt.getUnit(i + AT_FIRE);
+            cSceAtUnit *pUnit = g_SceAt.getUnit(i + AT_FIRE);
             if (hasTorch()) {
-                unit->ActTypeSet(ACT_TYPE_IGNITE, ACT_TYPE_NONE);
+                pUnit->ActTypeSet(ACT_TYPE_IGNITE, ACT_TYPE_NONE);
             } else {
-                unit->ActTypeSet(ACT_TYPE_CHECK, ACT_TYPE_NONE);
+                pUnit->ActTypeSet(ACT_TYPE_CHECK, ACT_TYPE_NONE);
             }
             if (ckRoomFlag(i)) {
                 if (Room()->m_FireTime[i] == 2700.0f) {
@@ -393,11 +393,11 @@ static void taskDoor() {
 
 /* the player has a torch in his hand */
 static int hasTorch() {
-    cOmWeapon *weapon = ((pl00 *)Getplayer())->m_pWeapon;
-    if (!weapon) {
+    cOmWeapon *pWeapon = ((pl00 *)Getplayer())->m_pWeapon;
+    if (!pWeapon) {
         return 0;
     }
-    return weapon->m_Id == OBJ_ID_OMB7;
+    return pWeapon->m_Id == OBJ_ID_OMB7;
 }
 
 /* two or more torches are in the room */
@@ -417,44 +417,44 @@ static int isTorchLeft() {
 /* shows the picture of the brazier that burns, or of the one that does not */
 static void setBrazier(int no, int isOn) {
     char name[32];
-    cObj *obj;
+    cObj *pObj;
     if (isOn) {
         sprintf(name, "Off_0%d", no + 1);
-        obj = scrArray.SearchScroll(name);
-        if (obj) {
-            obj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
-            obj->getMeshPtr(0)->m_Flag |= MESH::NO_DISP;
+        pObj = scrArray.SearchScroll(name);
+        if (pObj) {
+            pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+            pObj->getMeshPtr(0)->m_Flag |= MESH::NO_DISP;
         }
         sprintf(name, "On_0%d", no + 1);
-        obj = scrArray.SearchScroll(name);
-        if (obj) {
-            obj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            obj->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
+        pObj = scrArray.SearchScroll(name);
+        if (pObj) {
+            pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+            pObj->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
         }
         sprintf(name, "Blk_0%d", no + 1);
-        obj = scrArray.SearchScroll(name);
-        if (obj) {
-            obj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            obj->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
+        pObj = scrArray.SearchScroll(name);
+        if (pObj) {
+            pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+            pObj->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
         }
     } else {
         sprintf(name, "Off_0%d", no + 1);
-        obj = scrArray.SearchScroll(name);
-        if (obj) {
-            obj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            obj->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
+        pObj = scrArray.SearchScroll(name);
+        if (pObj) {
+            pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+            pObj->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
         }
         sprintf(name, "On_0%d", no + 1);
-        obj = scrArray.SearchScroll(name);
-        if (obj) {
-            obj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
-            obj->getMeshPtr(0)->m_Flag |= MESH::NO_DISP;
+        pObj = scrArray.SearchScroll(name);
+        if (pObj) {
+            pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+            pObj->getMeshPtr(0)->m_Flag |= MESH::NO_DISP;
         }
         sprintf(name, "Blk_0%d", no + 1);
-        obj = scrArray.SearchScroll(name);
-        if (obj) {
-            obj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
-            obj->getMeshPtr(0)->m_Flag |= MESH::NO_DISP;
+        pObj = scrArray.SearchScroll(name);
+        if (pObj) {
+            pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+            pObj->getMeshPtr(0)->m_Flag |= MESH::NO_DISP;
         }
     }
 }
@@ -498,9 +498,9 @@ static int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) &&
-            isSame(em->m_EmKind, OBJ_ID_EM01)) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) &&
+            isSame(pEm->m_EmKind, OBJ_ID_EM01)) {
             num++;
         }
     }

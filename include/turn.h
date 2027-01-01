@@ -10,8 +10,8 @@ f32 getTurnAng(const f32 *pos, f32 ang, const f32 *dest); /* the same without a 
 f32 Turn_dest_dir(f32 ang, f32 dest, f32 max);
 f32 Ang_mult_late(f32 ang, f32 dest, f32 rate); /* between the two angles; rate 1: ang */
 f32 Diff_theta(f32 ang1, f32 ang2); /* ang1 - ang2, from -PI to PI */
-/* 1: dest lies in front of pos, at most range to the side */
-int Dest_ck(const f32 *pos, f32 ang, const f32 *dest, f32 range);
+/* 1: dest lies in front of pos, at most max to the side */
+int Dest_ck(const f32 *pos, f32 ang, const f32 *dest, f32 max);
 
 /* GUESS: the name; an angle without its sign */
 inline f32 absF(const f32 &x) { return x < 0.0f ? -x : x; }

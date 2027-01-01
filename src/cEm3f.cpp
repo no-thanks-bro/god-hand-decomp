@@ -73,10 +73,10 @@ void cEm3f::vfunc_20() {
 
 int cEm3f::initModel() {
     SetSeqSEBase(this, 0);
-    const SCR_HEADER *model = (const SCR_HEADER *)SearchData(m_pData, "MD", 0);
+    const SCR_HEADER *pModel = (const SCR_HEADER *)SearchData(m_pData, "MD", 0);
     u32 tex = (u32)SearchData(m_pData, "TM3", 0);
     if (tex) {
-        return setupModel(model, tex, false, false);
+        return setupModel(pModel, tex, false, false);
     }
     return 0;
 }

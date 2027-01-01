@@ -566,7 +566,7 @@ void cSnd::SetSescr(u32 *data) {
         return;
     }
     do {
-        cSescr *next = p->m_pNext;
+        cSescr *pNext = p->m_pNext;
         p->m_pNext = 0;
         cSescr *top = m_pSescrTop;
         m_pSescrTop = p;
@@ -574,7 +574,7 @@ void cSnd::SetSescr(u32 *data) {
         p->m_IsPause = 0;
         p->m_State = cSescr::STATE_WAIT;
         p->m_SeId = 0;
-        if (!next) {
+        if (!pNext) {
             break;
         }
         p = p->GetNext();
@@ -765,15 +765,15 @@ int cSnd::SeCall(eSeBlk blk, s16 no, f32 *pos, u32 attr, int wait) {
     return p->Call(blk, no, pos, attr, wait);
 }
 
-int cSnd::SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 attr, int wait) {
+int cSnd::SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *pOwner, cParts *pParts, u32 attr, int wait) {
     s16 dataNo = blk;
 
     if (dataNo == SE_BLK_EM) {
         int id;
-        if (owner) {
-            id = GetSeId(((cGameObj *)owner)->m_EmKind);
+        if (pOwner) {
+            id = GetSeId(((cGameObj *)pOwner)->m_EmKind);
             if (id <= 0) {
-                id = owner->m_NewId;
+                id = pOwner->m_NewId;
             }
         } else {
             id = GetSeId(((cGameObj &)obj).m_EmKind);
@@ -794,7 +794,7 @@ int cSnd::SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 
     if (!p) {
         return 0;
     }
-    return p->Call(dataNo, no, obj, parts, attr, wait);
+    return p->Call(dataNo, no, obj, pParts, attr, wait);
 }
 
 void cSnd::SeStop(eSndId id) {
@@ -951,9 +951,9 @@ void cSnd::MoveListener() {
         m_ListenerKind = LISTENER_PLAYER;
     }
 
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     int kind = m_ListenerKind;
-    if (!pl) {
+    if (!pPl) {
         kind = LISTENER_CAMERA;
     }
     switch (kind) {
@@ -963,7 +963,7 @@ void cSnd::MoveListener() {
         break;
     case LISTENER_PLAYER: {
         cVec pos(0.0f, 1.5f, -0.1f);
-        sceVu0ApplyMatrix(pos, pl->m_Mtx, pos);
+        sceVu0ApplyMatrix(pos, pPl->m_Mtx, pos);
         memcpy(&m_ListenerPos, &pos, sizeof(m_ListenerPos));
         sceVu0FVECTOR eye;
         eye[0] = pos.x;
@@ -971,7 +971,7 @@ void cSnd::MoveListener() {
         eye[2] = pos.z;
         eye[3] = 1.0f;
         cMatrix unit;
-        cVec head(*pl->m_pPos);
+        cVec head(*pPl->m_pPos);
         head.y += 1.5f;
         cVec target;
         unit.setUnit();
@@ -992,7 +992,7 @@ void cSnd::MoveListener() {
         break;
     }
     case LISTENER_MIDDLE:
-        sceVu0AddVector(m_ListenerPos, CamWork()->m_Pos, *pl->m_pPos);
+        sceVu0AddVector(m_ListenerPos, CamWork()->m_Pos, *pPl->m_pPos);
         sceVu0ScaleVectorXYZ(m_ListenerPos, m_ListenerPos, 0.5f);
         sceVu0CopyMatrix(m_ListenerMtx, CamWork()->m_ViewMtx);
         break;

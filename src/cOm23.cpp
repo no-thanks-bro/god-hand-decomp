@@ -70,11 +70,11 @@ int cOm23::Initialize() {
     cVec boardPos;
     MtxGetTrans(boardPos, getParts(PartsGroup[GROUP_BOARD][0])->m_LocalMtx);
     for (u32 i = 0; i < num; i++) {
-        cParts *parts = getParts(PartsGroup[GROUP_BOARD_PIECES][0] + i);
+        cParts *pParts = getParts(PartsGroup[GROUP_BOARD_PIECES][0] + i);
         cVec pos;
-        MtxGetTrans(pos, parts->m_LocalMtx);
+        MtxGetTrans(pos, pParts->m_LocalMtx);
         pos = pos - boardPos;
-        MtxSetTrans(parts->m_LocalMtx, pos);
+        MtxSetTrans(pParts->m_LocalMtx, pos);
     }
     return 1;
 }

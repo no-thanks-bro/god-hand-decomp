@@ -183,8 +183,8 @@ static void taskStartEm() {
         if (g_SceAt.isHit(AT_START_0, SCE_HIT_IN)) {
             cEmWrap em(61);
             em.StartAction();
-            cEm00 *obj = EmManage().GetEm(em.getNo());
-            Snd.SeCall(SE_BLK_ROOM, 105, *obj, 0, 0, 0, 0);
+            cEm00 *pObj = EmManage().GetEm(em.getNo());
+            Snd.SeCall(SE_BLK_ROOM, 105, *pObj, 0, 0, 0, 0);
             break;
         }
         Sce()->sleep(1);
@@ -195,8 +195,8 @@ static void taskStartEm() {
             for (int i = 0; i < 4; i++) {
                 ems[i].StartAction();
             }
-            cEm00 *obj = EmManage().GetEm(ems[1].getNo());
-            Snd.SeCall(SE_BLK_ROOM, 106, *obj, 0, 0, 0, 0);
+            cEm00 *pObj = EmManage().GetEm(ems[1].getNo());
+            Snd.SeCall(SE_BLK_ROOM, 106, *pObj, 0, 0, 0, 0);
             break;
         }
         Sce()->sleep(1);

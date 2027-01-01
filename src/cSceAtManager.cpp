@@ -231,12 +231,12 @@ void cSceAtManager::makeJumpUnit() {
     for (u32 i = 0; i < JUMP_UNIT_NUM; i++) {
         m_pJumpUnit[i] = 0;
     }
-    SCE_JUMP_FILE *file = (SCE_JUMP_FILE *)SearchData(Sys.m_pRoomData, "JMP", 0);
-    if (!file) {
+    SCE_JUMP_FILE *pFile = (SCE_JUMP_FILE *)SearchData(Sys.m_pRoomData, "JMP", 0);
+    if (!pFile) {
         return;
     }
     u32 num = 0;
-    for (u32 i = 0; i < file->m_Num; i++) {
+    for (u32 i = 0; i < pFile->m_Num; i++) {
         if (num >= JUMP_UNIT_NUM) {
             return;
         }
@@ -247,7 +247,7 @@ void cSceAtManager::makeJumpUnit() {
         if (!m_pJumpUnit[num]) {
             return;
         }
-        SCE_JUMP_POINT *point = &file->m_Point[i];
+        SCE_JUMP_POINT *point = &pFile->m_Point[i];
         if (point->m_RoomNo == Sys.m_RoomNo && point->m_No == i) {
             continue;
         }
@@ -278,16 +278,16 @@ void cSceAtManager::move() {
 }
 
 void cSceAtManager::moveBegin() {
-    cSceAtUnit *unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
-        if (bitCkTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ON)) {
-            bitOnTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
+    cSceAtUnit *pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
+        if (bitCkTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ON)) {
+            bitOnTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
         }
-        bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
-        bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_PUSH);
-        bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_5);
-        bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
+        bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
+        bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_PUSH);
+        bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_5);
+        bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
     }
 }
 
@@ -297,20 +297,20 @@ struct SCE_AT_FUNC_DATA {
     u8 isAlways;
 };
 
-static int execNone(cSceAtUnit *unit, u32 trg);
-static int execJump(cSceAtUnit *unit, u32 trg);
-static int execFunc(cSceAtUnit *unit, u32 trg);
-static int execFlag(cSceAtUnit *unit, u32 trg);
-static int execMess(cSceAtUnit *unit, u32 trg);
-static int exec5(cSceAtUnit *unit, u32 trg);
-static int execButton(cSceAtUnit *unit, u32 trg);
-static int execDisp(cSceAtUnit *unit, u32 trg);
-static int exec8(cSceAtUnit *unit, u32 trg);
-static int exec9(cSceAtUnit *unit, u32 trg);
-static int exec10(cSceAtUnit *unit, u32 trg);
-static int execFall(cSceAtUnit *unit, u32 trg);
-static int exec12(cSceAtUnit *unit, u32 trg);
-static int exec13(cSceAtUnit *unit, u32 trg);
+static int execNone(cSceAtUnit *pUnit, u32 trg);
+static int execJump(cSceAtUnit *pUnit, u32 trg);
+static int execFunc(cSceAtUnit *pUnit, u32 trg);
+static int execFlag(cSceAtUnit *pUnit, u32 trg);
+static int execMess(cSceAtUnit *pUnit, u32 trg);
+static int exec5(cSceAtUnit *pUnit, u32 trg);
+static int execButton(cSceAtUnit *pUnit, u32 trg);
+static int execDisp(cSceAtUnit *pUnit, u32 trg);
+static int exec8(cSceAtUnit *pUnit, u32 trg);
+static int exec9(cSceAtUnit *pUnit, u32 trg);
+static int exec10(cSceAtUnit *pUnit, u32 trg);
+static int execFall(cSceAtUnit *pUnit, u32 trg);
+static int exec12(cSceAtUnit *pUnit, u32 trg);
+static int exec13(cSceAtUnit *pUnit, u32 trg);
 
 static SCE_AT_FUNC_DATA SceAtFunc[SCE_AT_NUM] = {
     {execNone, 1},
@@ -339,15 +339,15 @@ inline u8 isHitBit(const u32 *flag, u32 no) {
 }
 
 int cSceAtManager::hitCheckAll() {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     cVec front;
     cVec pos;
     front.set(0.0f, 0.4f, 1.0f);
     int isExec = 0;
     int on;
     int old;
-    MtxMulVec(front, pl->m_Mtx, front);
-    pos = *pl->m_pPos;
+    MtxMulVec(front, pPl->m_Mtx, front);
+    pos = *pPl->m_pPos;
     pos.y += 0.4f;
     cVec hit;
     if (ChkLine(pos, front, &hit, 0, 7, 0x10, 0, 0, 0, 0, 0, 0, true)) {
@@ -360,47 +360,47 @@ int cSceAtManager::hitCheckAll() {
     if (Sys.m_Key.m_On & 1) {
         trg |= AREA_TRG_HOLD;
     }
-    cSceAtUnit *unit = getTop();
+    cSceAtUnit *pUnit = getTop();
     while (1) {
         trg &= ~(AREA_TRG_ENTER | AREA_TRG_LEAVE | AREA_TRG_40);
-        unit = getNext(unit);
-        if (!unit) {
+        pUnit = getNext(pUnit);
+        if (!pUnit) {
             break;
         }
-        bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ENTER);
-        bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_LEAVE);
-        if (!unit->isEnable()) {
-            bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
+        bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ENTER);
+        bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_LEAVE);
+        if (!pUnit->isEnable()) {
+            bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
             continue;
         }
-        if (!hitCheckUnit(unit, front, pos)) {
-            bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
-            old = isHitBit(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
+        if (!hitCheckUnit(pUnit, front, pos)) {
+            bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
+            old = isHitBit(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
             if (!old) {
                 continue;
             }
             trg |= AREA_TRG_LEAVE;
-            bitOnTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_LEAVE);
+            bitOnTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_LEAVE);
         } else {
-            bitOnTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
+            bitOnTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
             if (trg & AREA_TRG_PUSH) {
-                bitOnTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_PUSH);
+                bitOnTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_PUSH);
             }
-            on = isHitBit(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
-            old = isHitBit(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
+            on = isHitBit(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
+            old = isHitBit(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
             if ((old ^ on) & on) {
                 trg |= AREA_TRG_ENTER;
-                bitOnTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ENTER);
+                bitOnTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ENTER);
             }
-            if (bitCkTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_5)) {
+            if (bitCkTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_5)) {
                 trg |= AREA_TRG_40;
             }
         }
-        if (unit->m_Id == SCE_AT_FUNC && !unit->m_pExecFunc) {
+        if (pUnit->m_Id == SCE_AT_FUNC && !pUnit->m_pExecFunc) {
             continue;
         }
         if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_UNPLAYABLE)) {
-            switch (unit->m_Id) {
+            switch (pUnit->m_Id) {
             case SCE_AT_DISP:
             case SCE_AT_8:
                 break;
@@ -408,117 +408,117 @@ int cSceAtManager::hitCheckAll() {
                 continue;
             }
         }
-        int id = unit->m_pExecFunc ? SCE_AT_FUNC : unit->m_Id;
-        if (unit->m_TrgType & AREA_TRG_ACT_BTN) {
-            if (isActBtnOk(unit) == 1) {
+        int id = pUnit->m_pExecFunc ? SCE_AT_FUNC : pUnit->m_Id;
+        if (pUnit->m_TrgType & AREA_TRG_ACT_BTN) {
+            if (isActBtnOk(pUnit) == 1) {
                 if (id == SCE_AT_BUTTON) {
-                    g_ActBtn.set((eScePriority)unit->m_Priority, (eActType)unit->m_ActType, ACT_BTN_TYPE_0, unit->m_Button.m_pFunc,
-                                 unit->m_Button.m_pArg, ACT_FUNC_CALL);
+                    g_ActBtn.set((eScePriority)pUnit->m_Priority, (eActType)pUnit->m_ActType, ACT_BTN_TYPE_0, pUnit->m_Button.m_pFunc,
+                                 pUnit->m_Button.m_pArg, ACT_FUNC_CALL);
                 } else {
-                    g_ActBtn.set((eScePriority)unit->m_Priority, (eActType)unit->m_ActType, ACT_BTN_TYPE_0, (void *)SceAtFunc[id].pFunc, unit,
+                    g_ActBtn.set((eScePriority)pUnit->m_Priority, (eActType)pUnit->m_ActType, ACT_BTN_TYPE_0, (void *)SceAtFunc[id].pFunc, pUnit,
                                  ACT_FUNC_SCE_AT);
                 }
             }
-        } else if ((unit->m_TrgType & trg) && id < SCE_AT_NUM) {
+        } else if ((pUnit->m_TrgType & trg) && id < SCE_AT_NUM) {
             if (!isExec || SceAtFunc[id].isAlways == 1) {
-                bitOnTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
-                if (SceAtFunc[id].pFunc(unit, trg) == 1) {
+                bitOnTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
+                if (SceAtFunc[id].pFunc(pUnit, trg) == 1) {
                     isExec = 1;
                 }
-                if (unit->m_TrgType & AREA_TRG_ONCE) {
-                    if (unit->m_Id != SCE_AT_FUNC || unit->m_pExecFunc) {
-                        unit->SetDisable(0);
+                if (pUnit->m_TrgType & AREA_TRG_ONCE) {
+                    if (pUnit->m_Id != SCE_AT_FUNC || pUnit->m_pExecFunc) {
+                        pUnit->SetDisable(0);
                     }
                 }
             }
         }
     }
-    unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        on = isHitBit(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
-        old = isHitBit(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
+    pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        on = isHitBit(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ON);
+        old = isHitBit(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_OLD);
         if ((old ^ on) & on) {
-            bitOnTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ENTER);
+            bitOnTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ENTER);
         } else {
-            bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_ENTER);
+            bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_ENTER);
         }
         if ((old ^ on) & old) {
-            bitOnTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_LEAVE);
+            bitOnTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_LEAVE);
         } else {
-            bitOffTop(&unit->m_HitFlag, cSceAtUnit::HIT_BIT_LEAVE);
+            bitOffTop(&pUnit->m_HitFlag, cSceAtUnit::HIT_BIT_LEAVE);
         }
     }
     return isExec;
 }
 
-int cSceAtManager::hitCheckUnit(cSceAtUnit *unit, const cVec &front, const cVec &pos) {
-    cPlBase *pl = Getplayer();
-    f32 dir = RAD(unit->m_Dir * 2);
+int cSceAtManager::hitCheckUnit(cSceAtUnit *pUnit, const cVec &front, const cVec &pos) {
+    cPlBase *pPl = Getplayer();
+    f32 dir = RAD(pUnit->m_Dir * 2);
     cArea area;
-    getWorldArea(area, unit);
-    if (unit->m_pObj) {
+    getWorldArea(area, pUnit);
+    if (pUnit->m_pObj) {
         f32 angY;
-        if (unit->m_PartsNo < 0) {
-            angY = unit->m_pObj->m_Rot.y;
+        if (pUnit->m_PartsNo < 0) {
+            angY = pUnit->m_pObj->m_Rot.y;
         } else {
-            angY = unit->m_pObj->getParts(unit->m_PartsNo)->m_Rot.y;
+            angY = pUnit->m_pObj->getParts(pUnit->m_PartsNo)->m_Rot.y;
         }
-        if (!(unit->m_Flag & cSceAtUnit::FLAG_NO_ROT)) {
+        if (!(pUnit->m_Flag & cSceAtUnit::FLAG_NO_ROT)) {
             dir = adjustAngle(dir + angY);
         }
-        if (unit->m_Flag & cSceAtUnit::FLAG_DIR) {
-            dir = adjustAngle(dir + RAD(unit->m_ObjDir * 2));
+        if (pUnit->m_Flag & cSceAtUnit::FLAG_DIR) {
+            dir = adjustAngle(dir + RAD(pUnit->m_ObjDir * 2));
         }
     }
     int isHit;
-    if (unit->m_HitType != AREA_HIT_PLAYER) {
+    if (pUnit->m_HitType != AREA_HIT_PLAYER) {
         isHit = area.HitCheck(front);
     } else {
         isHit = area.HitCheck(pos);
     }
-    if (isHit == 1 && (unit->m_HitType & AREA_HIT_ANGLE)) {
-        f32 diff = fpuAbs(dir - pl->m_Rot.y);
+    if (isHit == 1 && (pUnit->m_HitType & AREA_HIT_ANGLE)) {
+        f32 diff = fpuAbs(dir - pPl->m_Rot.y);
         if (diff > PI) {
             diff = 2.0f * PI - diff;
         }
-        if (diff > RAD(unit->m_DirRange * 2)) {
+        if (diff > RAD(pUnit->m_DirRange * 2)) {
             isHit = 0;
         }
     }
     return isHit;
 }
 
-int cSceAtManager::isActBtnOk(cSceAtUnit *unit) {
-    cPlBase *pl = Getplayer();
+int cSceAtManager::isActBtnOk(cSceAtUnit *pUnit) {
+    cPlBase *pPl = Getplayer();
     cVec pos[2];
     if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_KEY)) {
         return 0;
     }
-    pos[0] = *pl->m_pPos;
+    pos[0] = *pPl->m_pPos;
     pos[0].y += 1.0f;
     return 1;
 }
 
-void cSceAtManager::getWorldArea(cArea &area, const cSceAtUnit *unit) {
+void cSceAtManager::getWorldArea(cArea &area, const cSceAtUnit *pUnit) {
     cVec p[4];
     cMatrix mtx;
     cMatrix world;
-    area = unit->m_Area;
-    if (!unit->m_pObj) {
+    area = pUnit->m_Area;
+    if (!pUnit->m_pObj) {
         return;
     }
-    if (unit->m_PartsNo < 0) {
-        MtxCopy(world, unit->m_pObj->m_Mtx);
+    if (pUnit->m_PartsNo < 0) {
+        MtxCopy(world, pUnit->m_pObj->m_Mtx);
     } else {
-        MtxCopy(world, unit->m_pObj->getParts(unit->m_PartsNo)->m_Mtx);
+        MtxCopy(world, pUnit->m_pObj->getParts(pUnit->m_PartsNo)->m_Mtx);
     }
-    if (unit->m_Flag & cSceAtUnit::FLAG_NO_ROT) {
+    if (pUnit->m_Flag & cSceAtUnit::FLAG_NO_ROT) {
         MtxInitRotY(mtx, 0.0f);
         mtx.m[3][0] = world.m[3][0];
         mtx.m[3][1] = world.m[3][1];
         mtx.m[3][2] = world.m[3][2];
-    } else if (unit->m_Flag & cSceAtUnit::FLAG_DIR) {
-        f32 ang = adjustAngle(unit->m_pObj->m_Rot.y + RAD(unit->m_ObjDir * 2));
+    } else if (pUnit->m_Flag & cSceAtUnit::FLAG_DIR) {
+        f32 ang = adjustAngle(pUnit->m_pObj->m_Rot.y + RAD(pUnit->m_ObjDir * 2));
         MtxInitRotY(mtx, ang);
         mtx.m[3][0] = world.m[3][0];
         mtx.m[3][1] = world.m[3][1];
@@ -556,27 +556,27 @@ void cSceAtManager::getWorldArea(cArea &area, const cSceAtUnit *unit) {
     }
 }
 
-static int execNone(cSceAtUnit *unit, u32 trg) {
+static int execNone(cSceAtUnit *pUnit, u32 trg) {
     return 0;
 }
 
-static int execJump(cSceAtUnit *unit, u32 trg) {
-    cSceAtUnit::Jump *jump = &unit->m_Jump;
+static int execJump(cSceAtUnit *pUnit, u32 trg) {
+    cSceAtUnit::Jump *pJump = &pUnit->m_Jump;
     if (!flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         cDoor *door = &Door;
-        if (!door->getJumpData(jump->m_JumpNo, jump->m_DoorKind, 2, false, 0)) {
+        if (!door->getJumpData(pJump->m_JumpNo, pJump->m_DoorKind, 2, false, 0)) {
             return 0;
         }
-        switch (jump->m_Kind) {
+        switch (pJump->m_Kind) {
         case 0:
             break;
         case cSceAtUnit::JUMP_KIND_UP:
             return 0;
         }
-        if (jump->m_pDoorFunc) {
-            Sce()->SetDoorExitFunc(jump->m_pDoorFunc, jump->m_pDoorArg);
+        if (pJump->m_pDoorFunc) {
+            Sce()->SetDoorExitFunc(pJump->m_pDoorFunc, pJump->m_pDoorArg);
             if (door->m_Jump.m_RoomNo != cDoor::ROOM_SAME) {
-                jump->m_pDoorFunc = 0;
+                pJump->m_pDoorFunc = 0;
             }
         }
         Door.setDoorJump();
@@ -584,17 +584,17 @@ static int execJump(cSceAtUnit *unit, u32 trg) {
     return 0;
 }
 
-static int execFunc(cSceAtUnit *unit, u32 trg) {
-    if (!unit->m_pExecFunc) {
+static int execFunc(cSceAtUnit *pUnit, u32 trg) {
+    if (!pUnit->m_pExecFunc) {
         return 0;
     }
-    int no = Sce()->taskExec(*(void (*)(void *))unit->m_pExecFunc, unit->m_pExecArg, unit->m_ExecTaskNo);
+    int no = Sce()->taskExec(*(void (*)(void *))pUnit->m_pExecFunc, pUnit->m_pExecArg, pUnit->m_ExecTaskNo);
     Sce()->m_TaskWork[no][1] = trg;
     return 1;
 }
 
-static int execFlag(cSceAtUnit *unit, u32 trg) {
-    cSceAtUnit::FlagData *flag = &unit->m_FlagData;
+static int execFlag(cSceAtUnit *pUnit, u32 trg) {
+    cSceAtUnit::FlagData *flag = &pUnit->m_FlagData;
     switch (flag->m_Kind) {
     case cSceAtManager::FLAG_KIND_ROOM:
         if (flag->m_On == 1) {
@@ -612,8 +612,8 @@ static int execFlag(cSceAtUnit *unit, u32 trg) {
     case cSceAtManager::FLAG_KIND_1:
         break;
     case cSceAtManager::FLAG_KIND_SAVE: {
-        SCE_ROOM_DATA *room = Sce()->getRoomData(Sys.m_RoomNo);
-        if (room && room->saveNo != 0xFFFF) {
+        SCE_ROOM_DATA *pRoom = Sce()->getRoomData(Sys.m_RoomNo);
+        if (pRoom && pRoom->saveNo != 0xFFFF) {
             if (flag->m_On == 1) {
                 int no = flag->m_No;
                 if (no < cSceAtManager::FLAG_NUM) {
@@ -634,82 +634,82 @@ static int execFlag(cSceAtUnit *unit, u32 trg) {
 
 void messTask(void *arg);
 
-static int execMess(cSceAtUnit *unit, u32 trg) {
-    Sce()->taskExec((void *)messTask, unit, 1);
+static int execMess(cSceAtUnit *pUnit, u32 trg) {
+    Sce()->taskExec((void *)messTask, pUnit, 1);
     return 1;
 }
 
 void messTask(void *arg) {
-    cSceAtUnit *unit = (cSceAtUnit *)arg;
-    cSceAtUnit::Mess *mess = &unit->m_Mess;
+    cSceAtUnit *pUnit = (cSceAtUnit *)arg;
+    cSceAtUnit::Mess *mess = &pUnit->m_Mess;
     u16 no = mess->m_MessNo;
     if (no < 0x1000) {
-        no = Message->getMessNo(*(u16 *)unit->m_Data, no);
+        no = Message->getMessNo(*(u16 *)pUnit->m_Data, no);
     }
     Sce()->execUpCut(no, mess->m_pCam, false, 0, 1);
     Sce()->exit();
 }
 
-static int exec5(cSceAtUnit *unit, u32 trg) {
-    g_SceAt.m_pAt5 = unit;
+static int exec5(cSceAtUnit *pUnit, u32 trg) {
+    g_SceAt.m_pAt5 = pUnit;
     return 0;
 }
 
-static int execButton(cSceAtUnit *unit, u32 trg) {
+static int execButton(cSceAtUnit *pUnit, u32 trg) {
     return 0;
 }
 
-static int execDisp(cSceAtUnit *unit, u32 trg) {
-    g_SceAt.m_pDispFlag = unit->m_Disp.m_Flag;
-    g_SceAt.field_0x6c = unit->m_Disp.field_0x7c;
+static int execDisp(cSceAtUnit *pUnit, u32 trg) {
+    g_SceAt.m_pDispFlag = pUnit->m_Disp.m_Flag;
+    g_SceAt.field_0x6c = pUnit->m_Disp.field_0x7c;
     return 0;
 }
 
-static int exec8(cSceAtUnit *unit, u32 trg) {
+static int exec8(cSceAtUnit *pUnit, u32 trg) {
     if (!g_SceAt.m_pAt8) {
         if (trg & AREA_TRG_ENTER) {
-            g_SceAt.m_pAt8 = &unit->m_At8;
-            g_SceAt.m_At8Value = unit->m_At8.m_Enter;
+            g_SceAt.m_pAt8 = &pUnit->m_At8;
+            g_SceAt.m_At8Value = pUnit->m_At8.m_Enter;
         } else if (trg & AREA_TRG_LEAVE) {
-            g_SceAt.m_At8Value = unit->m_At8.m_Leave;
+            g_SceAt.m_At8Value = pUnit->m_At8.m_Leave;
         } else {
-            g_SceAt.m_pAt8 = &unit->m_At8;
+            g_SceAt.m_pAt8 = &pUnit->m_At8;
         }
     }
     return 0;
 }
 
-static int exec9(cSceAtUnit *unit, u32 trg) {
+static int exec9(cSceAtUnit *pUnit, u32 trg) {
     return 0;
 }
 
-static int exec10(cSceAtUnit *unit, u32 trg) {
+static int exec10(cSceAtUnit *pUnit, u32 trg) {
     return 0;
 }
 
-static int execFall(cSceAtUnit *unit, u32 trg) {
+static int execFall(cSceAtUnit *pUnit, u32 trg) {
     return 0;
 }
 
-static int exec12(cSceAtUnit *unit, u32 trg) {
+static int exec12(cSceAtUnit *pUnit, u32 trg) {
     return 0;
 }
 
-static int exec13(cSceAtUnit *unit, u32 trg) {
+static int exec13(cSceAtUnit *pUnit, u32 trg) {
     return 0;
 }
 
 int cSceAtManager::isHitFall(const cVec &pos, cVec *back) {
-    cSceAtUnit *unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        if ((unit->m_Flag & cSceAtUnit::FLAG_ENABLE) && unit->m_Id == SCE_AT_FALL) {
+    cSceAtUnit *pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        if ((pUnit->m_Flag & cSceAtUnit::FLAG_ENABLE) && pUnit->m_Id == SCE_AT_FALL) {
             cArea area;
-            getWorldArea(area, unit);
+            getWorldArea(area, pUnit);
             if (area.HitCheck(pos) == 1) {
                 if (back) {
-                    back->x = unit->m_Pos[0];
-                    back->y = unit->m_Pos[1];
-                    back->z = unit->m_Pos[2];
+                    back->x = pUnit->m_Pos[0];
+                    back->y = pUnit->m_Pos[1];
+                    back->z = pUnit->m_Pos[2];
                 }
                 return 1;
             }
@@ -719,16 +719,16 @@ int cSceAtManager::isHitFall(const cVec &pos, cVec *back) {
 }
 
 int cSceAtManager::isHitAt13(const cVec &pos, cVec *back) {
-    cSceAtUnit *unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        if (unit->m_Id == SCE_AT_13) {
+    cSceAtUnit *pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        if (pUnit->m_Id == SCE_AT_13) {
             cArea area;
-            getWorldArea(area, unit);
+            getWorldArea(area, pUnit);
             if (area.HitCheck(pos) == 1) {
                 if (back) {
-                    back->x = unit->m_Pos[0];
-                    back->y = unit->m_Pos[1];
-                    back->z = unit->m_Pos[2];
+                    back->x = pUnit->m_Pos[0];
+                    back->y = pUnit->m_Pos[1];
+                    back->z = pUnit->m_Pos[2];
                 }
                 return 1;
             }
@@ -738,20 +738,20 @@ int cSceAtManager::isHitAt13(const cVec &pos, cVec *back) {
 }
 
 int cSceAtManager::isHitAt12(const cVec &pos, cVec *center, f32 *radius) {
-    cSceAtUnit *unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        if (!(unit->m_Flag & cSceAtUnit::FLAG_ENABLE)) {
+    cSceAtUnit *pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        if (!(pUnit->m_Flag & cSceAtUnit::FLAG_ENABLE)) {
             continue;
         }
-        if (unit->m_Id == SCE_AT_12) {
+        if (pUnit->m_Id == SCE_AT_12) {
             cArea area;
-            getWorldArea(area, unit);
+            getWorldArea(area, pUnit);
             if (area.HitCheck(pos) == 1) {
                 if (center) {
-                    unit->getCenterPos(*center);
+                    pUnit->getCenterPos(*center);
                 }
                 if (radius) {
-                    *radius = unit->m_Area.m_Radius;
+                    *radius = pUnit->m_Area.m_Radius;
                 }
                 return 1;
             }
@@ -760,71 +760,71 @@ int cSceAtManager::isHitAt12(const cVec &pos, cVec *center, f32 *radius) {
     return 0;
 }
 
-void cSceAtManager::SetDoorFunc(cSceAtUnit *unit, void *func, void *arg) {
-    if (unit && unit->m_Id == SCE_AT_JUMP) {
-        unit->m_Jump.m_pDoorFunc = func;
-        unit->m_Jump.m_pDoorArg = arg;
+void cSceAtManager::SetDoorFunc(cSceAtUnit *pUnit, void *func, void *arg) {
+    if (pUnit && pUnit->m_Id == SCE_AT_JUMP) {
+        pUnit->m_Jump.m_pDoorFunc = func;
+        pUnit->m_Jump.m_pDoorArg = arg;
     }
 }
 
-void cSceAtManager::AtDataSet_exec(cSceAtUnit *unit, int taskNo, void *func, void *arg, eAreaTrgType trgType) {
-    if (unit) {
+void cSceAtManager::AtDataSet_exec(cSceAtUnit *pUnit, int taskNo, void *func, void *arg, eAreaTrgType trgType) {
+    if (pUnit) {
         if (trgType != AREA_TRG_NONE) {
-            if (unit->m_TrgTypeOld == AREA_TRG_NONE) {
-                unit->m_TrgTypeOld = unit->m_TrgType;
+            if (pUnit->m_TrgTypeOld == AREA_TRG_NONE) {
+                pUnit->m_TrgTypeOld = pUnit->m_TrgType;
             }
-            unit->m_TrgType = trgType;
+            pUnit->m_TrgType = trgType;
         }
-        unit->m_ExecTaskNo = taskNo;
-        unit->m_pExecFunc = func;
-        unit->m_pExecArg = arg;
+        pUnit->m_ExecTaskNo = taskNo;
+        pUnit->m_pExecFunc = func;
+        pUnit->m_pExecArg = arg;
     }
 }
 
 void cSceAtManager::AtDataSet_exec(u16 no, int taskNo, void *func, void *arg, eAreaTrgType trgType) {
-    cSceAtUnit *unit = getUnit(no);
-    if (unit) {
-        AtDataSet_exec(unit, taskNo, func, arg, trgType);
+    cSceAtUnit *pUnit = getUnit(no);
+    if (pUnit) {
+        AtDataSet_exec(pUnit, taskNo, func, arg, trgType);
     }
 }
 
-void cSceAtManager::AtDataReset(cSceAtUnit *unit) {
-    if (unit) {
-        if (unit->m_TrgTypeOld != AREA_TRG_NONE) {
-            unit->m_TrgType = unit->m_TrgTypeOld;
-            unit->m_TrgTypeOld = AREA_TRG_NONE;
+void cSceAtManager::AtDataReset(cSceAtUnit *pUnit) {
+    if (pUnit) {
+        if (pUnit->m_TrgTypeOld != AREA_TRG_NONE) {
+            pUnit->m_TrgType = pUnit->m_TrgTypeOld;
+            pUnit->m_TrgTypeOld = AREA_TRG_NONE;
         }
-        unit->m_ExecTaskNo = 0;
-        unit->m_pExecFunc = 0;
+        pUnit->m_ExecTaskNo = 0;
+        pUnit->m_pExecFunc = 0;
     }
 }
 
 void cSceAtManager::AtDataReset(u16 no) {
-    cSceAtUnit *unit = getUnit(no);
-    if (unit) {
-        AtDataReset(unit);
+    cSceAtUnit *pUnit = getUnit(no);
+    if (pUnit) {
+        AtDataReset(pUnit);
     }
 }
 
-void cSceAtManager::AtExecute(cSceAtUnit *unit) {
-    if (unit) {
-        SceAtFunc[unit->m_Id].pFunc(unit, 0xFF);
+void cSceAtManager::AtExecute(cSceAtUnit *pUnit) {
+    if (pUnit) {
+        SceAtFunc[pUnit->m_Id].pFunc(pUnit, 0xFF);
     }
 }
 
 void cSceAtManager::AtExecute(u16 no) {
-    cSceAtUnit *unit = getUnit(no);
-    if (unit) {
-        SceAtFunc[unit->m_Id].pFunc(unit, 0xFF);
+    cSceAtUnit *pUnit = getUnit(no);
+    if (pUnit) {
+        SceAtFunc[pUnit->m_Id].pFunc(pUnit, 0xFF);
     }
 }
 
-int cSceAtManager::SetEnable(cSceAtUnit *unit) {
-    if (!m_pSca || !unit) {
+int cSceAtManager::SetEnable(cSceAtUnit *pUnit) {
+    if (!m_pSca || !pUnit) {
         return 0;
     }
-    if (!unit->isEnable()) {
-        unit->SetEnable(0);
+    if (!pUnit->isEnable()) {
+        pUnit->SetEnable(0);
     }
     return 1;
 }
@@ -833,19 +833,19 @@ int cSceAtManager::SetEnable(u16 no) {
     if (!m_pSca) {
         return 0;
     }
-    cSceAtUnit *unit = getUnit(no);
-    if (!unit) {
+    cSceAtUnit *pUnit = getUnit(no);
+    if (!pUnit) {
         return 0;
     }
-    return SetEnable(unit);
+    return SetEnable(pUnit);
 }
 
-int cSceAtManager::SetDisable(cSceAtUnit *unit) {
-    if (!m_pSca || !unit) {
+int cSceAtManager::SetDisable(cSceAtUnit *pUnit) {
+    if (!m_pSca || !pUnit) {
         return 0;
     }
-    if (unit->isEnable()) {
-        unit->SetDisable(0);
+    if (pUnit->isEnable()) {
+        pUnit->SetDisable(0);
     }
     return 1;
 }
@@ -854,63 +854,63 @@ int cSceAtManager::SetDisable(u16 no) {
     if (!m_pSca) {
         return 0;
     }
-    cSceAtUnit *unit = getUnit(no);
-    if (!unit) {
+    cSceAtUnit *pUnit = getUnit(no);
+    if (!pUnit) {
         return 0;
     }
-    return SetDisable(unit);
+    return SetDisable(pUnit);
 }
 
 void cSceAtManager::getCenterPos(u16 no, cVec &pos) {
     if (m_pSca) {
-        cSceAtUnit *unit = getUnit(no);
-        if (unit) {
-            unit->getCenterPos(pos);
+        cSceAtUnit *pUnit = getUnit(no);
+        if (pUnit) {
+            pUnit->getCenterPos(pos);
         }
     }
 }
 
 int cSceAtManager::isHit(u32 no, eScehitType type) {
-    cSceAtUnit *unit = getUnit(no);
-    if (!unit) {
+    cSceAtUnit *pUnit = getUnit(no);
+    if (!pUnit) {
         return 0;
     }
-    return unit->isHit(type);
+    return pUnit->isHit(type);
 }
 
 cSceAtUnit *cSceAtManager::getJumpPointAt(u32 no) {
-    cSceAtUnit *unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        if (unit->m_Id == SCE_AT_JUMP && unit->m_Jump.m_JumpNo == no) {
-            return unit;
+    cSceAtUnit *pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        if (pUnit->m_Id == SCE_AT_JUMP && pUnit->m_Jump.m_JumpNo == no) {
+            return pUnit;
         }
     }
     return 0;
 }
 
 int cSceAtManager::getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY) {
-    cSceAtUnit *unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        if (unit->m_Id != SCE_AT_JUMP) {
+    cSceAtUnit *pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        if (pUnit->m_Id != SCE_AT_JUMP) {
             continue;
         }
-        if (unit->m_Jump.m_Kind != cSceAtUnit::JUMP_KIND_UP) {
+        if (pUnit->m_Jump.m_Kind != cSceAtUnit::JUMP_KIND_UP) {
             continue;
         }
         cVec p(pos);
         cArea area;
-        getWorldArea(area, unit);
+        getWorldArea(area, pUnit);
         if (area.HitCheck(p) != 1) {
             continue;
         }
-        SCE_JUMP_FILE *file = (SCE_JUMP_FILE *)SearchData(Sys.m_pRoomData, "JMP", 0);
-        if (!file) {
+        SCE_JUMP_FILE *pFile = (SCE_JUMP_FILE *)SearchData(Sys.m_pRoomData, "JMP", 0);
+        if (!pFile) {
             return 0;
         }
-        if (unit->m_Jump.m_JumpNo >= file->m_Num) {
+        if (pUnit->m_Jump.m_JumpNo >= pFile->m_Num) {
             return 0;
         }
-        SCE_JUMP_POINT *point = &file->m_Point[unit->m_Jump.m_JumpNo];
+        SCE_JUMP_POINT *point = &pFile->m_Point[pUnit->m_Jump.m_JumpNo];
         if (point->m_RoomNo == Sys.m_RoomNo) {
             to->set(toFloat(point->m_Pos[0], 0.01f), toFloat(point->m_Pos[1], 0.01f), toFloat(point->m_Pos[2], 0.01f));
             *angY = toFloat(point->m_AngY, RAD(1.0f));
@@ -922,98 +922,98 @@ int cSceAtManager::getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY) {
 }
 
 void cSceAtManager::initUnit() {
-    cSceAtUnit *unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        switch (unit->m_Id) {
+    cSceAtUnit *pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        switch (pUnit->m_Id) {
         case SCE_AT_MESS:
-            if (!(unit->m_TrgType & AREA_TRG_ACT_BTN)) {
-                unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
-                unit->m_ActType = ACT_TYPE_CHECK;
-                unit->m_Priority = SCE_PRIORITY_1;
-                if (unit->m_Mess.m_CamNo) {
+            if (!(pUnit->m_TrgType & AREA_TRG_ACT_BTN)) {
+                pUnit->m_TrgType = (pUnit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
+                pUnit->m_ActType = ACT_TYPE_CHECK;
+                pUnit->m_Priority = SCE_PRIORITY_1;
+                if (pUnit->m_Mess.m_CamNo) {
                     char name[16];
-                    sprintf(name, "A%02d", unit->m_Mess.m_CamNo - 1);
-                    unit->m_Mess.m_pCam = SearchCameraData(name);
+                    sprintf(name, "A%02d", pUnit->m_Mess.m_CamNo - 1);
+                    pUnit->m_Mess.m_pCam = SearchCameraData(name);
                 } else {
-                    unit->m_Mess.m_pCam = 0;
+                    pUnit->m_Mess.m_pCam = 0;
                 }
             }
             break;
         case SCE_AT_5:
-            unit->m_TrgType = AREA_TRG_IN;
+            pUnit->m_TrgType = AREA_TRG_IN;
             break;
         case SCE_AT_JUMP:
-            if (!(unit->m_TrgType & AREA_TRG_ACT_BTN)) {
-                switch (unit->m_Jump.m_Kind) {
+            if (!(pUnit->m_TrgType & AREA_TRG_ACT_BTN)) {
+                switch (pUnit->m_Jump.m_Kind) {
                 case 0:
                 default:
-                    unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
-                    unit->m_ActType = ACT_TYPE_NEXT_AREA;
-                    unit->m_Priority = SCE_PRIORITY_4;
+                    pUnit->m_TrgType = (pUnit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
+                    pUnit->m_ActType = ACT_TYPE_NEXT_AREA;
+                    pUnit->m_Priority = SCE_PRIORITY_4;
                     break;
                 case cSceAtUnit::JUMP_KIND_UP:
-                    unit->m_TrgType = AREA_TRG_NONE;
-                    unit->m_ActType = ACT_TYPE_NONE;
-                    unit->m_Priority = SCE_PRIORITY_0;
+                    pUnit->m_TrgType = AREA_TRG_NONE;
+                    pUnit->m_ActType = ACT_TYPE_NONE;
+                    pUnit->m_Priority = SCE_PRIORITY_0;
                     break;
                 }
-            } else if (unit->m_Jump.m_Kind == cSceAtUnit::JUMP_KIND_UP) {
-                unit->m_TrgType = AREA_TRG_NONE;
-                unit->m_ActType = ACT_TYPE_NONE;
-                unit->m_Priority = SCE_PRIORITY_0;
+            } else if (pUnit->m_Jump.m_Kind == cSceAtUnit::JUMP_KIND_UP) {
+                pUnit->m_TrgType = AREA_TRG_NONE;
+                pUnit->m_ActType = ACT_TYPE_NONE;
+                pUnit->m_Priority = SCE_PRIORITY_0;
             }
             break;
         case SCE_AT_9:
-            initAt9(unit);
+            initAt9(pUnit);
             break;
         case SCE_AT_10:
-            if (!(unit->m_TrgType & AREA_TRG_ACT_BTN)) {
-                unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
-                unit->m_ActType = ACT_TYPE_CHECK;
-                unit->m_Priority = SCE_PRIORITY_4;
+            if (!(pUnit->m_TrgType & AREA_TRG_ACT_BTN)) {
+                pUnit->m_TrgType = (pUnit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
+                pUnit->m_ActType = ACT_TYPE_CHECK;
+                pUnit->m_Priority = SCE_PRIORITY_4;
             }
             break;
         case SCE_AT_8:
-            unit->m_TrgType = AREA_TRG_IN | AREA_TRG_ENTER | AREA_TRG_LEAVE;
+            pUnit->m_TrgType = AREA_TRG_IN | AREA_TRG_ENTER | AREA_TRG_LEAVE;
             break;
         case SCE_AT_FALL:
-            initFall(unit);
+            initFall(pUnit);
             break;
         }
     }
 }
 
-void cSceAtManager::initAt9(cSceAtUnit *unit) {
-    if (unit->m_Area.m_Kind == cArea::KIND_QUAD && (unit->m_Flag & cSceAtUnit::FLAG_ENABLE)) {
-        unit->onEnable();
+void cSceAtManager::initAt9(cSceAtUnit *pUnit) {
+    if (pUnit->m_Area.m_Kind == cArea::KIND_QUAD && (pUnit->m_Flag & cSceAtUnit::FLAG_ENABLE)) {
+        pUnit->onEnable();
     }
 }
 
-void cSceAtManager::initFall(cSceAtUnit *unit) {}
+void cSceAtManager::initFall(cSceAtUnit *pUnit) {}
 
 int cSceAtManager::AtHitCheckNo(const cVec &pos, int no) {
-    cSceAtUnit *unit = getUnit(no);
+    cSceAtUnit *pUnit = getUnit(no);
     cVec p(pos.x, pos.y, pos.z);
-    if (!unit) {
+    if (!pUnit) {
         return 0;
     }
     cArea area;
-    getWorldArea(area, unit);
+    getWorldArea(area, pUnit);
     return area.HitCheck(p);
 }
 
-void cSceAtManager::addUnitData(cSceAtUnit *unit, eScePriority priority, cObj *obj, s16 partsNo) {
-    if (unit) {
-        unit->m_pObj = obj;
-        unit->m_PartsNo = partsNo;
-        unit->m_Priority = priority;
-        addOt(&m_Ot[priority], unit);
+void cSceAtManager::addUnitData(cSceAtUnit *pUnit, eScePriority priority, cObj *pObj, s16 partsNo) {
+    if (pUnit) {
+        pUnit->m_pObj = pObj;
+        pUnit->m_PartsNo = partsNo;
+        pUnit->m_Priority = priority;
+        addOt(&m_Ot[priority], pUnit);
     }
 }
 
-void cSceAtManager::delUnitData(cSceAtUnit *unit) {
-    if (unit) {
-        delOt(&m_Ot[SCE_PRIORITY_NUM - 1], unit);
+void cSceAtManager::delUnitData(cSceAtUnit *pUnit) {
+    if (pUnit) {
+        delOt(&m_Ot[SCE_PRIORITY_NUM - 1], pUnit);
     }
 }
 
@@ -1025,15 +1025,15 @@ void cSceAtManager::clearOt(u32 *ot, int num) {
     }
 }
 
-void cSceAtManager::addOt(u32 *ot, cSceAtUnit *unit) {
-    unit->m_Tag = *ot;
-    *ot = (u32)unit | 0x80000000;
+void cSceAtManager::addOt(u32 *ot, cSceAtUnit *pUnit) {
+    pUnit->m_Tag = *ot;
+    *ot = (u32)pUnit | 0x80000000;
 }
 
-void cSceAtManager::delOt(u32 *ot, cSceAtUnit *unit) {
+void cSceAtManager::delOt(u32 *ot, cSceAtUnit *pUnit) {
     while (*ot != 0xFFFFFFFF) {
-        if ((*ot & 0x80000000) && (cSceAtUnit *)(*ot & 0x7FFFFFFF) == unit) {
-            *ot = unit->m_Tag;
+        if ((*ot & 0x80000000) && (cSceAtUnit *)(*ot & 0x7FFFFFFF) == pUnit) {
+            *ot = pUnit->m_Tag;
             return;
         }
         ot = (u32 *)(*ot & 0x7FFFFFFF);
@@ -1044,14 +1044,14 @@ cSceAtUnit *cSceAtManager::getTop() {
     return (cSceAtUnit *)&m_Ot[SCE_PRIORITY_NUM - 1];
 }
 
-cSceAtUnit *cSceAtManager::getNext(cSceAtUnit *unit) {
-    u32 tag = unit->m_Tag;
+cSceAtUnit *cSceAtManager::getNext(cSceAtUnit *pUnit) {
+    u32 tag = pUnit->m_Tag;
     while (tag != 0xFFFFFFFF) {
-        unit = (cSceAtUnit *)(tag & 0x7FFFFFFF);
+        pUnit = (cSceAtUnit *)(tag & 0x7FFFFFFF);
         if (tag & 0x80000000) {
-            return unit;
+            return pUnit;
         }
-        tag = unit->m_Tag;
+        tag = pUnit->m_Tag;
     }
     return 0;
 }
@@ -1060,10 +1060,10 @@ cSceAtUnit *cSceAtManager::getUnit(u32 no) {
     if (no == cSceAtUnit::NO_NO_UNIT) {
         return 0;
     }
-    cSceAtUnit *unit = getTop();
-    while ((unit = getNext(unit)) != 0) {
-        if (unit->m_No == no) {
-            return unit;
+    cSceAtUnit *pUnit = getTop();
+    while ((pUnit = getNext(pUnit)) != 0) {
+        if (pUnit->m_No == no) {
+            return pUnit;
         }
     }
     return 0;

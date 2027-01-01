@@ -217,10 +217,10 @@ void cCockpit::beginMove() { /* does nothing */
 
 void cCockpit::startSlide(int isOut) {
     for (int i = 0; i < ENTRY_NUM; i++) {
-        cCockBase *part = m_Entry[i].pPart;
-        if (part) {
-            part->m_IsSlide = 1;
-            part->m_IsSlideOut = isOut;
+        cCockBase *pPart = m_Entry[i].pPart;
+        if (pPart) {
+            pPart->m_IsSlide = 1;
+            pPart->m_IsSlideOut = isOut;
         }
     }
 }

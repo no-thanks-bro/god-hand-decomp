@@ -28,8 +28,8 @@ struct _R600_MESS_HIT {
 #define R6XX_ROT_NONE -999.9f /* r6xx_setLever: the angles stay as they are */
 
 int isDeadEm(u32 no);
-void waitEmDead(cEmWrap *em, int num); /* all of these and all devils */
-int getLastedDie(cEmWrap *em, int num); /* waits until all are dead; returns the place of the last one */
+void waitEmDead(cEmWrap *pEm, int num); /* all of these and all devils */
+int getLastedDie(cEmWrap *pEm, int num); /* waits until all are dead; returns the place of the last one */
 void waitEmAllDead();
 void waitDevil();
 int checkDevil(); /* the number of living devils */

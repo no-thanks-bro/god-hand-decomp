@@ -207,9 +207,9 @@ static void setGroup() {
             g_EmSet.setEm(group0[i]->m_No);
             group0[i]->setSuspend(false);
             group0[i]->setAlphaMode(false);
-            cEm00 *em = g_EmManage.GetEm(group0[i]->m_No);
-            if (em) {
-                SetEffectPos(eEffDataType_Core, eEffId_0B, em, em->getWorldTranslation(), 1.5f, -1);
+            cEm00 *pEm = g_EmManage.GetEm(group0[i]->m_No);
+            if (pEm) {
+                SetEffectPos(eEffDataType_Core, eEffId_0B, pEm, pEm->getWorldTranslation(), 1.5f, -1);
             }
         }
         break;
@@ -218,9 +218,9 @@ static void setGroup() {
             g_EmSet.setEm(group1[i]->m_No);
             group1[i]->setSuspend(false);
             group1[i]->setAlphaMode(false);
-            cEm00 *em = g_EmManage.GetEm(group1[i]->m_No);
-            if (em) {
-                SetEffectPos(eEffDataType_Core, eEffId_0B, em, em->getWorldTranslation(), 1.5f, -1);
+            cEm00 *pEm = g_EmManage.GetEm(group1[i]->m_No);
+            if (pEm) {
+                SetEffectPos(eEffDataType_Core, eEffId_0B, pEm, pEm->getWorldTranslation(), 1.5f, -1);
             }
         }
         break;
@@ -229,9 +229,9 @@ static void setGroup() {
             g_EmSet.setEm(group2[i]->m_No);
             group2[i]->setSuspend(false);
             group2[i]->setAlphaMode(false);
-            cEm00 *em = g_EmManage.GetEm(group2[i]->m_No);
-            if (em) {
-                SetEffectPos(eEffDataType_Core, eEffId_0B, em, em->getWorldTranslation(), 1.5f, -1);
+            cEm00 *pEm = g_EmManage.GetEm(group2[i]->m_No);
+            if (pEm) {
+                SetEffectPos(eEffDataType_Core, eEffId_0B, pEm, pEm->getWorldTranslation(), 1.5f, -1);
             }
         }
         break;

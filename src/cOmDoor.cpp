@@ -89,16 +89,16 @@ void cOmDoor::R1_idle() {
         cVec d = *m_pPos - *Getplayer()->m_pPos;
         f32 ang = Adjust_theta(m_CloseAng + -PI / 2);
         if (capVu0LengthSq(d) < range) {
-            cPlBase *pl = Getplayer();
-            if (Dest_ck(*m_pPos, ang, *pl->m_pPos, PI * 100 / 180) == 1) {
+            cPlBase *pPl = Getplayer();
+            if (Dest_ck(*m_pPos, ang, *pPl->m_pPos, PI * 100 / 180) == 1) {
                 return;
             }
         }
         bool clear = true;
-        for (EM_NODE *node = g_EmManage.m_List.m_pTop; node; node = node->m_pNext) {
-            cEmBase *em = node->m_pEm;
-            cVec d = *m_pPos - *em->m_pPos;
-            if (capVu0LengthSq(d) < range && Dest_ck(*m_pPos, ang, *em->m_pPos, PI * 100 / 180) == 1) {
+        for (EM_NODE *pNode = g_EmManage.m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+            cEmBase *pEm = pNode->m_pEm;
+            cVec d = *m_pPos - *pEm->m_pPos;
+            if (capVu0LengthSq(d) < range && Dest_ck(*m_pPos, ang, *pEm->m_pPos, PI * 100 / 180) == 1) {
                 clear = false;
                 break;
             }

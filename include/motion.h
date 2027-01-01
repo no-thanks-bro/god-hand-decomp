@@ -35,20 +35,20 @@ struct MOTION_DATA {
 extern f32 (*MotionTrackFunc[])(void *pMotion, MOTION_TRACK *track, f32 frame);
 
 /* data: MOTION_DATA, seq: SEQ_DATA_HEADER_1, blend: the frames until it has taken the place of the old motion */
-int setMotionInfo(cObjBase *obj, u32 data, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode);
-int moveMotion(cObjBase *obj); /* 1: it has come to its end */
+int setMotionInfo(cObjBase *pObj, u32 data, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode);
+int moveMotion(cObjBase *pObj); /* 1: it has come to its end */
 /* moves the motion on; begins it first if another one is played. GUESS: the name */
-int changeMotion(cObjBase *obj, u32 data, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode);
+int changeMotion(cObjBase *pObj, u32 data, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode);
 void Add_nullspeed(cObjBase *pObj);
-void SetMotionStep(cObjBase *obj, f32 step); /* how far moveMotion goes; 1 = as usual */
+void SetMotionStep(cObjBase *pObj, f32 step); /* how far moveMotion goes; 1 = as usual */
 /* the number of the first sound in SE_BLK_EM that belongs to the motions of this one */
-void SetSeqSEBase(cObjBase *obj, int no); /* GUESS: the name */
-int GetSeqSEBase(cObjBase *obj);
+void SetSeqSEBase(cObjBase *pObj, int no); /* GUESS: the name */
+int GetSeqSEBase(cObjBase *pObj);
 
 /* A motion can hold numbers of its own beside those of the parts, as a colour (partsNo -1) */
 int MotionIsHaveParam(void *pMotion, int partsNo, int no);
 f32 MotionGetParam(void *pMotion, int partsNo, int no, f32 frame);
 
-int GetSeqSEBase(cObjBase *obj); /* the number of the first sound of an enemy in its file */
+int GetSeqSEBase(cObjBase *pObj); /* the number of the first sound of an enemy in its file */
 
 #endif

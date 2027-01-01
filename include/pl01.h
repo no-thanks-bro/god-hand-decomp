@@ -16,7 +16,7 @@ public:
     virtual void Move();
     void initCloth();
     void moveCloth();
-    void SetParent(cObj *parent, u32 partsNo);
+    void SetParent(cObj *pParent, u32 partsNo);
 
     PEN_INFO m_Pen[PEN_NUM]; /* 0x04D0: by the number of the joint */
     CLOTH_INFO m_Cloth;      /* 0x2050 */

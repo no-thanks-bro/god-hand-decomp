@@ -33,10 +33,10 @@ class cR506 {
 public:
     cR506();
 
-    static void DropTask(cR506 *room);
+    static void DropTask(cR506 *pRoom);
     static void CheckTask();
-    static void BrotherTask(cR506 *room);
-    static void BrotherEventTask(cR506 *room);
+    static void BrotherTask(cR506 *pRoom);
+    static void BrotherEventTask(cR506 *pRoom);
     void SetRavelBrosMessage(const cVec &emPos);
 
     cSceAtUnit m_Mess0;       /* 0x000 */
@@ -76,7 +76,7 @@ cR506::cR506() {
     }
 }
 
-void cR506::DropTask(cR506 *room) {
+void cR506::DropTask(cR506 *pRoom) {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
         Event.playStartWait(0x5C);
     }
@@ -98,28 +98,28 @@ void cR506::DropTask(cR506 *room) {
         }
         Sce()->sleep(1);
     }
-    cGameObj *key = (cGameObj *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
-    if (key) {
-        key->Initialize();
-        key->setPos(keyPos);
+    cGameObj *pKey = (cGameObj *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
+    if (pKey) {
+        pKey->Initialize();
+        pKey->setPos(keyPos);
     }
     Sce()->sleep(1);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
     SaveManager()->setCheckPoint(false, 0, 0);
     {
         cVec pos = em0.getPos();
-        room->m_Mess0.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
-        room->m_Mess0.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        room->m_Mess0.m_Mess.m_MessNo = MESS_ENCORE;
-        g_SceAt.addUnitData(&room->m_Mess0, SCE_PRIORITY_1, 0, -1);
-        g_SceAt.AtDataSet_exec(&room->m_Mess0, -1, (void *)BrotherTask, room, AREA_TRG_NONE);
+        pRoom->m_Mess0.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+        pRoom->m_Mess0.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
+        pRoom->m_Mess0.m_Mess.m_MessNo = MESS_ENCORE;
+        g_SceAt.addUnitData(&pRoom->m_Mess0, SCE_PRIORITY_1, 0, -1);
+        g_SceAt.AtDataSet_exec(&pRoom->m_Mess0, -1, (void *)BrotherTask, pRoom, AREA_TRG_NONE);
     }
     {
         cVec pos = em1.getPos();
-        room->m_Mess1.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
-        room->m_Mess1.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        room->m_Mess1.m_Mess.m_MessNo = MESS_MAN_BOOBS;
-        g_SceAt.addUnitData(&room->m_Mess1, SCE_PRIORITY_1, 0, -1);
+        pRoom->m_Mess1.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+        pRoom->m_Mess1.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
+        pRoom->m_Mess1.m_Mess.m_MessNo = MESS_MAN_BOOBS;
+        g_SceAt.addUnitData(&pRoom->m_Mess1, SCE_PRIORITY_1, 0, -1);
     }
     Snd.SetBgmState(BGM_STATE_0);
     Sce()->exit();
@@ -138,7 +138,7 @@ void cR506::CheckTask() {
     Sce()->exit();
 }
 
-void cR506::BrotherTask(cR506 *room) {
+void cR506::BrotherTask(cR506 *pRoom) {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BROTHER;
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->execUpCut(MESS_ENCORE, (const char *)0, false, 0, 1);
@@ -151,25 +151,25 @@ void cR506::BrotherTask(cR506 *room) {
     Sce()->sleep(241);
     Sce()->endSoftEvent();
     Snd.SetBgmState(BGM_STATE_1);
-    g_SceAt.delUnitData(&room->m_Mess0);
-    g_SceAt.delUnitData(&room->m_Mess1);
+    g_SceAt.delUnitData(&pRoom->m_Mess0);
+    g_SceAt.delUnitData(&pRoom->m_Mess1);
     brother.setDropItem(OBJ_ID_ITEM_GOLD_2000);
     while (!brother.isDead()) {
         Sce()->sleep(1);
     }
-    room->SetRavelBrosMessage(brother.getPos());
+    pRoom->SetRavelBrosMessage(brother.getPos());
     Snd.SetBgmState(BGM_STATE_0);
     Sce()->exit();
 }
 
-void cR506::BrotherEventTask(cR506 *room) {
+void cR506::BrotherEventTask(cR506 *pRoom) {
     cEmWrap brother(3);
     g_EmSet.setEm(3);
     Snd.SetBgmState(BGM_STATE_1);
     while (!brother.isDead()) {
         Sce()->sleep(1);
     }
-    room->SetRavelBrosMessage(brother.getPos());
+    pRoom->SetRavelBrosMessage(brother.getPos());
     Snd.SetBgmState(BGM_STATE_0);
     Sce()->exit();
 }

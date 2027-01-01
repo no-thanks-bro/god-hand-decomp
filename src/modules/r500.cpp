@@ -174,12 +174,12 @@ void cR500::QuoitsEventSuccess() {
     cEmWrap human(10);
     human.release();
     cVec pos;
-    cGameObj *item = (cGameObj *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
+    cGameObj *pItem = (cGameObj *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
     g_SceAt.getCenterPos(AT_ITEM, pos);
-    if (item) {
-        item->Initialize();
-        item->setPos(pos);
-        item->m_DropItem = 0x911;
+    if (pItem) {
+        pItem->Initialize();
+        pItem->setPos(pos);
+        pItem->m_DropItem = 0x911;
     }
     pos.set(-9.66f, -0.13f, -38.21f, 1.0f);
     setPlayerPos(pos, 1.4835298f);

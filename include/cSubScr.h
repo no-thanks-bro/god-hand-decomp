@@ -19,16 +19,16 @@
 #include "cSubScrWaza.h"
 
 /* lines in the world, for tests; color: RGBA */
-void Draw_Line2(const cVec *pPos, u32 num, u32 color, bool);
-void Circle_line2(const f32 *pPos, f32 radius, u32 color, bool, int);
+void Draw_Line2(const cVec *pos, u32 num, u32 color, bool zTest);
+void Circle_line2(const f32 *pos, f32 radius, u32 color, bool, int);
 /* GUESS: the names; the game keeps nothing of the last two */
 void drawLocator(const cMatrix &mtx, f32 size);
 void drawArrow(const cVec &, const cVec &, u32);
 void drawArrow3D(const cVec &, const cVec &, f32, u32);
 /* a line through num + 1 points and an area of four on the screen; color: 0xAABBGGRR */
-void Draw_Line_sc(f32 (*pos)[4], u32 num, u32 color, bool);
+void Draw_Line_sc(f32 (*pos)[4], u32 num, u32 color, bool zTest);
 void Draw_Poly_sc(const f32 (*pos)[4], u32 color);
-void drawCircleLine(const cVec *from, const cVec *to, f32 radius, u32 color); /* a cylinder of lines */
+void drawCircleLine(const cVec *pStart, const cVec *pEnd, f32 radius, u32 color); /* a cylinder of lines */
 
 /* Opens and closes the screens, one after the other. */
 class cSubScr {

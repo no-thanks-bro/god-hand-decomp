@@ -42,21 +42,21 @@ public:
     }
 
     /* GUESS: the name; obj moves along */
-    void addChild(cObj *obj) {
-        if (obj) {
+    void addChild(cObj *pObj) {
+        if (pObj) {
             for (u32 i = 0; i < 8; i++) {
                 if (m_pChild[i] == 0) {
-                    m_pChild[i] = obj;
+                    m_pChild[i] = pObj;
                     break;
                 }
             }
         }
     }
     /* GUESS: the name */
-    void removeChild(cObj *obj) {
-        if (obj) {
+    void removeChild(cObj *pObj) {
+        if (pObj) {
             for (u32 i = 0; i < 8; i++) {
-                if (m_pChild[i] == obj) {
+                if (m_pChild[i] == pObj) {
                     m_pChild[i] = 0;
                     break;
                 }
@@ -64,12 +64,12 @@ public:
         }
     }
     /* GUESS: the names of these */
-    static cParts *getMovePart(cObj *obj, int parts) { return parts >= 0 ? obj->getParts(parts) : obj; }
-    void setObj(cObj *obj, int parts) {
-        if (obj) {
-            cParts *pParts = getMovePart(obj, parts);
+    static cParts *getMovePart(cObj *pObj, int parts) { return parts >= 0 ? pObj->getParts(parts) : pObj; }
+    void setObj(cObj *pObj, int parts) {
+        if (pObj) {
+            cParts *pParts = getMovePart(pObj, parts);
             if (pParts) {
-                m_pObj = obj;
+                m_pObj = pObj;
                 m_pParts = pParts;
                 if (parts >= 0) {
                     m_pPos = pParts->m_pLocalPos;
@@ -81,8 +81,8 @@ public:
             }
         }
     }
-    static int isGameObj(cObj *obj) {
-        int id = obj->m_Id;
+    static int isGameObj(cObj *pObj) {
+        int id = pObj->m_Id;
         int result = 0;
         if (isIdInRange(id, OBJ_ID_PL, OBJ_ID_EM - 1) || isIdInRange(id, OBJ_ID_EM, OBJ_ID_OM) || isIdInRange(id, OBJ_ID_OM, OBJ_ID_EF) ||
             isIdInRange(id, OBJ_ID_EF, OBJ_ID_EL)) {
@@ -165,12 +165,12 @@ public:
     int move2(); /* does nothing */
     int move3(); /* it falls, and jumps up again until it is too slow */
     /* parts: -1 the whole object; move: how far; begin, end: the parts of the time for getting faster and slower */
-    void initMove1_pos(cObj *obj, int parts, u32 time, const cVec &move, f32 begin, f32 end);
+    void initMove1_pos(cObj *pObj, int parts, u32 time, const cVec &move, f32 begin, f32 end);
     void setMove1_pos(u32 time, const cVec &move, f32 begin, f32 end);
-    void initMove1_ang(cObj *obj, int parts, u32 time, const cVec &move, f32 begin, f32 end, u32 flag);
+    void initMove1_ang(cObj *pObj, int parts, u32 time, const cVec &move, f32 begin, f32 end, u32 flag);
     void setMove1_ang(u32 time, const cVec &move, f32 begin, f32 end, u32 flag);
     void setMove1(u32 time, const cVec &movePos, const cVec &moveAng, u32 flag, f32 begin, f32 end);
-    void initMove3_y(cObj *obj, int parts, const cVec &speed, f32 accel, f32 height, f32 bounce);
+    void initMove3_y(cObj *pObj, int parts, const cVec &speed, f32 accel, f32 height, f32 bounce);
     void setMove3_y(const cVec &speed, f32 accel, f32 height, f32 bounce);
     void getVibration(cVec &pos, cVec &ang); /* how far it shakes in this frame */
     void calcStartEnd();

@@ -52,14 +52,14 @@ void Cloth::init(u32 massSum, const CLOTH_POINT_DATA *point, int pointNum, const
             p.m_Force.set(0.0f, 0.0f, 0.0f);
         }
     }
-    const CLOTH_SPRING_DATA *data = spring;
+    const CLOTH_SPRING_DATA *pData = spring;
     int no = 0;
-    for (int i = 0; i < springNum; data++, no++, i++) {
-        m_pSpring[no].m_pPoint[0] = &getPoint(data->m_X0, data->m_Y0);
-        m_pSpring[no].m_pPoint[1] = &getPoint(data->m_X1, data->m_Y1);
+    for (int i = 0; i < springNum; pData++, no++, i++) {
+        m_pSpring[no].m_pPoint[0] = &getPoint(pData->m_X0, pData->m_Y0);
+        m_pSpring[no].m_pPoint[1] = &getPoint(pData->m_X1, pData->m_Y1);
         m_pSpring[no].m_Power = SpringPower();
         m_pSpring[no].m_Damping = SpringDamping();
-        m_pSpring[no].m_IsHit = data->m_Type == SPRING_SLANT;
+        m_pSpring[no].m_IsHit = pData->m_Type == SPRING_SLANT;
         m_pSpring[no].m_Length = (m_pSpring[no].m_pPoint[0]->m_Pos - m_pSpring[no].m_pPoint[1]->m_Pos).magnitude();
     }
 }

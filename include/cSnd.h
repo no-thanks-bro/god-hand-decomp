@@ -324,7 +324,7 @@ public:
     /* 0: no sound */
     int SeCall(eSeBlk blk, s16 no, s16 vol, s16 pan, u32 attr, int wait);
     int SeCall(eSeBlk blk, s16 no, f32 *pos, u32 attr, int wait);
-    int SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 attr, int wait);
+    int SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *pOwner, cParts *pParts, u32 attr, int wait);
     void SeStop(eSndId id);
     int SeFadeOut(eSndId id, s16 time);
     int SeEndCk(eSndId id);

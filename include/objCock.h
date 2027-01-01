@@ -12,7 +12,7 @@ public:
     virtual int Initialize();
     virtual void Move();
     virtual bool isClip() const;
-    void copyParts(cModel *from); /* GUESS: the name; it takes the pose of another model */
+    void copyParts(cModel *pFrom); /* GUESS: the name; it takes the pose of another model */
 
     cModel *m_pParent;   /* 0x4D0 GUESS: the name; the model whose pose it takes */
     int field_0x4d4;     /* 0x4D4 ? */

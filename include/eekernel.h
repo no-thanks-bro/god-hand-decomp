@@ -46,7 +46,7 @@ enum {
 
 extern "C" {
 
-int CreateThread(ThreadParam *param);
+int CreateThread(ThreadParam *pParam);
 int DeleteThread(int thread);
 int StartThread(int thread, void *arg);
 void ExitDeleteThread();
@@ -64,7 +64,7 @@ void TimerBusClock2USec(unsigned long clock, int *sec, int *usec);
 int AddIntcHandler(int cause, int (*handler)(int), int next);
 int EnableIntc(int cause);
 
-int CreateSema(SemaParam *param);
+int CreateSema(SemaParam *pParam);
 int SignalSema(int sema);
 int WaitSema(int sema);
 

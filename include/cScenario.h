@@ -82,7 +82,7 @@ public:
     bool isMess();
     void endMess();
     void waitMess();
-    void moveObjPos(cGameObj *obj, f32 x, f32 y, f32 z, f32 angY);
+    void moveObjPos(cGameObj *pObj, f32 x, f32 y, f32 z, f32 angY);
     void beginRoomJump(u8 no, u8 kind, u32 flag, u8 isNoMap); /* as those of cDoor */
     void beginRoomJump(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap);
     void beginRoomJumpForce(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap);
@@ -100,7 +100,7 @@ public:
     int checkSkip(); /* GUESS: the name; the player ends a scene of the room with a button */
     SCE_ROOM_DATA *getRoomData(u16 room); /* 0 when the table does not have it */
     void setOmSuspend(bool on);
-    int isOmBreak(cOmBase *om);
+    int isOmBreak(cOmBase *pOm);
     int isOmBreak(const char *name);
     int isOmBreak(u64 name);
     int isOmBreak(u16 room, const char *name);

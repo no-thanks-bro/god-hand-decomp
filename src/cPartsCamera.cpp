@@ -32,8 +32,8 @@ void cPartsCamera::calc() {
     }
 }
 
-void cPartsCamera::SetParts(cParts *parent, cParts *eye, cParts *target) {
-    m_pParent = parent;
+void cPartsCamera::SetParts(cParts *pParent, cParts *eye, cParts *pTarget) {
+    m_pParent = pParent;
     m_pEye = eye;
-    m_pTarget = target;
+    m_pTarget = pTarget;
 }

@@ -40,7 +40,7 @@ static const COLOR_KEY s_ColorKey[] = {
 };
 
 /* GUESS: the names of the inline functions of this file */
-inline s16 getMarkType(cGameObj *obj) { return obj->getRaderMark(); }
+inline s16 getMarkType(cGameObj *pObj) { return pObj->getRaderMark(); }
 inline bool isArrow(u8 type) { return type >= cCockRader::MARK_ARROW && type <= cCockRader::MARK_ARROW_EM; }
 
 void cCockRader::systemInit() {
@@ -88,19 +88,19 @@ void cCockRader::move() {
         if (!isIdInRange(base->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(base->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
             continue;
         }
-        cGameObj *obj = (cGameObj *)*p;
-        if (getMarkType(obj) == -1) {
+        cGameObj *pObj = (cGameObj *)*p;
+        if (getMarkType(pObj) == -1) {
             continue;
         }
-        dir = *obj->m_pPos - *m_pPlayer->m_pPos;
+        dir = *pObj->m_pPos - *m_pPlayer->m_pPos;
         dir.y = 0.0f;
         if (fabsf(dir.x) > m_Range || fabsf(dir.z) > m_Range) {
-            if (getMarkType(obj) != MARK_5 && getMarkType(obj) != MARK_6 && getMarkType(obj) != MARK_EM && getMarkType(obj) != MARK_FLASH) {
+            if (getMarkType(pObj) != MARK_5 && getMarkType(pObj) != MARK_6 && getMarkType(pObj) != MARK_EM && getMarkType(pObj) != MARK_FLASH) {
                 continue;
             }
         }
         if (dir.magnitude() > m_Range) {
-            if (getMarkType(obj) != MARK_5 && getMarkType(obj) != MARK_6 && getMarkType(obj) != MARK_EM && getMarkType(obj) != MARK_FLASH) {
+            if (getMarkType(pObj) != MARK_5 && getMarkType(pObj) != MARK_6 && getMarkType(pObj) != MARK_EM && getMarkType(pObj) != MARK_FLASH) {
                 continue;
             }
         }
@@ -114,10 +114,10 @@ void cCockRader::move() {
         sceVu0ApplyMatrix(dir, mtx, dir);
         diff = dir - cVec(0.0f, 0.0f, 6.0f);
         if (diff.magnitude() > m_Range - 3.0f) {
-            if (getMarkType(obj) != MARK_5 && getMarkType(obj) != MARK_6 && getMarkType(obj) != MARK_EM && getMarkType(obj) != MARK_FLASH) {
+            if (getMarkType(pObj) != MARK_5 && getMarkType(pObj) != MARK_6 && getMarkType(pObj) != MARK_EM && getMarkType(pObj) != MARK_FLASH) {
                 continue;
             }
-            if (getMarkType(obj) == MARK_FLASH || getMarkType(obj) == MARK_EM) {
+            if (getMarkType(pObj) == MARK_FLASH || getMarkType(pObj) == MARK_EM) {
                 m_pArrowEmWork->offFlag(cIDWork::HIDE);
                 m_Mark[num].type = MARK_ARROW_EM;
             } else {
@@ -136,7 +136,7 @@ void cCockRader::move() {
         dir = dir / (m_Range - 3.0f) * 38.0f;
         m_Mark[num].x = -dir.x + 455.0f;
         m_Mark[num].y = -dir.z + 65.0f;
-        f32 height = fabsf(obj->m_pPos->y - m_pPlayer->m_pPos->y);
+        f32 height = fabsf(pObj->m_pPos->y - m_pPlayer->m_pPos->y);
         if (height > 0.5f && height < 3.0f) {
             f32 rate = (height - 0.5f) / 2.5f;
             m_Mark[num].color = ((u8)((1.0f - rate) * 122.0f) + 5) << 24 | 0x808080;
@@ -145,8 +145,8 @@ void cCockRader::move() {
         } else {
             m_Mark[num].color = 0x80808080;
         }
-        m_Mark[num].type = obj->getRaderMark();
-        if (obj->m_EmKind == OBJ_ID_EM6A) {
+        m_Mark[num].type = pObj->getRaderMark();
+        if (pObj->m_EmKind == OBJ_ID_EM6A) {
             m_Mark[num].color = 0x80808080;
         }
         num++;

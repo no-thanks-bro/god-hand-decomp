@@ -99,9 +99,9 @@ static void checkDance() {
         Sce()->exit();
     }
     cEmWrap boss(0);
-    cEm00 *em = g_EmManage.GetEm(boss.m_No);
-    if (em) {
-        while (!em->ckBananaDance()) {
+    cEm00 *pEm = g_EmManage.GetEm(boss.m_No);
+    if (pEm) {
+        while (!pEm->ckBananaDance()) {
             Sce()->sleep(1);
         }
     }

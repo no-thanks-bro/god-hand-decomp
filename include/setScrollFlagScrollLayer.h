@@ -19,7 +19,7 @@ void displayOmLayer(u32 layer, bool on);
 void Turn_dest_Y(const f32 *from, f32 rotX, f32 rotY, const f32 *to, f32 maxX, f32 maxY, f32 *pRotX, f32 *pRotY);
 
 class cObjBase;
-void Add_nullspeedDir(cObjBase *obj, f32 angY); /* moves it by the speed of its motion, but in this direction */
+void Add_nullspeedDir(cObjBase *pObj, f32 angY); /* moves it by the speed of its motion, but in this direction */
 
 f32 getFloorHeight(const cVec &pos); /* GUESS: the name; the same from 1.0 above it */
 f32 getGroundHeight(const cVec &pos); /* GUESS: the name; the height of the floor below, from 0.5 above it; pos.y when there is none */

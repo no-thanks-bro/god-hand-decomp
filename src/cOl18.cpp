@@ -13,9 +13,9 @@ cOl18::~cOl18() {
 }
 
 /* GUESS: that it exists, and the name; the sounds when it breaks and when it is hit, -1 = none */
-static inline void initSe(cOmBase *obj, int breakSe, int damageSe) {
-    obj->m_DamageSe = damageSe;
-    obj->m_BreakSe = breakSe;
+static inline void initSe(cOmBase *pObj, int breakSe, int damageSe) {
+    pObj->m_DamageSe = damageSe;
+    pObj->m_BreakSe = breakSe;
 }
 
 int cOl18::Initialize() {

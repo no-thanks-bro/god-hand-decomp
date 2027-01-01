@@ -78,24 +78,24 @@ cModel::~cModel() {
     removeParts();
 }
 
-int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool unused, bool isArchive) {
+int cModel::setupModel(const SCR_HEADER *pData, u32 tex, bool unused, bool isArchive) {
     m_pPos->set(0.0f, 0.0f, 0.0f);
     bitOff(Sys.m_Flag584, cSys::FLAG584_ERR_PARTS);
     bitOff(Sys.m_Flag584, cSys::FLAG584_ERR_MESH);
     bitOff(Sys.m_Flag584, cSys::FLAG584_ERR_PACKET);
     m_TexType = cVram::TYPE_ALPHA;
-    if (!data) {
+    if (!pData) {
         return 0;
     }
     u32 flag = isArchive == true ? MESH::TEX_ARCHIVE : 0;
-    m_pScrHeader = data;
+    m_pScrHeader = pData;
     m_TexFile = tex;
     if (!flag && ((const char *)tex)[0] == 'T' && ((const char *)tex)[2] == '3') {
         flag = ((const int *)tex)[3] ? MESH::TEX_ONE : MESH::TEX_PACKED;
     }
-    for (int i = 0; i < data->m_MeshNum; i++) {
-        const MESH_INFO *info = data->getMesh(i);
-        const MESH_DATA *meshData = (const MESH_DATA *)(info->m_Offset + (u32)info);
+    for (int i = 0; i < pData->m_MeshNum; i++) {
+        const MESH_INFO *pInfo = pData->getMesh(i);
+        const MESH_DATA *meshData = (const MESH_DATA *)(pInfo->m_Offset + (u32)pInfo);
         if (i == 0) {
             removeMesh();
             removeParts();
@@ -104,36 +104,36 @@ int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool unused, bool isArch
                 return 0;
             }
         }
-        MESH *mesh = newMesh();
-        if (!mesh) {
+        MESH *pMesh = newMesh();
+        if (!pMesh) {
             bitOn(Sys.m_Flag584, cSys::FLAG584_ERR_MESH);
             return 0;
         }
         cBoundingBox box;
-        if (!mesh->setup(meshData, (const void *)tex, flag | 0x1080, unused, &box, m_pHeap)) {
+        if (!pMesh->setup(meshData, (const void *)tex, flag | 0x1080, unused, &box, m_pHeap)) {
             bitOn(Sys.m_Flag584, cSys::FLAG584_ERR_PACKET);
             return 0;
         }
-        mesh->m_pInfo = (MESH_INFO *)info;
-        if (info->m_Highlight) {
-            mesh->m_Flag |= MESH::HIGHLIGHT;
+        pMesh->m_pInfo = (MESH_INFO *)pInfo;
+        if (pInfo->m_Highlight) {
+            pMesh->m_Flag |= MESH::HIGHLIGHT;
             m_TransFlag |= TRANS_HIGHLIGHT;
         }
-        if (info->m_Flag & MESH_INFO::ENV_MAP) {
-            mesh->m_Flag |= MESH::ENV_MAP;
+        if (pInfo->m_Flag & MESH_INFO::ENV_MAP) {
+            pMesh->m_Flag |= MESH::ENV_MAP;
         }
-        mesh->m_Layer = info->m_LayerNo;
-        if (isFlag(info->m_Flag, MESH_INFO::NO_LIGHT)) {
-            mesh->m_Flag |= MESH::NO_LIGHT;
+        pMesh->m_Layer = pInfo->m_LayerNo;
+        if (isFlag(pInfo->m_Flag, MESH_INFO::NO_LIGHT)) {
+            pMesh->m_Flag |= MESH::NO_LIGHT;
         }
-        if (flagTest(info->m_Flag, MESH_INFO::BIT_SCR_LIGHT)) {
-            mesh->m_Flag2 |= MESH::SCR_LIGHT;
+        if (flagTest(pInfo->m_Flag, MESH_INFO::BIT_SCR_LIGHT)) {
+            pMesh->m_Flag2 |= MESH::SCR_LIGHT;
         }
-        addMesh(mesh, box);
+        addMesh(pMesh, box);
     }
     int isFar = 0;
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (mesh->m_pInfo->m_Flag & MESH_INFO::FAR_MESH) {
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        if (pMesh->m_pInfo->m_Flag & MESH_INFO::FAR_MESH) {
             isFar = 1;
             break;
         }
@@ -153,27 +153,27 @@ int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool unused, bool isArch
             return 0;
         }
     }
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (flagTest(mesh->m_pInfo->m_Flag, MESH_INFO::BIT_NO_DISP)) {
-            mesh->m_Flag |= MESH::NO_DISP;
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        if (flagTest(pMesh->m_pInfo->m_Flag, MESH_INFO::BIT_NO_DISP)) {
+            pMesh->m_Flag |= MESH::NO_DISP;
         }
     }
     return 1;
 }
 
 int cModel::setTextureExchange(const u32 *pTex, const void *pExchange, int no) {
-    const TEX_EXCHANGE *data = (const TEX_EXCHANGE *)pExchange;
-    if (!pTex || !data) {
+    const TEX_EXCHANGE *pData = (const TEX_EXCHANGE *)pExchange;
+    if (!pTex || !pData) {
         return 0;
     }
-    if (data->m_Magic != *(const int *)"TXE\0") {
+    if (pData->m_Magic != *(const int *)"TXE\0") {
         return 0;
     }
-    if (no >= data->m_Num) {
+    if (no >= pData->m_Num) {
         return 0;
     }
-    const u64 *names = data->m_Name;
-    const u8 *p = (const u8 *)(names + data->m_NameNum);
+    const u64 *names = pData->m_Name;
+    const u8 *p = (const u8 *)(names + pData->m_NameNum);
     u8 *exchange = m_TexExchange;
     for (int i = 0; i < no; i++) {
         p += *p * 2 + 1;
@@ -201,8 +201,8 @@ cParts *cModel::searchParts(int no) {
     return p;
 }
 
-int cModel::createParts(const MODEL_DATA *data) {
-    cModelData modelData(data);
+int cModel::createParts(const MODEL_DATA *pData) {
+    cModelData modelData(pData);
     m_PartsNum = modelData.getJointNum();
     cParts *pLast = this;
     for (int i = 0; i < m_PartsNum; i++) {
@@ -334,53 +334,53 @@ void cModel::calcNullPart() {
 }
 
 int cModel::setMeshDisplay(const char *name, bool disp) {
-    MESH *mesh = getMeshPtr(name);
-    if (!mesh) {
+    MESH *pMesh = getMeshPtr(name);
+    if (!pMesh) {
         return 0;
     }
     if (disp) {
-        mesh->m_Flag &= ~MESH::NO_DISP;
+        pMesh->m_Flag &= ~MESH::NO_DISP;
     } else {
-        mesh->m_Flag |= MESH::NO_DISP;
+        pMesh->m_Flag |= MESH::NO_DISP;
     }
     return 1;
 }
 
 void cModel::setLayerDisplay(int layer, bool disp) {
-    for (MESH *mesh = m_pMesh; mesh; mesh = mesh->m_pNext) {
-        if (layer == mesh->m_Layer) {
+    for (MESH *pMesh = m_pMesh; pMesh; pMesh = pMesh->m_pNext) {
+        if (layer == pMesh->m_Layer) {
             if (disp) {
-                mesh->m_Flag &= ~MESH::NO_DISP;
+                pMesh->m_Flag &= ~MESH::NO_DISP;
             } else {
-                mesh->m_Flag |= MESH::NO_DISP;
+                pMesh->m_Flag |= MESH::NO_DISP;
             }
         }
     }
 }
 
 /* flag: m_Flag of the first mesh */
-static inline void addOtExtra(cModel *model, u32 flag, void *packet, s16 no) {
-    if (model->m_OtType == OT_NUM) {
+static inline void addOtExtra(cModel *pModel, u32 flag, void *packet, s16 no) {
+    if (pModel->m_OtType == OT_NUM) {
         if (flag & MESH::SORT) {
             OtManager.add(OT_TYPE_2, no, packet);
         } else {
             OtManager.add(OT_TYPE_1, 13, packet);
         }
     } else {
-        OtManager.add((eOtType)model->m_OtType, model->m_OtNo, packet);
+        OtManager.add((eOtType)pModel->m_OtType, pModel->m_OtNo, packet);
     }
 }
 
 /* flag: m_Flag of the first mesh */
-static inline void addOtPacket(cModel *model, u32 flag, void *first, void *last, s16 no) {
-    if (model->m_OtType == OT_NUM) {
+static inline void addOtPacket(cModel *pModel, u32 flag, void *first, void *last, s16 no) {
+    if (pModel->m_OtType == OT_NUM) {
         if (flag & MESH::SORT) {
             ADD_OT(OT_TYPE_2, no, first, last)
         } else {
             ADD_OT(OT_TYPE_1, 13, first, last)
         }
     } else {
-        ADD_OT(model->m_OtType, model->m_OtNo, first, last)
+        ADD_OT(pModel->m_OtType, pModel->m_OtNo, first, last)
     }
 }
 
@@ -399,11 +399,11 @@ void cModel::Trans() {
     int no = m_OtNo + offset;
     Trans_Extra();
     m_ModelFlag &= ~MODEL_200000;
-    MESH *mesh = getMeshPtr(0);
-    if (!mesh) {
+    MESH *pMesh = getMeshPtr(0);
+    if (!pMesh) {
         return;
     }
-    if (!(mesh->m_Flag & MESH::NO_TRANS)) {
+    if (!(pMesh->m_Flag & MESH::NO_TRANS)) {
         if (m_TransFlag & TRANS_FADE_FAR) {
             int start = m_FadeFar - m_FadeWidth;
             if (no > start) {
@@ -431,13 +431,13 @@ void cModel::Trans() {
         }
     }
     bool isFar = no > m_FarMeshNo;
-    if (!(mesh->m_Flag & MESH::NO_TRANS) && (m_TransFlag & TRANS_FADE_NEAR) && m_FadeNear > 0.0f) {
+    if (!(pMesh->m_Flag & MESH::NO_TRANS) && (m_TransFlag & TRANS_FADE_NEAR) && m_FadeNear > 0.0f) {
         f32 dist = m_OtNo / 10.0f;
         f32 rate = limit2((dist - m_FadeNear) / min(m_FadeNear, 2.0f) + 1.0f, 0.0f, 1.0f);
         m_AlphaNear = (int)(rate * rate * rate * 255.0f);
     }
     if (!bitCk(Sys.m_Flag58c, 3 * 32 + 20)) {
-        if (!(mesh->m_Flag & MESH::NO_TRANS) && no < -50) {
+        if (!(pMesh->m_Flag & MESH::NO_TRANS) && no < -50) {
             return;
         }
         if (no <= 0) {
@@ -445,7 +445,7 @@ void cModel::Trans() {
         }
         if (no > m_FadeFar && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
             no = m_FadeFar;
-            if (!(mesh->m_Flag & MESH::NO_TRANS) && m_AlphaFar == 0) {
+            if (!(pMesh->m_Flag & MESH::NO_TRANS) && m_AlphaFar == 0) {
                 return;
             }
         }
@@ -461,11 +461,11 @@ void cModel::Trans() {
             no = 0x3FE;
         }
     }
-    cMeshData meshData(mesh->m_pData);
+    cMeshData meshData(pMesh->m_pData);
     if (!meshData.isFloat()) {
         Tag_set_scr(no, isFar);
     } else {
-        if (!(mesh->m_Flag & MESH::NO_TRANS) && World_light_work.m_Far1 * 10.0f < m_OtNo) {
+        if (!(pMesh->m_Flag & MESH::NO_TRANS) && World_light_work.m_Far1 * 10.0f < m_OtNo) {
             return;
         }
         Tag_set_rate(no, isFar);
@@ -484,25 +484,25 @@ void cModel::Trans_screen() {
     }
     int no = m_OtNo;
     m_ModelFlag &= ~MODEL_200000;
-    MESH *mesh = getMeshPtr(0);
-    if (mesh) {
+    MESH *pMesh = getMeshPtr(0);
+    if (pMesh) {
         if (!(m_ModelFlag & MODEL_NO_MATERIAL)) {
-            setMeshMaterial(mesh);
+            setMeshMaterial(pMesh);
         }
-        cMeshData meshData(mesh->m_pData);
+        cMeshData meshData(pMesh->m_pData);
         if (!meshData.isFloat()) {
             Tag_set_scr(no, false);
             do {
-                addOtMeshScreen(mesh, no);
-                mesh = mesh->m_pNext;
-            } while (mesh);
+                addOtMeshScreen(pMesh, no);
+                pMesh = pMesh->m_pNext;
+            } while (pMesh);
             addOtScr(no);
         } else {
             Tag_set_rate(no, false);
             do {
-                addOtMeshRate(mesh, no);
-                mesh = mesh->m_pNext;
-            } while (mesh);
+                addOtMeshRate(pMesh, no);
+                pMesh = pMesh->m_pNext;
+            } while (pMesh);
             addOtRate(no);
         }
     }
@@ -516,36 +516,36 @@ void cModel::Trans_screen() {
 void cModel::Tag_set_scr(int no, bool isFar) {
     int frame = Sys.m_FrameNo & 1;
     makeTag();
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        updateMeshPacket(this, mesh);
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        updateMeshPacket(this, pMesh);
     }
     setModelRefTag(this, PRG_ONLY_START, frame);
-    MESH *last = 0;
+    MESH *pLast = 0;
     int lastPrg = 0;
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (mesh->m_Flag & MESH::NO_DISP) {
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        if (pMesh->m_Flag & MESH::NO_DISP) {
             continue;
         }
-        if (!(m_ModelFlag & MODEL_NO_FAR_MESH) && isFar != isFlag(mesh->m_pInfo->m_Flag, MESH_INFO::FAR_MESH)) {
+        if (!(m_ModelFlag & MODEL_NO_FAR_MESH) && isFar != isFlag(pMesh->m_pInfo->m_Flag, MESH_INFO::FAR_MESH)) {
             continue;
         }
         if (!(m_ModelFlag & MODEL_NO_MATERIAL)) {
-            setMeshMaterial(mesh);
+            setMeshMaterial(pMesh);
         }
         if (m_ModelFlag & MODEL_EXTRA_TEX) {
-            setMeshMaterial2(mesh);
+            setMeshMaterial2(pMesh);
         }
-        int prg = getPrgNoScr(mesh);
-        setMeshRefTag(mesh, prg | PRG_ONLY_START, frame);
-        if (lastPrg != prg && last) {
-            setMeshRefTag(last, lastPrg, frame);
+        int prg = getPrgNoScr(pMesh);
+        setMeshRefTag(pMesh, prg | PRG_ONLY_START, frame);
+        if (lastPrg != prg && pLast) {
+            setMeshRefTag(pLast, lastPrg, frame);
         }
-        last = mesh;
+        pLast = pMesh;
         lastPrg = prg;
-        addOtMeshScr(last, no);
+        addOtMeshScr(pLast, no);
     }
-    if (last) {
-        setMeshRefTag(last, lastPrg, frame);
+    if (pLast) {
+        setMeshRefTag(pLast, lastPrg, frame);
     }
     addOtScr(no);
 }
@@ -557,40 +557,40 @@ void cModel::Tag_set_rate(int no, bool isFar) {
         setTestReg(SCE_GS_SET_TEST(1, 6, alpha, 0, 0, 0, 1, 2), frame);
     } else {
         bool isSort = flagTest(getMeshPtr(0)->m_Flag, 7);
-        for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
+        for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
             if (isSort) { /* both branches do the same */
-                setMeshTestReg(mesh, SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2), frame);
+                setMeshTestReg(pMesh, SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2), frame);
             } else {
-                setMeshTestReg(mesh, SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2), frame);
+                setMeshTestReg(pMesh, SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2), frame);
             }
         }
     }
     makeTagRate();
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        bool isDisp = !(mesh->m_Flag & MESH::NO_DISP);
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        bool isDisp = !(pMesh->m_Flag & MESH::NO_DISP);
         if (isDisp) {
-            updateMeshPacketSkin(this, mesh);
+            updateMeshPacketSkin(this, pMesh);
         }
     }
     setModelRefTag(this, PRG_ONLY_START, frame);
-    MESH *last = 0;
+    MESH *pLast = 0;
     int lastPrg = 0;
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (mesh->m_Flag & MESH::NO_DISP) {
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        if (pMesh->m_Flag & MESH::NO_DISP) {
             continue;
         }
-        if (!(m_ModelFlag & MODEL_NO_FAR_MESH) && isFar != isFlag(mesh->m_pInfo->m_Flag, MESH_INFO::FAR_MESH)) {
+        if (!(m_ModelFlag & MODEL_NO_FAR_MESH) && isFar != isFlag(pMesh->m_pInfo->m_Flag, MESH_INFO::FAR_MESH)) {
             continue;
         }
-        if (!(mesh->m_Flag & MESH::FOG_OFF)) {
+        if (!(pMesh->m_Flag & MESH::FOG_OFF)) {
             f32 dist = World_light_work.m_Far1;
-            if (mesh->m_Flag & MESH::FOG_4) {
+            if (pMesh->m_Flag & MESH::FOG_4) {
                 dist = World_light_work.m_Far4;
             }
-            if (mesh->m_Flag & MESH::FOG_2) {
+            if (pMesh->m_Flag & MESH::FOG_2) {
                 dist = World_light_work.m_Far2;
             }
-            if (mesh->m_Flag & MESH::FOG_3) {
+            if (pMesh->m_Flag & MESH::FOG_3) {
                 dist = World_light_work.m_Far3;
             }
             if (!m_Box.isNear(m_Mtx, dist)) {
@@ -598,22 +598,22 @@ void cModel::Tag_set_rate(int no, bool isFar) {
             }
         }
         if (!(m_ModelFlag & MODEL_NO_MATERIAL)) {
-            setMeshMaterial(mesh);
+            setMeshMaterial(pMesh);
         }
         if (m_ModelFlag & MODEL_EXTRA_TEX) {
-            setMeshMaterial2(mesh);
+            setMeshMaterial2(pMesh);
         }
-        int prg = getPrgNoRate(mesh);
-        setMeshRefTag(mesh, prg | PRG_ONLY_START, frame);
-        if (lastPrg != prg && last) {
-            setMeshRefTag(last, lastPrg, frame);
+        int prg = getPrgNoRate(pMesh);
+        setMeshRefTag(pMesh, prg | PRG_ONLY_START, frame);
+        if (lastPrg != prg && pLast) {
+            setMeshRefTag(pLast, lastPrg, frame);
         }
-        last = mesh;
+        pLast = pMesh;
         lastPrg = prg;
-        addOtPacket(this, last->m_Flag, &last->m_Gs[frame], &last->m_Gs[frame].last, no);
+        addOtPacket(this, pLast->m_Flag, &pLast->m_Gs[frame], &pLast->m_Gs[frame].last, no);
     }
-    if (last) {
-        setMeshRefTag(last, lastPrg, frame);
+    if (pLast) {
+        setMeshRefTag(pLast, lastPrg, frame);
     }
     addOtRate(no);
     if (m_ModelFlag & MODEL_FADE) {
@@ -630,14 +630,14 @@ void cModel::Tag_set_rate(int no, bool isFar) {
             p++;
             addOtExtra(this, getMeshPtr(0)->m_Flag, top, no);
         }
-        for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-            if (mesh->m_Flag & MESH::NO_DISP) {
+        for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+            if (pMesh->m_Flag & MESH::NO_DISP) {
                 continue;
             }
-            if (!(m_ModelFlag & MODEL_NO_FAR_MESH) && isFar != isFlag(mesh->m_pInfo->m_Flag, MESH_INFO::FAR_MESH)) {
+            if (!(m_ModelFlag & MODEL_NO_FAR_MESH) && isFar != isFlag(pMesh->m_pInfo->m_Flag, MESH_INFO::FAR_MESH)) {
                 continue;
             }
-            addOtMeshFade(mesh, no);
+            addOtMeshFade(pMesh, no);
         }
         /* no colours, and the matrices for the meshes above */
         {
@@ -807,8 +807,8 @@ void cModel::addOtMeshFade(MESH *pMesh, s16 no) {
     PACKET_TAG *startTag = p;
     p->set(DMA_TAG_CNT, VIF1_NOP, VIF1_NOP);
     p++;
-    MESH::GS_PACKET *gs = &pMesh->m_Gs[frame];
-    p->set(gs->tex.dma, VIF1_NOP, VIF1_NOP);
+    MESH::GS_PACKET *pGs = &pMesh->m_Gs[frame];
+    p->set(pGs->tex.dma, VIF1_NOP, VIF1_NOP);
     p++;
     p->set(0, VIF1_NOP, VIF1_NOP);
     setRefTag(&prgTag->dma, &startTag->dma, prg);
@@ -879,37 +879,37 @@ int cModel::makePacketRate() {
     m_pSkinPacket[1] = (SKIN_PACKET *)p;
     p += getSkinPacketQwc(num) * 16;
     m_ppParts = (cParts **)p;
-    cParts *parts = m_pNext;
+    cParts *pParts = m_pNext;
     int i = 0;
     do {
         if (i >= m_PartsNum) {
             break;
         }
-        m_ppParts[i] = parts;
-        parts = parts->m_pNext;
+        m_ppParts[i] = pParts;
+        pParts = pParts->m_pNext;
         i++;
-    } while (parts);
+    } while (pParts);
     do {
-        PACKET *packet = m_pPacket[frame];
+        PACKET *pPacket = m_pPacket[frame];
         MTX_PACKET *mtx = m_pMtxPacket[frame];
-        if (!packet || !mtx) {
+        if (!pPacket || !mtx) {
             return 0;
         }
-        packet->m_Mtx.dma = DMA_ADDR(mtx) | DMA_TAG_REF | 21;
-        packet->m_Mtx.vif[0] = VIF1_NOP;
-        packet->m_Mtx.vif[1] = VIF1_NOP;
+        pPacket->m_Mtx.dma = DMA_ADDR(mtx) | DMA_TAG_REF | 21;
+        pPacket->m_Mtx.vif[0] = VIF1_NOP;
+        pPacket->m_Mtx.vif[1] = VIF1_NOP;
         mtx->vif[0] = VIF1_NOP;
         mtx->vif[1] = VIF1_NOP;
         mtx->vif[2] = VIF1_STCYCL | VIF1_CYCLE(4, 4);
         mtx->vif[3] = VIF1_UNPACK_V4_32 | 20 << 16 | 192;
-        packet->m_Direct.dma = DMA_TAG_CNT | 2;
-        packet->m_Direct.vif[0] = VIF1_FLUSH;
-        packet->m_Direct.vif[1] = VIF1_DIRECT | 2;
-        packet->m_Gif = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
-        packet->m_GifRegs[0] = SCE_GIF_PACKED_AD;
-        packet->m_GifRegs[1] = 0;
-        packet->m_FogCol = SCE_GS_SET_FOGCOL(World_light_work.m_R1, World_light_work.m_G1, World_light_work.m_B1);
-        packet->m_FogColAddr = SCE_GS_FOGCOL;
+        pPacket->m_Direct.dma = DMA_TAG_CNT | 2;
+        pPacket->m_Direct.vif[0] = VIF1_FLUSH;
+        pPacket->m_Direct.vif[1] = VIF1_DIRECT | 2;
+        pPacket->m_Gif = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+        pPacket->m_GifRegs[0] = SCE_GIF_PACKED_AD;
+        pPacket->m_GifRegs[1] = 0;
+        pPacket->m_FogCol = SCE_GS_SET_FOGCOL(World_light_work.m_R1, World_light_work.m_G1, World_light_work.m_B1);
+        pPacket->m_FogColAddr = SCE_GS_FOGCOL;
         if (!m_pSkinPacket[frame]) {
             return 0;
         }
@@ -917,22 +917,22 @@ int cModel::makePacketRate() {
         m_pSkinPacket[frame]->vif[1] = VIF1_NOP;
         m_pSkinPacket[frame]->vif[2] = VIF1_STCYCL | VIF1_CYCLE(4, 4);
         m_pSkinPacket[frame]->vif[3] = vif1Unpack(VIF1_UNPACK_V4_32, getSkinQwc(num));
-        packet->m_Skin.dma = dmaRef(m_pSkinPacket[frame], getSkinPacketQwc(num));
-        packet->m_Skin.vif[0] = VIF1_NOP;
-        packet->m_Skin.vif[1] = VIF1_NOP;
-        packet->m_Prg[0].dma = DMA_TAG_CNT;
-        packet->m_Prg[0].vif[0] = VIF1_NOP;
-        packet->m_Prg[0].vif[1] = VIF1_NOP;
-        packet->m_Prg[1].dma = DMA_TAG_CNT;
-        packet->m_Prg[1].vif[0] = VIF1_NOP;
-        packet->m_Prg[1].vif[1] = VIF1_NOP;
+        pPacket->m_Skin.dma = dmaRef(m_pSkinPacket[frame], getSkinPacketQwc(num));
+        pPacket->m_Skin.vif[0] = VIF1_NOP;
+        pPacket->m_Skin.vif[1] = VIF1_NOP;
+        pPacket->m_Prg[0].dma = DMA_TAG_CNT;
+        pPacket->m_Prg[0].vif[0] = VIF1_NOP;
+        pPacket->m_Prg[0].vif[1] = VIF1_NOP;
+        pPacket->m_Prg[1].dma = DMA_TAG_CNT;
+        pPacket->m_Prg[1].vif[0] = VIF1_NOP;
+        pPacket->m_Prg[1].vif[1] = VIF1_NOP;
         setModelRefTag(this, PRG_SKIN, frame);
-        for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-            setMeshRefTag(mesh, PRG_SKIN | PRG_ONLY_START, frame);
+        for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+            setMeshRefTag(pMesh, PRG_SKIN | PRG_ONLY_START, frame);
         }
-        packet->m_Last.dma = DMA_TAG_END;
-        packet->m_Last.vif[0] = VIF1_NOP;
-        packet->m_Last.vif[1] = VIF1_FLUSH;
+        pPacket->m_Last.dma = DMA_TAG_END;
+        pPacket->m_Last.vif[0] = VIF1_NOP;
+        pPacket->m_Last.vif[1] = VIF1_FLUSH;
     } while (++frame != 2);
     return 1;
 }
@@ -954,53 +954,53 @@ int cModel::makePacketScr() {
     m_pMtxPacket[1] = (MTX_PACKET *)p;
     p += sizeof(MTX_PACKET);
     m_ppParts = (cParts **)p;
-    cParts *parts = m_pNext;
+    cParts *pParts = m_pNext;
     int i = 0;
     do {
         if (i >= m_PartsNum) {
             break;
         }
-        m_ppParts[i] = parts;
-        parts = parts->m_pNext;
+        m_ppParts[i] = pParts;
+        pParts = pParts->m_pNext;
         i++;
-    } while (parts);
+    } while (pParts);
     do {
-        PACKET *packet = m_pPacket[frame];
+        PACKET *pPacket = m_pPacket[frame];
         MTX_PACKET *mtx = m_pMtxPacket[frame];
-        if (!packet || !mtx) {
+        if (!pPacket || !mtx) {
             return 0;
         }
-        packet->m_Mtx.dma = DMA_ADDR(mtx) | DMA_TAG_REF | 21;
-        packet->m_Mtx.vif[0] = VIF1_NOP;
-        packet->m_Mtx.vif[1] = VIF1_NOP;
+        pPacket->m_Mtx.dma = DMA_ADDR(mtx) | DMA_TAG_REF | 21;
+        pPacket->m_Mtx.vif[0] = VIF1_NOP;
+        pPacket->m_Mtx.vif[1] = VIF1_NOP;
         mtx->vif[0] = VIF1_NOP;
         mtx->vif[1] = VIF1_NOP;
         mtx->vif[2] = VIF1_STCYCL | VIF1_CYCLE(4, 4);
         mtx->vif[3] = VIF1_UNPACK_V4_32 | 20 << 16;
-        packet->m_Direct.dma = DMA_TAG_CNT | 2;
-        packet->m_Direct.vif[0] = VIF1_FLUSH;
-        packet->m_Direct.vif[1] = VIF1_DIRECT | 2;
-        packet->m_Gif = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
-        packet->m_GifRegs[0] = SCE_GIF_PACKED_AD;
-        packet->m_GifRegs[1] = 0;
-        packet->m_FogCol = SCE_GS_SET_FOGCOL(World_light_work.m_R1, World_light_work.m_G1, World_light_work.m_B1);
-        packet->m_FogColAddr = SCE_GS_FOGCOL;
-        packet->m_Skin.dma = DMA_TAG_CNT;
-        packet->m_Skin.vif[0] = VIF1_NOP;
-        packet->m_Skin.vif[1] = VIF1_NOP;
-        packet->m_Prg[0].dma = DMA_TAG_CNT;
-        packet->m_Prg[0].vif[0] = VIF1_NOP;
-        packet->m_Prg[0].vif[1] = VIF1_NOP;
-        packet->m_Prg[1].dma = DMA_TAG_CNT;
-        packet->m_Prg[1].vif[0] = VIF1_NOP;
-        packet->m_Prg[1].vif[1] = VIF1_NOP;
+        pPacket->m_Direct.dma = DMA_TAG_CNT | 2;
+        pPacket->m_Direct.vif[0] = VIF1_FLUSH;
+        pPacket->m_Direct.vif[1] = VIF1_DIRECT | 2;
+        pPacket->m_Gif = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+        pPacket->m_GifRegs[0] = SCE_GIF_PACKED_AD;
+        pPacket->m_GifRegs[1] = 0;
+        pPacket->m_FogCol = SCE_GS_SET_FOGCOL(World_light_work.m_R1, World_light_work.m_G1, World_light_work.m_B1);
+        pPacket->m_FogColAddr = SCE_GS_FOGCOL;
+        pPacket->m_Skin.dma = DMA_TAG_CNT;
+        pPacket->m_Skin.vif[0] = VIF1_NOP;
+        pPacket->m_Skin.vif[1] = VIF1_NOP;
+        pPacket->m_Prg[0].dma = DMA_TAG_CNT;
+        pPacket->m_Prg[0].vif[0] = VIF1_NOP;
+        pPacket->m_Prg[0].vif[1] = VIF1_NOP;
+        pPacket->m_Prg[1].dma = DMA_TAG_CNT;
+        pPacket->m_Prg[1].vif[0] = VIF1_NOP;
+        pPacket->m_Prg[1].vif[1] = VIF1_NOP;
         setModelRefTag(this, PRG_CLIP, frame);
-        for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-            setMeshRefTag(mesh, PRG_CLIP | PRG_ONLY_START, frame);
+        for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+            setMeshRefTag(pMesh, PRG_CLIP | PRG_ONLY_START, frame);
         }
-        packet->m_Last.dma = DMA_TAG_END;
-        packet->m_Last.vif[0] = VIF1_NOP;
-        packet->m_Last.vif[1] = VIF1_FLUSH;
+        pPacket->m_Last.dma = DMA_TAG_END;
+        pPacket->m_Last.vif[0] = VIF1_NOP;
+        pPacket->m_Last.vif[1] = VIF1_FLUSH;
     } while (++frame != 2);
     return 1;
 }
@@ -1011,27 +1011,27 @@ void cModel::addOtRate(s16 no) {
 }
 
 void cModel::addOtScr(s16 no) {
-    PACKET *packet = m_pPacket[Sys.m_FrameNo & 1];
+    PACKET *pPacket = m_pPacket[Sys.m_FrameNo & 1];
     u32 flag = getMeshPtr(0)->m_Flag;
     if (m_OtType == OT_NUM) {
         if (flag & MESH::SORT) {
-            ADD_OT(OT_TYPE_2, no, packet, &packet->m_Last)
+            ADD_OT(OT_TYPE_2, no, pPacket, &pPacket->m_Last)
         } else {
-            ADD_OT(OT_TYPE_1, 13, packet, &packet->m_Last)
+            ADD_OT(OT_TYPE_1, 13, pPacket, &pPacket->m_Last)
         }
     } else {
-        ADD_OT(m_OtType, m_OtNo, packet, &packet->m_Last)
+        ADD_OT(m_OtType, m_OtNo, pPacket, &pPacket->m_Last)
     }
 }
 
 void cModel::makeTagRate() {
     int frame = Sys.m_FrameNo & 1;
-    MTX_PACKET *packet = m_pMtxPacket[frame];
-    sceVu0CopyMatrix(packet->m_ClipMtx, CamWork()->m_ScreenMtx);
-    sceVu0UnitMatrix(packet->m_ScreenMtx);
-    sceVu0CopyMatrix(packet->m_CamClipMtx, CamWork()->m_ClipMtxWide);
+    MTX_PACKET *pPacket = m_pMtxPacket[frame];
+    sceVu0CopyMatrix(pPacket->m_ClipMtx, CamWork()->m_ScreenMtx);
+    sceVu0UnitMatrix(pPacket->m_ScreenMtx);
+    sceVu0CopyMatrix(pPacket->m_CamClipMtx, CamWork()->m_ClipMtxWide);
     if (m_ModelFlag & MODEL_2000) {
-        sceVu0CopyMatrix(packet->m_CamClipMtx, CamClipMtx);
+        sceVu0CopyMatrix(pPacket->m_CamClipMtx, CamClipMtx);
     }
     if (m_ModelFlag & MODEL_80000) {
         cMatrix view;
@@ -1057,7 +1057,7 @@ void cModel::makeTagRate() {
         proj.m[1][1] = -proj.m[1][1];
         cMatrix mtx;
         MtxMultiply(mtx, proj, view);
-        sceVu0CopyMatrix(packet->m_ClipMtx, mtx);
+        sceVu0CopyMatrix(pPacket->m_ClipMtx, mtx);
         cMatrix clip;
         cMatrix screen;
         cMatrix cam;
@@ -1078,8 +1078,8 @@ void cModel::makeTagRate() {
         screen.m[3][0] = 2048.0f;
         screen.m[3][1] = 2048.0f;
         screen.m[3][3] = 1.0f;
-        vu0MulMatrix(packet->m_CamClipMtx, clip, m_Mtx);
-        sceVu0CopyMatrix(packet->m_ScreenMtx, screen);
+        vu0MulMatrix(pPacket->m_CamClipMtx, clip, m_Mtx);
+        sceVu0CopyMatrix(pPacket->m_ScreenMtx, screen);
     }
     if (m_ModelFlag & MODEL_1000000) {
         cMatrix view;
@@ -1105,9 +1105,9 @@ void cModel::makeTagRate() {
         proj.m[1][1] = -proj.m[1][1];
         cMatrix mtx;
         MtxMultiply(mtx, proj, view);
-        sceVu0CopyMatrix(packet->m_ClipMtx, mtx);
-        vu0MulMatrix(packet->m_ClipMtx, m_LocalMtx, packet->m_ClipMtx);
-        vu0MulMatrix(packet->m_ClipMtx, packet->m_ClipMtx, m_Mtx);
+        sceVu0CopyMatrix(pPacket->m_ClipMtx, mtx);
+        vu0MulMatrix(pPacket->m_ClipMtx, m_LocalMtx, pPacket->m_ClipMtx);
+        vu0MulMatrix(pPacket->m_ClipMtx, pPacket->m_ClipMtx, m_Mtx);
         cMatrix clip;
         cMatrix screen;
         cMatrix cam;
@@ -1128,32 +1128,32 @@ void cModel::makeTagRate() {
         screen.m[3][0] = 2048.0f;
         screen.m[3][1] = 2048.0f;
         screen.m[3][3] = 1.0f;
-        vu0MulMatrix(packet->m_CamClipMtx, clip, m_Mtx);
-        sceVu0CopyMatrix(packet->m_ScreenMtx, screen);
+        vu0MulMatrix(pPacket->m_CamClipMtx, clip, m_Mtx);
+        sceVu0CopyMatrix(pPacket->m_ScreenMtx, screen);
     }
     int i = 0;
     int num = getPartsNum();
-    cParts *first = getParts(0);
-    cParts *parts = first;
+    cParts *pFirst = getParts(0);
+    cParts *pParts = pFirst;
     do {
-        parts->getSkinMtx(*(cMatrix *)m_pSkinPacket[frame]->m_Mtx[i]);
-        parts = parts->m_pNext;
+        pParts->getSkinMtx(*(cMatrix *)m_pSkinPacket[frame]->m_Mtx[i]);
+        pParts = pParts->m_pNext;
         i++;
     } while (--num);
 }
 
 void cModel::makeTag() {
-    MTX_PACKET *packet = m_pMtxPacket[Sys.m_FrameNo & 1];
+    MTX_PACKET *pPacket = m_pMtxPacket[Sys.m_FrameNo & 1];
     if (!(getMeshPtr(0)->m_pInfo->m_Flag & MESH_INFO::EXTRA_ENV_MAP)) {
-        vu0MulMatrix(packet->m_ClipMtx, CamWork()->m_ScreenMtx, m_Mtx);
-        vu0MulMatrix(packet->m_CamClipMtx, CamClipMtx, m_Mtx);
-        sceVu0CopyMatrix(packet->m_ScreenMtx, ScreenMtx);
+        vu0MulMatrix(pPacket->m_ClipMtx, CamWork()->m_ScreenMtx, m_Mtx);
+        vu0MulMatrix(pPacket->m_CamClipMtx, CamClipMtx, m_Mtx);
+        sceVu0CopyMatrix(pPacket->m_ScreenMtx, ScreenMtx);
     } else {
-        sceVu0CopyMatrix(packet->m_ClipMtx, CamWork()->m_ScreenMtx);
-        sceVu0CopyMatrix(packet->m_CamClipMtx, CamClipMtx);
-        sceVu0CopyMatrix(packet->m_ScreenMtx, ScreenMtx);
+        sceVu0CopyMatrix(pPacket->m_ClipMtx, CamWork()->m_ScreenMtx);
+        sceVu0CopyMatrix(pPacket->m_CamClipMtx, CamClipMtx);
+        sceVu0CopyMatrix(pPacket->m_ScreenMtx, ScreenMtx);
     }
-    sceVu0UnitMatrix(packet->m_TexMtx);
+    sceVu0UnitMatrix(pPacket->m_TexMtx);
     if (m_ModelFlag & MODEL_80000) {
         cMatrix view;
         sceVu0FVECTOR eye;
@@ -1178,8 +1178,8 @@ void cModel::makeTag() {
         proj.m[1][1] = -proj.m[1][1];
         cMatrix mtx;
         MtxMultiply(mtx, proj, view);
-        sceVu0CopyMatrix(packet->m_ClipMtx, mtx);
-        vu0MulMatrix(packet->m_ClipMtx, packet->m_ClipMtx, m_Mtx);
+        sceVu0CopyMatrix(pPacket->m_ClipMtx, mtx);
+        vu0MulMatrix(pPacket->m_ClipMtx, pPacket->m_ClipMtx, m_Mtx);
         cMatrix clip;
         cMatrix screen;
         cMatrix cam;
@@ -1200,20 +1200,20 @@ void cModel::makeTag() {
         screen.m[3][0] = 2048.0f;
         screen.m[3][1] = 2048.0f;
         screen.m[3][3] = 1.0f;
-        vu0MulMatrix(packet->m_CamClipMtx, clip, m_Mtx);
-        sceVu0CopyMatrix(packet->m_ScreenMtx, screen);
+        vu0MulMatrix(pPacket->m_CamClipMtx, clip, m_Mtx);
+        sceVu0CopyMatrix(pPacket->m_ScreenMtx, screen);
     }
 }
 
 void cModel::setAlphaReg(u64 alpha, int context) {
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        setMeshAlphaReg(mesh, alpha, context);
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        setMeshAlphaReg(pMesh, alpha, context);
     }
 }
 
 void cModel::setTestReg(u64 test, int context) {
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        setMeshTestReg(mesh, test, context);
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        setMeshTestReg(pMesh, test, context);
     }
 }
 
@@ -1245,39 +1245,39 @@ void cModel::selectLight(cWorldLight *pWork) {
     f32 shadowPower = -1.0f;
     int minNo = 0;
     for (int i = 0; i < num; i++) {
-        LIGHT_DATA_TBL *light = pWork->getLight(i);
-        if (light->m_Type == LIGHT_DATA_TBL::TYPE_NONE) {
+        LIGHT_DATA_TBL *pLight = pWork->getLight(i);
+        if (pLight->m_Type == LIGHT_DATA_TBL::TYPE_NONE) {
             break;
         }
-        if (!light->m_Area[LIGHT_DATA_TBL::AREA_ALL] && light->m_Area[LIGHT_DATA_TBL::AREA_NO] != m_LightAreaNo) {
+        if (!pLight->m_Area[LIGHT_DATA_TBL::AREA_ALL] && pLight->m_Area[LIGHT_DATA_TBL::AREA_NO] != m_LightAreaNo) {
             continue;
         }
-        if (!(light->m_Flag & LIGHT_DATA_TBL::FLAG_PARTS)) {
-            if (!(light->m_Flag & m_IdFlag)) {
+        if (!(pLight->m_Flag & LIGHT_DATA_TBL::FLAG_PARTS)) {
+            if (!(pLight->m_Flag & m_IdFlag)) {
                 continue;
             }
-        } else if (light->m_pObj != this) {
+        } else if (pLight->m_pObj != this) {
             continue;
         }
-        cVec pos(light->m_Pos);
-        if (light->m_Flag & LIGHT_DATA_TBL::FLAG_OFFSET) {
-            cParts *parts = getParts(0);
-            if (light->m_Flag & LIGHT_DATA_TBL::FLAG_CAMERA) {
+        cVec pos(pLight->m_Pos);
+        if (pLight->m_Flag & LIGHT_DATA_TBL::FLAG_OFFSET) {
+            cParts *pParts = getParts(0);
+            if (pLight->m_Flag & LIGHT_DATA_TBL::FLAG_CAMERA) {
                 cVec rot(pCamWork->m_Rot);
-                cVec trans(parts ? (const cVec &)parts->getWorldTranslation() : *(const cVec *)V0001);
+                cVec trans(pParts ? (const cVec &)pParts->getWorldTranslation() : *(const cVec *)V0001);
                 MtxInitRotVec(World_light_work.m_LightCameraMtx, rot, 0);
                 pos *= World_light_work.m_LightCameraMtx;
                 pos += trans;
             } else {
-                pos *= parts->m_Mtx;
+                pos *= pParts->m_Mtx;
             }
         }
         f32 power = 0.0f;
-        switch (light->m_Type) {
+        switch (pLight->m_Type) {
         case LIGHT_DATA_TBL::TYPE_DIR:
         case LIGHT_DATA_TBL::TYPE_POINT: {
             f32 sq = (*m_pPos - pos).magnitudeSq();
-            power = 1.0f / (light->m_AttenSq * sq + light->m_Atten * fpuSqrt(sq)) + light->m_PowerAdd;
+            power = 1.0f / (pLight->m_AttenSq * sq + pLight->m_Atten * fpuSqrt(sq)) + pLight->m_PowerAdd;
             break;
         }
         case LIGHT_DATA_TBL::TYPE_SUN:
@@ -1289,24 +1289,24 @@ void cModel::selectLight(cWorldLight *pWork) {
             power = 0.0f;
             break;
         }
-        if (light->m_Flag & LIGHT_DATA_TBL::FLAG_ALWAYS) {
+        if (pLight->m_Flag & LIGHT_DATA_TBL::FLAG_ALWAYS) {
             power = FLT_MAX;
         }
-        if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_HIGHLIGHT) == true) {
+        if (isFlag(pLight->m_Flag, LIGHT_DATA_TBL::FLAG_HIGHLIGHT) == true) {
             if ((m_TransFlag & TRANS_HIGHLIGHT) && highlightPower < power) {
                 highlightPower = power;
                 pWork->m_HighlightDir = pos;
-                highlight = light;
-                if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
+                highlight = pLight;
+                if (isFlag(pLight->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
                     highlightAnim = pWork->getAnim(i);
                 }
             }
-        } else if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_SHADOW) == true) {
+        } else if (isFlag(pLight->m_Flag, LIGHT_DATA_TBL::FLAG_SHADOW) == true) {
             if (shadowPower < power) {
                 shadowPower = power;
                 pWork->m_ShadowDir = pos;
-                shadow = light;
-                if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
+                shadow = pLight;
+                if (isFlag(pLight->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
                     shadowAnim = pWork->getAnim(i);
                 }
             }
@@ -1326,12 +1326,12 @@ void cModel::selectLight(cWorldLight *pWork) {
     int count = 0;
     for (int i = 0; i < 3; i++) {
         if (m_LightNo[i] != 0xFF) {
-            LIGHT_DATA_TBL *light = pWork->getLight(m_LightNo[i]);
-            LIGHT_ANIM *anim = 0;
-            if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
-                anim = pWork->getAnim(m_LightNo[i]);
+            LIGHT_DATA_TBL *pLight = pWork->getLight(m_LightNo[i]);
+            LIGHT_ANIM *pAnim = 0;
+            if (isFlag(pLight->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
+                pAnim = pWork->getAnim(m_LightNo[i]);
             }
-            calcLight(light, anim, poses[i], powers[i], pWork->m_LightDir[count], pWork->m_LightColor[count], pWork);
+            calcLight(pLight, pAnim, poses[i], powers[i], pWork->m_LightDir[count], pWork->m_LightColor[count], pWork);
             count++;
         }
     }
@@ -1412,7 +1412,7 @@ void cModel::Trans_Extra() {
 }
 
 void cModel::ScrollTexture(f32 speed) {
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        mesh->scrollTexture(speed);
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        pMesh->scrollTexture(speed);
     }
 }

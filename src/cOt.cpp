@@ -42,7 +42,7 @@ void cOt::add(u32 no, void *first, void *last) {
     *pLast = tag | (next << 32);
 }
 
-void cOt::link(cOt *next) {
-    m_End[0] = MAKE_TAG(next->m_pTag);
+void cOt::link(cOt *pNext) {
+    m_End[0] = MAKE_TAG(pNext->m_pTag);
     m_End[1] = 0;
 }

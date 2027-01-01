@@ -94,17 +94,17 @@ void bendTwoParts(cParts *pFirst, cParts *pSecond, cParts *pEnd);
 void placeHand(cObjBase *pObj, cParts *pHand, const cVec &pos);
 
 /* the parts that the motion steers, from its first tracks: MOTION_TRACK::m_Axis */
-void IK::setMotion(cObjBase *obj, MOTION_DATA *motion) {
-    MOTION_TRACK *pTrack = motion->m_Track;
+void IK::setMotion(cObjBase *pObj, MOTION_DATA *pMotion) {
+    MOTION_TRACK *pTrack = pMotion->m_Track;
     m_GroundReach = 1.0f;
-    obj->m_ModelFlag &= ~cModel::MODEL_BLEND_WORLD;
-    for (int i = 0; i < obj->getPartsNum(); i++) {
-        cParts *pParts = obj->getParts(i);
+    pObj->m_ModelFlag &= ~cModel::MODEL_BLEND_WORLD;
+    for (int i = 0; i < pObj->getPartsNum(); i++) {
+        cParts *pParts = pObj->getParts(i);
         pParts->m_Length = 0.0f;
         pParts->m_PartsFlag &= ~0x4FE008; /* all that belongs to IK, and PARTS_NO_CALC_LOCAL */
     }
-    for (int i = 0; i < obj->getPartsNum(); i++) {
-        cParts *pFirst = obj->getParts(i);
+    for (int i = 0; i < pObj->getPartsNum(); i++) {
+        cParts *pFirst = pObj->getParts(i);
         cParts *pSecond = 0;
         if (pFirst) {
             pSecond = pFirst->m_pNext;
@@ -121,11 +121,11 @@ void IK::setMotion(cObjBase *obj, MOTION_DATA *motion) {
             p++;
         }
         if (p->m_Axis != 0 && pFirst != 0 && pSecond != 0 && pEnd != 0) {
-            obj->m_ModelFlag |= cModel::MODEL_BLEND_WORLD;
+            pObj->m_ModelFlag |= cModel::MODEL_BLEND_WORLD;
             pFirst->m_PartsFlag |= (1 << cParts::PARTS_IK) | (1 << cParts::PARTS_IK_PLACE);
             pEnd->m_PartsFlag |= 1 << cParts::PARTS_RESET_ROT;
             cVec line = pSecond->m_InvBasePos - pFirst->m_InvBasePos;
-            VecMul(line, line, obj->m_Scale);
+            VecMul(line, line, pObj->m_Scale);
             pFirst->m_Length = sqrtf(line.magnitudeSq());
             cVec axis(*(const cVec *)V0011);
             switch (p->m_Axis) {
@@ -170,7 +170,7 @@ void IK::setMotion(cObjBase *obj, MOTION_DATA *motion) {
                 pFirst->m_PartsFlag &= ~cParts::PARTS_LINE_MASK;
             }
             line = pEnd->m_InvBasePos - pSecond->m_InvBasePos;
-            VecMul(line, line, obj->m_Scale);
+            VecMul(line, line, pObj->m_Scale);
             pSecond->m_Length = sqrtf(line.magnitudeSq());
             cVec dir = (pFirst->m_InvBasePos - pEnd->m_InvBasePos).normalize();
             Quaternion rot;
@@ -183,10 +183,10 @@ void IK::setMotion(cObjBase *obj, MOTION_DATA *motion) {
 }
 
 /* bends the chains of the model so that they end where the motion has them, feet not under the ground */
-void IK::InverseKinematics(cObjBase *obj) {
+void IK::InverseKinematics(cObjBase *pObj) {
     cMatrix inv;
-    cVec move = *obj->m_pPos - obj->m_PosOld;
-    for (cParts *pFirst = obj->m_pNext; pFirst; pFirst = pFirst->m_pNext) {
+    cVec move = *pObj->m_pPos - pObj->m_PosOld;
+    for (cParts *pFirst = pObj->m_pNext; pFirst; pFirst = pFirst->m_pNext) {
         if (isFlag(pFirst->m_PartsFlag, 1 << cParts::PARTS_IK) && isFlagClear(pFirst->m_PartsFlag, 1 << cParts::PARTS_IK_OFF) &&
             isFlag(pFirst->m_PartsFlag, 1 << cParts::PARTS_IK_ON)) {
             bitOff(pFirst->m_PartsFlag, cParts::PARTS_IK_ON);
@@ -194,30 +194,30 @@ void IK::InverseKinematics(cObjBase *obj) {
             cParts *pEnd = pSecond->m_pNext;
             cVec target;
             if (pEnd->m_PartsFlag & (1 << cParts::PARTS_IK_LOCAL)) {
-                sceVu0ApplyMatrix(target, obj->m_Mtx, *pEnd->m_pLocalPos);
+                sceVu0ApplyMatrix(target, pObj->m_Mtx, *pEnd->m_pLocalPos);
             } else {
                 target = (pFirst->m_PartsFlag & (1 << cParts::PARTS_IK_PLACE)) ? *pEnd->m_pNext->m_pPos : *pEnd->m_pPos;
             }
             if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
-                drawLocator(obj->m_Mtx, 0.3f);
+                drawLocator(pObj->m_Mtx, 0.3f);
                 Circle_line2(target, 0.1f, 0x809314FF, true, 1);
             }
-            if (obj->m_IKFlag >= 0) {
+            if (pObj->m_IKFlag >= 0) {
                 int isHit;
                 {
                     cVec hit(target);
                     cVec from(target);
                     cVec to(target);
-                    from.y = to.y = obj->m_pPos->y;
+                    from.y = to.y = pObj->m_pPos->y;
                     from.y += (pFirst->m_Length + pSecond->m_Length) * 0.6f;
-                    to.y -= m_GroundReach * pSecond->m_WorldScale.y + pEnd->m_pLocalPos->y * obj->m_Scale.y;
+                    to.y -= m_GroundReach * pSecond->m_WorldScale.y + pEnd->m_pLocalPos->y * pObj->m_Scale.y;
                     isHit = ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true);
                     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
                         Circle_line2(hit, 0.15f, 0x8000FFFF, true, 1);
                         drawArrow3D(hit, hit + cVec(0.0f, pEnd->m_pLocalPos->y, 0.0f), 0.0f, 0x8000FFFF);
                     }
-                    if (!(obj->m_IKFlag & cModel::IK_NO_LIFT)) {
-                        f32 lift = hit.y - target.y + pEnd->m_pLocalPos->y * obj->m_Scale.y;
+                    if (!(pObj->m_IKFlag & cModel::IK_NO_LIFT)) {
+                        f32 lift = hit.y - target.y + pEnd->m_pLocalPos->y * pObj->m_Scale.y;
                         lift -= pFirst->m_FootLift;
                         if (fpuAbs(move.y) <= 0.01f) {
                             if (lift >= 0.0f) {
@@ -227,7 +227,7 @@ void IK::InverseKinematics(cObjBase *obj) {
                             }
                         }
                         pFirst->m_FootLift += limit2(lift, -0.3f, 0.15f);
-                        target.y += pFirst->m_FootLift - pEnd->m_pLocalPos->y * obj->m_Scale.y;
+                        target.y += pFirst->m_FootLift - pEnd->m_pLocalPos->y * pObj->m_Scale.y;
                     } else {
                         target.y = hit.y;
                         pFirst->m_FootLift = 0.0f;
@@ -236,7 +236,7 @@ void IK::InverseKinematics(cObjBase *obj) {
                 if (isHit) {
                     cVec foot;
                     foot.x = target.x;
-                    foot.y = target.y + pEnd->m_pLocalPos->y * obj->m_Scale.y;
+                    foot.y = target.y + pEnd->m_pLocalPos->y * pObj->m_Scale.y;
                     foot.z = target.z;
                     if (target.y < target.y + pEnd->m_pLocalPos->y) {
                         target.y = foot.y;
@@ -247,9 +247,9 @@ void IK::InverseKinematics(cObjBase *obj) {
                 Circle_line2(target, 0.2f, 0x80FFBF00, true, 1);
             }
             if (pFirst->m_PartsFlag & (1 << cParts::PARTS_IK_PLACE)) {
-                placeHand(obj, pEnd, target);
+                placeHand(pObj, pEnd, target);
             } else {
-                sceVu0MulMatrix(pEnd->m_Mtx, obj->m_Mtx, pEnd->m_LocalMtx);
+                sceVu0MulMatrix(pEnd->m_Mtx, pObj->m_Mtx, pEnd->m_LocalMtx);
                 *pEnd->m_pPos = target;
                 sceVu0InversMatrix(inv, pEnd->m_pParentParts->m_Mtx);
                 sceVu0MulMatrix(pEnd->m_LocalMtx, inv, pEnd->m_Mtx);
@@ -285,7 +285,7 @@ void IK::InverseKinematics(cObjBase *obj) {
             if (pFirst->m_PartsFlag & (1 << cParts::PARTS_IK_PLACE)) {
                 cParts *pHand = pEnd->m_pNext;
                 pHand->calcLocalMtx();
-                pHand->calcWorldMtx(obj->m_ModelFlag);
+                pHand->calcWorldMtx(pObj->m_ModelFlag);
             }
         }
     }

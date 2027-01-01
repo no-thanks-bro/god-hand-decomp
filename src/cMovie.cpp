@@ -243,16 +243,16 @@ inline void cMovie::ALLOC::clear() {
 }
 
 inline void *cMovie::Alloc(void *obj, u32 size) {
-    cHeap *heap[] = {&RoomHeap, &SoundHeap};
+    cHeap *pHeap[] = {&RoomHeap, &SoundHeap};
     ALLOC *pAlloc = SearchAlloc(0);
     if (pAlloc == 0) {
         return 0;
     }
     for (int i = 0; i < 2; i++) {
-        void *p = _MemoryAlloc(size, 128, *heap[i]);
+        void *p = _MemoryAlloc(size, 128, *pHeap[i]);
         if (p) {
             pAlloc->m_p = p;
-            pAlloc->m_pHeap = heap[i];
+            pAlloc->m_pHeap = pHeap[i];
             return p;
         }
     }

@@ -156,10 +156,10 @@ void enter(void *arg) {
 }
 
 static void enterTask(void *arg) {
-    cEmad *em = (cEmad *)arg;
-    em->setSuspend(false);
+    cEmad *pEm = (cEmad *)arg;
+    pEm->setSuspend(false);
     Getplayer()->setSuspend(false);
-    eSndId se = (eSndId)Snd.SeCall(SE_BLK_EM, 0, *em, 0, 0, 0, 0);
+    eSndId se = (eSndId)Snd.SeCall(SE_BLK_EM, 0, *pEm, 0, 0, 0, 0);
     Sce()->execUpCut(0x3004, (const char *)0, false, 0, 1);
     Snd.SeFadeOut(se, 15);
     if (Message->m_Answer == 0) {
@@ -187,10 +187,10 @@ void cEmad::vfunc_20() {
 }
 
 int cEmad::initModel() {
-    const SCR_HEADER *model = (const SCR_HEADER *)SearchData(m_pData, "MD", 0);
+    const SCR_HEADER *pModel = (const SCR_HEADER *)SearchData(m_pData, "MD", 0);
     u32 tex = (u32)SearchData(m_pData, "TM3", 0);
     if (tex) {
-        return setupModel(model, tex, false, false);
+        return setupModel(pModel, tex, false, false);
     }
     return 0;
 }

@@ -156,35 +156,35 @@ void R000Init() {
     g_SceAt.AtDataSet_exec(AT_JUKEBOX, -1, (void *)taskJukeBox, 0, AREA_TRG_NONE);
     if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0)) {
         g_DataManager.loadWait(OBJ_ID_OMCA, RoomHeap, true);
-        cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DC, OBJ_ID_NONE);
-        if (item) {
-            item->Initialize();
-            item->m_DropItem = OBJ_ID_OMCA;
-            item->setFixPos(cVec(-45.09f, 0.25f, -55.41f));
-            item->m_Rot.y = 2.84f;
-            item->m_Scale = cVec(3.0f, 3.0f, 3.0f);
+        cOmItem *pItem = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DC, OBJ_ID_NONE);
+        if (pItem) {
+            pItem->Initialize();
+            pItem->m_DropItem = OBJ_ID_OMCA;
+            pItem->setFixPos(cVec(-45.09f, 0.25f, -55.41f));
+            pItem->m_Rot.y = 2.84f;
+            pItem->m_Scale = cVec(3.0f, 3.0f, 3.0f);
         }
     }
     if (bitCk(&Sys.m_Flag584, cSys::FLAG584_ALL_PAPER) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2)) {
         g_DataManager.loadWait(OBJ_ID_OMCC, RoomHeap, true);
-        cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
-        if (item) {
-            item->Initialize();
-            item->m_DropItem = OBJ_ID_OMCC;
-            item->setFixPos(cVec(-47.68f, 0.25f, -56.22f));
-            item->m_Rot.y = 2.84f;
-            item->m_Scale = cVec(3.0f, 3.0f, 3.0f);
+        cOmItem *pItem = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
+        if (pItem) {
+            pItem->Initialize();
+            pItem->m_DropItem = OBJ_ID_OMCC;
+            pItem->setFixPos(cVec(-47.68f, 0.25f, -56.22f));
+            pItem->m_Rot.y = 2.84f;
+            pItem->m_Scale = cVec(3.0f, 3.0f, 3.0f);
         }
     }
     if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3)) {
         g_DataManager.loadWait(OBJ_ID_OMCD, RoomHeap, true);
-        cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_OMDD, OBJ_ID_NONE);
-        if (item) {
-            item->Initialize();
-            item->m_DropItem = OBJ_ID_OMCD;
-            item->setFixPos(cVec(-50.51f, 0.25f, -57.1f));
-            item->m_Rot.y = 2.84f;
-            item->m_Scale = cVec(3.0f, 3.0f, 3.0f);
+        cOmItem *pItem = (cOmItem *)CreateObj(OBJ_ID_OMDD, OBJ_ID_NONE);
+        if (pItem) {
+            pItem->Initialize();
+            pItem->m_DropItem = OBJ_ID_OMCD;
+            pItem->setFixPos(cVec(-50.51f, 0.25f, -57.1f));
+            pItem->m_Rot.y = 2.84f;
+            pItem->m_Scale = cVec(3.0f, 3.0f, 3.0f);
         }
     }
     if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR)) {

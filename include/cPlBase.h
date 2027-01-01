@@ -15,11 +15,11 @@ public:
 };
 
 /* GUESS: the name */
-inline void setHp(cPlBase *pl, s16 hp) {
-    if (hp >= pl->m_HpMax) {
-        pl->m_Hp = pl->m_HpMax;
+inline void setHp(cPlBase *pPl, s16 hp) {
+    if (hp >= pPl->m_HpMax) {
+        pPl->m_Hp = pPl->m_HpMax;
     } else {
-        pl->m_Hp = hp;
+        pPl->m_Hp = hp;
     }
 }
 

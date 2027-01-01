@@ -6,48 +6,48 @@
 #include "mtx.h"
 #include "vec.h"
 
-void VecCopy(cVec &d, const cVec &s) {
-    sceVu0CopyVector(d.v, s.v);
+void VecCopy(cVec &dst, const cVec &src) {
+    sceVu0CopyVector(dst.v, src.v);
 }
 
-void VecSet(cVec &d, f32 x, f32 y, f32 z) {
-    d.x = x;
-    d.y = y;
-    d.z = z;
-    d.w = 1.0f;
+void VecSet(cVec &dst, f32 x, f32 y, f32 z) {
+    dst.x = x;
+    dst.y = y;
+    dst.z = z;
+    dst.w = 1.0f;
 }
 
-void VecAdd(cVec &d, const cVec &a, const cVec &b) {
-    d.x = a.x + b.x;
-    d.y = a.y + b.y;
-    d.z = a.z + b.z;
-    d.w = 1.0f;
+void VecAdd(cVec &dst, const cVec &a, const cVec &b) {
+    dst.x = a.x + b.x;
+    dst.y = a.y + b.y;
+    dst.z = a.z + b.z;
+    dst.w = 1.0f;
 }
 
-void VecSub(cVec &d, const cVec &a, const cVec &b) {
-    d.x = a.x - b.x;
-    d.y = a.y - b.y;
-    d.z = a.z - b.z;
-    d.w = 1.0f;
+void VecSub(cVec &dst, const cVec &a, const cVec &b) {
+    dst.x = a.x - b.x;
+    dst.y = a.y - b.y;
+    dst.z = a.z - b.z;
+    dst.w = 1.0f;
 }
 
-void VecMul(cVec &d, const cVec &a, const cVec &b) {
-    d.x = a.x * b.x;
-    d.y = a.y * b.y;
-    d.z = a.z * b.z;
-    d.w = 1.0f;
+void VecMul(cVec &dst, const cVec &a, const cVec &b) {
+    dst.x = a.x * b.x;
+    dst.y = a.y * b.y;
+    dst.z = a.z * b.z;
+    dst.w = 1.0f;
 }
 
-void VecRotVec(cVec &d, const cVec &s, const cVec &rot, u8 order) {
+void VecRotVec(cVec &dst, const cVec &src, const cVec &rot, u8 order) {
     cMatrix mtx;
     MtxInitRotVec(mtx, rot, order);
-    MtxMulVec(d, mtx, s);
+    MtxMulVec(dst, mtx, src);
 }
 
-void VecRotY(cVec &d, const cVec &s, f32 ang) {
+void VecRotY(cVec &dst, const cVec &src, f32 ang) {
     cMatrix mtx;
     MtxInitRotY(mtx, ang);
-    MtxMulVec(d, mtx, s);
+    MtxMulVec(dst, mtx, src);
 }
 
 void MtxMulVec(cVec &dst, const cMatrix &mtx, const cVec &src) {

@@ -304,10 +304,10 @@ static int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && pEm->checkDeadFlag() != true) {
             num++;
-            if (em->m_HpBarType == 1) {
+            if (pEm->m_HpBarType == 1) {
                 Room()->m_HasDevil = 1;
             }
         }
@@ -745,10 +745,10 @@ static void taskAmbush() {
 /* the devil that lives, 0: there is none */
 static cEm00 *getDevil() {
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true &&
-            em->m_HpBarType == 1) {
-            return (cEm00 *)em;
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && pEm->checkDeadFlag() != true &&
+            pEm->m_HpBarType == 1) {
+            return (cEm00 *)pEm;
         }
     }
     return 0;

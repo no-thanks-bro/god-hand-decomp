@@ -18,9 +18,9 @@ int isDeadEm(u32 no) {
     return em.isDead();
 }
 
-void waitEmDead(cEmWrap *em, int num) {
+void waitEmDead(cEmWrap *pEm, int num) {
     while (1) {
-        cEmWrap *p = em;
+        cEmWrap *p = pEm;
         int dead = 0;
         for (int i = 0; i < num; i++, p++) {
             if (p->isDead()) {
@@ -34,7 +34,7 @@ void waitEmDead(cEmWrap *em, int num) {
     }
 }
 
-int getLastedDie(cEmWrap *em, int num) {
+int getLastedDie(cEmWrap *pEm, int num) {
     u8 dead[num];
     int count = 0;
     int last = 0;
@@ -44,7 +44,7 @@ int getLastedDie(cEmWrap *em, int num) {
     }
     while (1) {
         for (int i = 0; i < num; i++) {
-            if (!dead[i] && em[i].isDead()) {
+            if (!dead[i] && pEm[i].isDead()) {
                 dead[i] = 1;
                 last = i;
                 count++;
@@ -74,8 +74,8 @@ int checkDevil() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && em->m_HpBarType == 1) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && pEm->m_HpBarType == 1) {
             num++;
         }
     }
@@ -86,8 +86,8 @@ int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && !em->checkDeadFlag() && em->m_Id != OBJ_ID_EM30 && em->m_Id != OBJ_ID_EM31) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && !pEm->checkDeadFlag() && pEm->m_Id != OBJ_ID_EM30 && pEm->m_Id != OBJ_ID_EM31) {
             num++;
         }
     }
@@ -95,57 +95,57 @@ int getEmNum() {
 }
 
 void r6xx_setLever(const char *name, eR6xx_Obj_Stat stat, f32 open, f32 close) {
-    cOm4f *om = (cOm4f *)objbaseArray.SearchOM(name);
+    cOm4f *pOm = (cOm4f *)objbaseArray.SearchOM(name);
 
-    if (om) {
+    if (pOm) {
         if (open != R6XX_ROT_NONE && close != R6XX_ROT_NONE) {
-            om->setOpenCloseRot(open, close);
+            pOm->setOpenCloseRot(open, close);
         }
         switch (stat) {
         case R6XX_OBJ_OPEN:
-            om->setOpen();
+            pOm->setOpen();
             break;
         case R6XX_OBJ_OPEN_FIX:
-            om->setOpenFix();
+            pOm->setOpenFix();
             break;
         case R6XX_OBJ_CLOSE:
-            om->setClose();
+            pOm->setClose();
             break;
         case R6XX_OBJ_CLOSE_FIX:
-            om->setCloseFix();
+            pOm->setCloseFix();
             break;
         case R6XX_OBJ_LOCK:
-            om->setLock(true);
+            pOm->setLock(true);
             break;
         case R6XX_OBJ_UNLOCK:
-            om->setLock(false);
+            pOm->setLock(false);
             break;
         case R6XX_OBJ_EVENT_ON:
-            om->setEventMode(true);
+            pOm->setEventMode(true);
             break;
         case R6XX_OBJ_EVENT_OFF:
-            om->setEventMode(false);
+            pOm->setEventMode(false);
             break;
         }
     }
 }
 
 int r6xx_isOpenLever(const char *name) {
-    cOm4f *om = (cOm4f *)objbaseArray.SearchOM(name);
+    cOm4f *pOm = (cOm4f *)objbaseArray.SearchOM(name);
 
-    if (!om) {
+    if (!pOm) {
         return 0;
     }
-    return om->isOpen();
+    return pOm->isOpen();
 }
 
 int r6xx_isActiveLever(const char *name) {
-    cOm4f *om = (cOm4f *)objbaseArray.SearchOM(name);
+    cOm4f *pOm = (cOm4f *)objbaseArray.SearchOM(name);
 
-    if (!om) {
+    if (!pOm) {
         return 0;
     }
-    return om->isActive();
+    return pOm->isActive();
 }
 
 static void taskHmMess(_R600_MESS_HIT *hit);

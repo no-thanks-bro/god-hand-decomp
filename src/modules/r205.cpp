@@ -195,8 +195,8 @@ static void taskLever() {
         }
         lever->setLock(true);
         for (i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
-            cEmWrap *em = ems[i];
-            g_EmSet.setEm(em->m_No);
+            cEmWrap *pEm = ems[i];
+            g_EmSet.setEm(pEm->m_No);
         }
         cVec pos = ZeroVec;
         Room()->m_KeyMess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
@@ -306,8 +306,8 @@ static int isEmLeft() {
         }
     }
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && em->m_HpBarType == 1) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && pEm->m_HpBarType == 1) {
             return 1;
         }
     }

@@ -1485,7 +1485,7 @@ void cOmWeapon::R1_shot() {
 
 void cOmWeapon::R1_shotAbove() {
     f32 rate = g_EmManage.GetSpeedRate();
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     cVec to;
     cVec from = *m_pPos;
     cVec hit;
@@ -1511,7 +1511,7 @@ void cOmWeapon::R1_shotAbove() {
         if (m_Timer <= 0.0f) {
             m_Rno2++;
         }
-        dir = *pl->m_pPos - *m_pPos;
+        dir = *pPl->m_pPos - *m_pPos;
         dir.y = 0.0f;
         f32 length = sqrtf(dir.magnitudeSq());
         f32 speed = rate * 0.5f;
@@ -1520,11 +1520,11 @@ void cOmWeapon::R1_shotAbove() {
             dir *= speed;
             *m_pPos += dir;
         } else {
-            m_pPos->x = pl->m_pPos->x;
-            m_pPos->z = pl->m_pPos->z;
+            m_pPos->x = pPl->m_pPos->x;
+            m_pPos->z = pPl->m_pPos->z;
         }
         m_pPos->y += rate;
-        f32 y = pl->m_pPos->y + 20.0f;
+        f32 y = pPl->m_pPos->y + 20.0f;
         if (m_pPos->y > y) {
             m_pPos->y = y;
         }
@@ -1624,7 +1624,7 @@ void cOmWeapon::R1_drop() {
 }
 
 void cOmWeapon::R1_homing() {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     f32 rate = g_EmManage.GetSpeedRate();
     cVec to;
     cVec from = *m_pPos;
@@ -1632,9 +1632,9 @@ void cOmWeapon::R1_homing() {
     cMatrix mtx;
     cVec goal;
     cVec dir;
-    goal = *pl->m_pPos;
+    goal = *pPl->m_pPos;
     goal.y += 1.6f;
-    f32 dist = capVu0MagnitudeSqXZ(*m_pPos, *pl->m_pPos);
+    f32 dist = capVu0MagnitudeSqXZ(*m_pPos, *pPl->m_pPos);
     f32 length;
     switch (m_Rno2) {
     case HOMING_FLY:
@@ -1744,7 +1744,7 @@ void cOmWeapon::R1_homing() {
 }
 
 void cOmWeapon::R1_homing2() {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     f32 rate = g_EmManage.GetSpeedRate();
     cVec to;
     cVec from = *m_pPos;
@@ -1752,7 +1752,7 @@ void cOmWeapon::R1_homing2() {
     cMatrix mtx;
     cVec goal;
     cVec dir;
-    goal = *pl->m_pPos;
+    goal = *pPl->m_pPos;
     goal.y += 1.8f;
     f32 length;
     switch (m_Rno2) {
@@ -2309,7 +2309,7 @@ void cOmWeapon::setOrbit(cGameObj *pCenter) {
 }
 
 void cOmWeapon::setShot(int isAbove) {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     cVec speed;
     if (m_pParent) {
         m_PosOld = *m_pParent->m_pPos;
@@ -2325,7 +2325,7 @@ void cOmWeapon::setShot(int isAbove) {
         pRoot->m_Rot.y = 0.0f;
         pRoot->m_Rot.z = 0.0f;
         calcParts();
-        speed = *pl->m_pPos - *m_pPos;
+        speed = *pPl->m_pPos - *m_pPos;
         speed = speed.normalize();
         speed *= 1.0f;
         m_Speed = speed;

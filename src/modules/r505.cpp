@@ -47,9 +47,9 @@ public:
 
     cR505();
     void Move();
-    static void ElectricDemoTask(cR505 *room);
-    static void ElectricTask(cR505 *room);
-    static void HoleTask(cR505 *room);
+    static void ElectricDemoTask(cR505 *pRoom);
+    static void ElectricTask(cR505 *pRoom);
+    static void HoleTask(cR505 *pRoom);
 
     /* GUESS: the name; how bright the floor is */
     void setFloorAlpha(f32 alpha) {
@@ -129,15 +129,15 @@ cR505::cR505() {
 
 /* neither the player nor the ball gets past the other one; x and z of the room are x and y here */
 void cR505::Move() {
-    cPlBase *player = Getplayer();
-    if (player && m_pBall) {
+    cPlBase *pPlayer = Getplayer();
+    if (pPlayer && m_pBall) {
         cVec front(1.0f, 0.0f, 0.0f);
         cVec side = front.cross(cVec(*(const cVec *)V0101));
         side.y = 0.0f;
         side = side.normalize();
         cVec center(m_pBall->m_pPos->x, m_pBall->m_pPos->z, 0.0f);
         cVec side2(side.x, side.z, 0.0f);
-        cVec pos(player->m_pPos->x, player->m_pPos->z, 0.0f);
+        cVec pos(pPlayer->m_pPos->x, pPlayer->m_pPos->z, 0.0f);
         cVec front2(front.x, front.z, 0.0f);
         center -= front2 * 2.25f;
         int result = chack_point_line(center + side2, center - side2, pos);
@@ -145,8 +145,8 @@ void cR505::Move() {
         if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) && result >= 0) {
             cVec point;
             GetPointCalcPointLine(center + side2, center - side2, pos, &point);
-            player->m_pPos->x = point.x;
-            player->m_pPos->z = point.y;
+            pPlayer->m_pPos->x = point.x;
+            pPlayer->m_pPos->z = point.y;
         }
         cVec end(85.8f, 161.7f, 0.0f);
         if (chack_point_line(end + side2, end - side2, *m_pBall->m_pPos) < 0) {
@@ -156,66 +156,66 @@ void cR505::Move() {
 }
 
 /* shows the floor when the player comes near it */
-void cR505::ElectricDemoTask(cR505 *room) {
+void cR505::ElectricDemoTask(cR505 *pRoom) {
     while (g_SceAt.isHit(AT_DEMO, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    room->m_IsDemo = true;
-    room->m_Time = 11.0f;
+    pRoom->m_IsDemo = true;
+    pRoom->m_Time = 11.0f;
     Sce()->setCam("A00");
     Sce()->waitCam();
-    room->m_IsDemo = false;
+    pRoom->m_IsDemo = false;
     Sce()->endSoftEvent();
-    room->m_pBall->SetCollision();
+    pRoom->m_pBall->SetCollision();
     Sce()->exit();
 }
 
 /* the floor blinks faster and faster until it is live for a second */
-void cR505::ElectricTask(cR505 *room) {
+void cR505::ElectricTask(cR505 *pRoom) {
     bool isOn = true; /* FAKE: a plain `== true` below gives other registers */
     while (1) {
-        if (room->m_IsEnd == isOn && !room->m_IsLive) {
-            room->setFloorAlpha(0.0f);
+        if (pRoom->m_IsEnd == isOn && !pRoom->m_IsLive) {
+            pRoom->setFloorAlpha(0.0f);
             break;
         }
-        room->m_Time += g_EmManage.GetSpeedRate() * Sys.m_SpeedRate * (1.0f / 30.0f);
-        if (room->m_Time < 5.0f) {
-            room->m_BlinkTime = 0.0f;
-            room->m_BeepTime = 0.0f;
-        } else if (room->m_Time < 9.0f) {
-            room->m_BeepTime = room->m_BlinkTime = 30.0f;
-        } else if (room->m_Time < 11.0f) {
-            room->m_BlinkTime = 8.0f;
-            room->m_BeepTime = 16.0f;
-        } else if (room->m_Time < 12.0f) {
-            room->m_BlinkTime = 5.0f;
-            room->m_BeepTime = -1.0f;
-        } else if (room->m_Time < 13.0f) {
-            room->m_BlinkTime = 2.5f;
-            room->m_BeepTime = 0.0f;
-            if (!room->m_IsLive) {
-                room->m_IsLive = true;
-                room->m_SparkNo[0] = 0;
-                room->m_SparkNo[1] = 0;
-                room->m_SparkNo[2] = 0;
-                room->m_SparkTimer[0] = 0;
-                room->m_SparkTimer[1] = 2;
-                room->m_SparkTimer[2] = 4;
+        pRoom->m_Time += g_EmManage.GetSpeedRate() * Sys.m_SpeedRate * (1.0f / 30.0f);
+        if (pRoom->m_Time < 5.0f) {
+            pRoom->m_BlinkTime = 0.0f;
+            pRoom->m_BeepTime = 0.0f;
+        } else if (pRoom->m_Time < 9.0f) {
+            pRoom->m_BeepTime = pRoom->m_BlinkTime = 30.0f;
+        } else if (pRoom->m_Time < 11.0f) {
+            pRoom->m_BlinkTime = 8.0f;
+            pRoom->m_BeepTime = 16.0f;
+        } else if (pRoom->m_Time < 12.0f) {
+            pRoom->m_BlinkTime = 5.0f;
+            pRoom->m_BeepTime = -1.0f;
+        } else if (pRoom->m_Time < 13.0f) {
+            pRoom->m_BlinkTime = 2.5f;
+            pRoom->m_BeepTime = 0.0f;
+            if (!pRoom->m_IsLive) {
+                pRoom->m_IsLive = true;
+                pRoom->m_SparkNo[0] = 0;
+                pRoom->m_SparkNo[1] = 0;
+                pRoom->m_SparkNo[2] = 0;
+                pRoom->m_SparkTimer[0] = 0;
+                pRoom->m_SparkTimer[1] = 2;
+                pRoom->m_SparkTimer[2] = 4;
                 g_SceAt.SetEnable(AT_FLOOR0);
                 g_SceAt.SetEnable(AT_FLOOR1);
                 g_SceAt.SetEnable(AT_FLOOR2);
-                if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
+                if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || pRoom->m_IsDemo) {
                     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SHOCK_1, -1, -1, 0, 0);
                     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SHOCK_2, -1, -1, 0, 0);
                 }
             }
         } else {
-            room->m_Time = 0.0f;
-            room->m_BeepTime = 0.0f;
-            if (room->m_IsLive == true) {
-                room->m_IsLive = false;
+            pRoom->m_Time = 0.0f;
+            pRoom->m_BeepTime = 0.0f;
+            if (pRoom->m_IsLive == true) {
+                pRoom->m_IsLive = false;
                 g_SceAt.SetDisable(AT_FLOOR0);
                 g_SceAt.SetDisable(AT_FLOOR1);
                 g_SceAt.SetDisable(AT_FLOOR2);
@@ -224,75 +224,75 @@ void cR505::ElectricTask(cR505 *room) {
                 KillEffect(eEffDataType_Room, eEffId_3, eEspEraseMode_2);
             }
         }
-        if (room->m_IsLive == true) {
+        if (pRoom->m_IsLive == true) {
             /* pairs: SPARK_..., frames */
             static const u8 Spark[] = {
                 SPARK_ON, 4, SPARK_OFF, 2, SPARK_ON, 2, SPARK_OFF, 8, SPARK_ON, 16, SPARK_OFF, 8, SPARK_ON, 16, SPARK_WAIT, 60
             };
             for (int i = 0; i < SPARK_NUM; i++) {
-                if (room->m_SparkTimer[i] > 0) {
-                    room->m_SparkTimer[i]--;
+                if (pRoom->m_SparkTimer[i] > 0) {
+                    pRoom->m_SparkTimer[i]--;
                 } else {
                     eEffId ids[SPARK_NUM] = {eEffId_1, eEffId_2, eEffId_3};
-                    if (Spark[room->m_SparkNo[i]] == SPARK_ON) {
+                    if (Spark[pRoom->m_SparkNo[i]] == SPARK_ON) {
                         SetEffect(eEffDataType_Room, ids[i], 0, 0, -1, EFF_OWNER_SAME);
-                        room->m_SparkTimer[i] = Spark[room->m_SparkNo[i] + 1];
-                        room->m_SparkNo[i] += 2;
-                    } else if (Spark[room->m_SparkNo[i]] == SPARK_OFF) {
+                        pRoom->m_SparkTimer[i] = Spark[pRoom->m_SparkNo[i] + 1];
+                        pRoom->m_SparkNo[i] += 2;
+                    } else if (Spark[pRoom->m_SparkNo[i]] == SPARK_OFF) {
                         KillEffect(eEffDataType_Room, ids[i], eEspEraseMode_2);
-                        room->m_SparkTimer[i] = Spark[room->m_SparkNo[i] + 1];
-                        room->m_SparkNo[i] += 2;
-                    } else if (Spark[room->m_SparkNo[i]] == SPARK_WAIT) {
-                        room->m_SparkTimer[i] = Spark[room->m_SparkNo[i] + 1];
-                        room->m_SparkNo[i] += 2;
+                        pRoom->m_SparkTimer[i] = Spark[pRoom->m_SparkNo[i] + 1];
+                        pRoom->m_SparkNo[i] += 2;
+                    } else if (Spark[pRoom->m_SparkNo[i]] == SPARK_WAIT) {
+                        pRoom->m_SparkTimer[i] = Spark[pRoom->m_SparkNo[i] + 1];
+                        pRoom->m_SparkNo[i] += 2;
                     }
                 }
             }
         }
-        room->m_BlinkCount++;
-        if (room->m_BlinkTime > 0.0f) {
-            f32 rate = room->m_BlinkCount / room->m_BlinkTime;
+        pRoom->m_BlinkCount++;
+        if (pRoom->m_BlinkTime > 0.0f) {
+            f32 rate = pRoom->m_BlinkCount / pRoom->m_BlinkTime;
             rate = fpuFraction(rate);
             f32 alpha = capVu0Sin(rate * (2.0f * PI) - PI) * 0.5f + 0.5f;
             Sce()->debugPrint("alpha:%f", alpha);
-            for (int i = 0; i < FLOOR_NUM && room->m_pFloor[i]; i++) {
-                room->m_pFloor[i]->m_Color.w = alpha > 0.5f ? 1.0f : alpha;
+            for (int i = 0; i < FLOOR_NUM && pRoom->m_pFloor[i]; i++) {
+                pRoom->m_pFloor[i]->m_Color.w = alpha > 0.5f ? 1.0f : alpha;
             }
         } else {
-            room->setFloorAlpha(0.0f);
+            pRoom->setFloorAlpha(0.0f);
         }
-        if (room->m_BeepTime > 0.0f) {
-            room->m_BeepTimer -= 1.0f;
-            if (room->m_BeepTimer <= 0.0f) {
-                if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
+        if (pRoom->m_BeepTime > 0.0f) {
+            pRoom->m_BeepTimer -= 1.0f;
+            if (pRoom->m_BeepTimer <= 0.0f) {
+                if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || pRoom->m_IsDemo) {
                     Snd.SeCall(SE_BLK_ROOM, SE_BEEP, -1, -1, 0, 0);
                 }
-                room->m_BeepTimer = room->m_BeepTime;
+                pRoom->m_BeepTimer = pRoom->m_BeepTime;
             }
-        } else if (room->m_BeepTime == -1.0f) {
-            if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
+        } else if (pRoom->m_BeepTime == -1.0f) {
+            if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || pRoom->m_IsDemo) {
                 Snd.SeCall(SE_BLK_ROOM, SE_BEEP_LAST, -1, -1, 0, 0);
             }
-            room->m_BeepTime = 0.0f;
+            pRoom->m_BeepTime = 0.0f;
         } else {
-            room->m_BeepTimer = 0.0f;
+            pRoom->m_BeepTimer = 0.0f;
         }
-        Sce()->debugPrint("beep:%1.3f/%1.3f", room->m_BeepTimer, room->m_BeepTime);
+        Sce()->debugPrint("beep:%1.3f/%1.3f", pRoom->m_BeepTimer, pRoom->m_BeepTime);
         Sce()->sleep(1);
     }
     Sce()->exit();
 }
 
 /* the ball falls into the hole: a scene, and the way over it is free */
-void cR505::HoleTask(cR505 *room) {
-    if (!room->m_pBall) {
+void cR505::HoleTask(cR505 *pRoom) {
+    if (!pRoom->m_pBall) {
         Sce()->exit();
     }
-    while (g_SceAt.AtHitCheckNo(*room->m_pBall->m_pPos, AT_HOLE) != 1) {
+    while (g_SceAt.AtHitCheckNo(*pRoom->m_pBall->m_pPos, AT_HOLE) != 1) {
         Sce()->sleep(1);
     }
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
-    room->m_IsEnd = true;
+    pRoom->m_IsEnd = true;
     KeyStop();
     int isReset = 0;
     while (!Sce()->isEventStartOk()) {
@@ -313,18 +313,18 @@ void cR505::HoleTask(cR505 *room) {
     Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     Sce()->setCam("A01");
     cVec pos(154.0f, 12.26f, 161.7f);
-    *room->m_pBall->m_pPos = pos;
-    room->m_pBall->m_PosOld = pos;
-    room->m_pBall->getParts(0)->m_Rot.set(0.0f, 0.0f, (156.15f - pos.x - 0.15f) / 1.75f);
-    Adjust_theta_vec(room->m_pBall->getParts(0)->m_Rot);
-    room->m_pBall->m_Speed = cVec(0.1f, 0.0f, 0.0f);
-    while (!Sce()->isCamEnd() && !(room->m_pBall->m_pPos->y <= 10.52f)) {
+    *pRoom->m_pBall->m_pPos = pos;
+    pRoom->m_pBall->m_PosOld = pos;
+    pRoom->m_pBall->getParts(0)->m_Rot.set(0.0f, 0.0f, (156.15f - pos.x - 0.15f) / 1.75f);
+    Adjust_theta_vec(pRoom->m_pBall->getParts(0)->m_Rot);
+    pRoom->m_pBall->m_Speed = cVec(0.1f, 0.0f, 0.0f);
+    while (!Sce()->isCamEnd() && !(pRoom->m_pBall->m_pPos->y <= 10.52f)) {
         Sce()->sleep(1);
     }
     Snd.SeCall(SE_BLK_ROOM, SE_BALL_LAND, -1, -1, 0, 0);
-    room->m_pBall->m_Speed = cVec(*(const cVec *)V0001);
+    pRoom->m_pBall->m_Speed = cVec(*(const cVec *)V0001);
     Sce()->sleep(15);
-    cOmb0 *ball = room->m_pBall;
+    cOmb0 *ball = pRoom->m_pBall;
     ball->setLayerDisplay(0, false);
     ball->setLayerDisplay(64, true);
     ball->m_Rno1 = cOmb0::R1_OPEN;
@@ -336,6 +336,6 @@ void cR505::HoleTask(cR505 *room) {
     Sce()->endSoftEvent();
     g_CollScr.SetCollEnable("EX_FLR01", true);
     g_CollScr.SetCollEnable("EX_WAL02", false);
-    room->m_pBall->ReleaseCollision();
+    pRoom->m_pBall->ReleaseCollision();
     Sce()->exit();
 }

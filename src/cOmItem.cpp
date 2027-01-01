@@ -816,15 +816,15 @@ void cOmItem::setPos(const cVec &pos) {
 }
 
 int cOmItem::isNear() {
-    cPlBase *pl = Getplayer();
-    f32 distance = capVu0MagnitudeSqXZ(*pl->m_pPos, *m_pPos);
+    cPlBase *pPl = Getplayer();
+    f32 distance = capVu0MagnitudeSqXZ(*pPl->m_pPos, *m_pPos);
     if (distance < 0.5f) {
         return 1;
     }
     if (distance > 2.0f) {
         return 0;
     }
-    f32 ang = Turn_dest(*pl->m_pPos, pl->m_Rot.y, *m_pPos, PI);
+    f32 ang = Turn_dest(*pPl->m_pPos, pPl->m_Rot.y, *m_pPos, PI);
     ang = absF(ang);
     if (ang < PI / 6.0f) {
         return 1;

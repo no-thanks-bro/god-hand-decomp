@@ -142,21 +142,21 @@ void R101Init() {
     }
     setEscPos();
     if (!Sce()->isOmBreak("ne")) {
-        cOmItem *item = (cOmItem *)objbaseArray.SearchOM("ne");
-        if (item) {
-            item->setBlockObj("om043");
+        cOmItem *pItem = (cOmItem *)objbaseArray.SearchOM("ne");
+        if (pItem) {
+            pItem->setBlockObj("om043");
         }
     }
     if (!Sce()->isOmBreak("br")) {
-        cOmItem *item = (cOmItem *)objbaseArray.SearchOM("br");
-        if (item) {
-            item->setBlockObj("om044");
+        cOmItem *pItem = (cOmItem *)objbaseArray.SearchOM("br");
+        if (pItem) {
+            pItem->setBlockObj("om044");
         }
     }
     if (!Sce()->isOmBreak("me")) {
-        cOmItem *item = (cOmItem *)objbaseArray.SearchOM("me");
-        if (item) {
-            item->setBlockObj("om042");
+        cOmItem *pItem = (cOmItem *)objbaseArray.SearchOM("me");
+        if (pItem) {
+            pItem->setBlockObj("om042");
         }
     }
 }
@@ -440,10 +440,10 @@ static void taskBattle() {
             Sce()->sleep(1);
         }
     }
-    cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY_CARD, OBJ_ID_NONE);
-    if (item) {
-        item->Initialize();
-        item->setPos(cVec(-9.6f, 0.0f, -32.14f));
+    cOmItem *pItem = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY_CARD, OBJ_ID_NONE);
+    if (pItem) {
+        pItem->Initialize();
+        pItem->setPos(cVec(-9.6f, 0.0f, -32.14f));
     }
     Sce()->sleep(30);
     f32 alpha = 1.0f;
@@ -528,8 +528,8 @@ static int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && pEm->checkDeadFlag() != true) {
             num++;
         }
     }

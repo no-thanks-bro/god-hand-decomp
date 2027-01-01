@@ -12,7 +12,7 @@ public:
     cPartsCamera();
     virtual void reset();
     virtual void calc();
-    void SetParts(cParts *parent, cParts *eye, cParts *target);
+    void SetParts(cParts *pParent, cParts *eye, cParts *pTarget);
 
     cParts *m_pParent; /* 0x360 the places of the other two are against this one */
     cParts *m_pEye;    /* 0x364 its rotation around y is the angle of view */

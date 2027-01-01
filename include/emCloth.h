@@ -88,12 +88,12 @@ struct PEN_INFO {
     void setPos(const cVec &pos) { m_Pos = pos; } /* GUESS: the name */
 };
 
-void ClothInit(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen, f32 length, f32 radius);
-void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen);
-void ClothReset(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen); /* to the places that the model has now */
+void ClothInit(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen, f32 length, f32 radius);
+void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen);
+void ClothReset(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen); /* to the places that the model has now */
 
-void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth);
-void EmClothMove(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth);
+void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth);
+void EmClothMove(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth);
 /* GUESS: the name; m_pBody */
 void EmClothSetBody(cObj *pBody, CLOTH_INFO *cloth);
 

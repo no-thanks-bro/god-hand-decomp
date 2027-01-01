@@ -22,7 +22,7 @@ public:
     virtual void calc();
     virtual ~cMotCamera() {}
 
-    void setMotion(u32 data, cParts *parts, cVec *pos, f32 angY, int interp, bool leave);
+    void setMotion(u32 data, cParts *pParts, cVec *pos, f32 angY, int interp, bool leave);
     void moveMotion(); /* GUESS: the name */
 
     u8 field_0x360[0x10];   /* 0x360 */

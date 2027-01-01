@@ -316,8 +316,8 @@ void systemInit() {
     MemoryInit(0);
     Gp_init();
     RndInit();
-    cSys *sys = &Sys;
-    memset(sys, 0, sizeof(cSys));
+    cSys *pSys = &Sys;
+    memset(pSys, 0, sizeof(cSys));
     Sys.m_Language = cSys::LANGUAGE_US;
     Sys.m_IsPal = 0;
     bitOff(Sys.m_Flag58c, cSys::FLAG58C_RESET_OK);
@@ -345,7 +345,7 @@ void systemInit() {
     sceGsSyncVCallback(VSyncHandler);
     initTimer();
     Dir.init("host0:d:/GodHand/data");
-    sys->m_FrameRate = 2;
+    pSys->m_FrameRate = 2;
     UnusedTime5 = 0;
     RelSys.init();
 }

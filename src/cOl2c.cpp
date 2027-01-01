@@ -173,8 +173,8 @@ void cOl2c::R0_open() {
         if (m_Timer < 0) {
             cVec ang(0.0f, 0.0f, RAD(120.0f));
             m_Sub.initMove1_ang(this, 1, 10, ang, 0.0f, 0.0f, 0);
-            cParts *parts = getParts(1);
-            Snd.SeCall(SE_BLK_ROOM, 220, *this, 0, parts, 0, 0);
+            cParts *pParts = getParts(1);
+            Snd.SeCall(SE_BLK_ROOM, 220, *this, 0, pParts, 0, 0);
             m_Rno1 = OPEN_TURN;
             m_Rno2 = 0;
             m_Rno3 = 0;
@@ -194,10 +194,10 @@ void cOl2c::R0_open() {
         if (!m_Sub.move()) {
             cVec ang(0.0f, 0.0f, RAD(-90.0f));
             m_Sub.initMove1_ang(this, 2, 6, ang, 0.0f, 0.0f, 0);
-            cParts *parts = getParts(2);
-            Snd.SeCall(SE_BLK_ROOM, 221, *this, 0, parts, 0, 0);
-            parts = getParts(2);
-            Snd.SeCall(SE_BLK_ROOM, 222, *this, 0, parts, 0, 0);
+            cParts *pParts = getParts(2);
+            Snd.SeCall(SE_BLK_ROOM, 221, *this, 0, pParts, 0, 0);
+            pParts = getParts(2);
+            Snd.SeCall(SE_BLK_ROOM, 222, *this, 0, pParts, 0, 0);
             SetEffect(eEffDataType_Room, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
             m_Rno1 = OPEN_SECOND;
             m_Rno2 = 0;

@@ -112,12 +112,12 @@ void cDoor::jump() {
     bitOff(Sys.m_Flag5e4, 5);
     keyStop();
     if (m_Jump.m_RoomNo == ROOM_SAME) {
-        cPlBase *pl = Getplayer();
+        cPlBase *pPl = Getplayer();
         switch (m_Step) {
         case 0:
-            Sce()->moveObjPos(pl, m_Jump.m_Pos[0], m_Jump.m_Pos[1], m_Jump.m_Pos[2], m_Jump.m_AngY);
-            MtxInitTransVec(pl->m_Mtx, *pl->m_pPos);
-            MtxMulRotVec(pl->m_Mtx, pl->m_Mtx, pl->m_Rot, pl->m_RotOrder);
+            Sce()->moveObjPos(pPl, m_Jump.m_Pos[0], m_Jump.m_Pos[1], m_Jump.m_Pos[2], m_Jump.m_AngY);
+            MtxInitTransVec(pPl->m_Mtx, *pPl->m_pPos);
+            MtxMulRotVec(pPl->m_Mtx, pPl->m_Mtx, pPl->m_Rot, pPl->m_RotOrder);
             ((pl00 *)Getplayer())->reset();
             Sce()->resetCam();
             m_Wait = 5;

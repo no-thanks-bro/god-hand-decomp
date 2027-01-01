@@ -60,7 +60,7 @@ public:
     int NumberEm();
     static void Trig4Task();
     static void Trig5Task();
-    static void MoveWind(cR507 *room);
+    static void MoveWind(cR507 *pRoom);
 
     /* only one of these three groups comes */
     bool m_IsRoom1;        /* 0x00 the enemies of the first room have come */
@@ -99,8 +99,8 @@ void cR507::Move() {
 }
 
 void cR507::TrigRoom1Task() {
-    cR507 *room = Room();
-    while (g_SceAt.isHit(AT_ROOM1, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    cR507 *pRoom = Room();
+    while (g_SceAt.isHit(AT_ROOM1, SCE_HIT_IN) != 1 || pRoom->m_IsRoom1 || pRoom->m_IsRoom2 || pRoom->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -120,7 +120,7 @@ void cR507::TrigRoom1Task() {
     em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
     em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
     Sce()->endSoftEvent();
-    room->m_IsRoom1 = true;
+    pRoom->m_IsRoom1 = true;
     while (!em0.isDead() || !em1.isDead()) {
         Sce()->sleep(1);
     }
@@ -128,8 +128,8 @@ void cR507::TrigRoom1Task() {
 }
 
 void cR507::TrigRoom2Task() {
-    cR507 *room = Room();
-    while (g_SceAt.isHit(AT_ROOM2, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    cR507 *pRoom = Room();
+    while (g_SceAt.isHit(AT_ROOM2, SCE_HIT_IN) != 1 || pRoom->m_IsRoom1 || pRoom->m_IsRoom2 || pRoom->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -149,7 +149,7 @@ void cR507::TrigRoom2Task() {
     em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
     em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
     Sce()->endSoftEvent();
-    room->m_IsRoom2 = true;
+    pRoom->m_IsRoom2 = true;
     while (!em0.isDead() || !em1.isDead()) {
         Sce()->sleep(1);
     }
@@ -157,8 +157,8 @@ void cR507::TrigRoom2Task() {
 }
 
 void cR507::TrigRoad1Task() {
-    cR507 *room = Room();
-    while (g_SceAt.isHit(AT_ROAD1, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    cR507 *pRoom = Room();
+    while (g_SceAt.isHit(AT_ROAD1, SCE_HIT_IN) != 1 || pRoom->m_IsRoom1 || pRoom->m_IsRoom2 || pRoom->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -176,7 +176,7 @@ void cR507::TrigRoad1Task() {
     em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
     em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
     Sce()->endSoftEvent();
-    room->m_IsRoad1 = true;
+    pRoom->m_IsRoad1 = true;
     Sce()->exit();
 }
 
@@ -184,8 +184,8 @@ int cR507::NumberEm() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && pEm->checkDeadFlag() != true) {
             num++;
         }
     }
@@ -216,7 +216,7 @@ void cR507::Trig5Task() {
     Sce()->exit();
 }
 
-void cR507::MoveWind(cR507 *room) {
+void cR507::MoveWind(cR507 *pRoom) {
     const char *name[WIND_NUM] = {"Lndry001", "Lndry002", "Lndry003", "Lndry004", "Lndry005", "Lndry006", "Lndry007", "Lndry008"};
     for (int i = 0; i < WIND_NUM; i++) {
         cOl30 *cloth = (cOl30 *)objbaseArray.SearchOM(name[i]);
@@ -225,25 +225,25 @@ void cR507::MoveWind(cR507 *room) {
         }
     }
     for (int i = 0; i < WIND_NUM; i++) {
-        room->m_Wind[i].init();
+        pRoom->m_Wind[i].init();
     }
     while (1) {
         for (int i = 0; i < WIND_NUM; i++) {
-            room->m_Wind[i].move();
+            pRoom->m_Wind[i].move();
         }
         for (int i = 0; i < WIND_NUM; i++) {
             cOl30 *cloth = (cOl30 *)objbaseArray.SearchOM(name[i]);
             if (cloth) {
                 cVec dir;
                 cVec pos;
-                VecRotVec(pos, room->m_Wind[i].m_Pos, cloth->m_Rot, 0);
+                VecRotVec(pos, pRoom->m_Wind[i].m_Pos, cloth->m_Rot, 0);
                 VecRotVec(dir, cVec(*(const cVec *)V0011), cloth->m_Rot, 0);
                 /* the wind blows to the front */
                 if (dir.dot(cVec(*(const cVec *)V0011)) < 0.0f) {
                     dir = cVec(-dir.x, -dir.y, -dir.z);
                 }
                 cVec center = *cloth->m_pPos + pos;
-                cloth->m_Cloth.AddWind(center, 0.7f, dir, room->m_Wind[i].m_Power);
+                cloth->m_Cloth.AddWind(center, 0.7f, dir, pRoom->m_Wind[i].m_Power);
             }
         }
         Sce()->sleep(1);

@@ -36,7 +36,7 @@ public:
     void Move();
     static void NpcTask();
     static void Trig2Task();
-    static void DoorTask(cR503 *room);
+    static void DoorTask(cR503 *pRoom);
     static void Trig6Task();
     static void KeyTask();
 };
@@ -144,7 +144,7 @@ void cR503::Trig2Task() {
     Sce()->exit();
 }
 
-void cR503::DoorTask(cR503 *room) {
+void cR503::DoorTask(cR503 *pRoom) {
     if (CoreSave.getKeyNum() > 0) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DOOR_OPEN;
         CoreSave.setKeyNum(0);

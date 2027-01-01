@@ -146,11 +146,11 @@ void R102PreInit() {
 
 void R102Init() {
     Room() = new cR102;
-    cObj *obj = CreateObj(OBJ_ID_OM63, OBJ_ID_NONE);
-    if (obj) {
-        obj->Initialize();
-        obj->m_pPos->set(24.81f, 0.0f, -1.51f);
-        obj->m_Rot.set(0.0f, 1.9198622f, 0.0f);
+    cObj *pObj = CreateObj(OBJ_ID_OM63, OBJ_ID_NONE);
+    if (pObj) {
+        pObj->Initialize();
+        pObj->m_pPos->set(24.81f, 0.0f, -1.51f);
+        pObj->m_Rot.set(0.0f, 1.9198622f, 0.0f);
     }
     cOmBase *barrel = objbaseArray.SearchOM("om046");
     if (barrel) {
@@ -159,9 +159,9 @@ void R102Init() {
         g_CollScr.SetCollEnable("aaa209", false);
         Sce()->taskExec(taskBarrel, -1);
     }
-    cOmBase *om = objbaseArray.SearchOM("om095");
-    if (om) {
-        om->setMeshDispFromLayer(2, false);
+    cOmBase *pOm = objbaseArray.SearchOM("om095");
+    if (pOm) {
+        pOm->setMeshDispFromLayer(2, false);
     }
     Sce()->taskExec(taskAmbush, -1);
     Sce()->taskExec(taskEmAdd, -1);
@@ -363,9 +363,9 @@ static void taskEma() {
 static void taskPoison() {
     int muteki = Sce()->taskExec((void *)taskMuteki, (void *)EM_EMA, -1);
     cEmWrap ema(EM_EMA);
-    cEma2 *em = (cEma2 *)g_EmManage.GetEm(EM_EMA);
-    if (em) {
-        em->SetPoison();
+    cEma2 *pEm = (cEma2 *)g_EmManage.GetEm(EM_EMA);
+    if (pEm) {
+        pEm->SetPoison();
     }
     g_RoomSave.getFree(FREE_POISON_TIME) = 0;
     while (1) {
@@ -383,9 +383,9 @@ static void taskPoison() {
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_EMA_HEALED)) {
         ema.SetVital(0);
-        cEma2 *em = (cEma2 *)g_EmManage.GetEm(ema.m_No);
-        if (em) {
-            em->SetPoisonDie();
+        cEma2 *pEm = (cEma2 *)g_EmManage.GetEm(ema.m_No);
+        if (pEm) {
+            pEm->SetPoisonDie();
         }
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EMA_DEAD;
     }
@@ -596,9 +596,9 @@ inline bool isInFront(const cVec &pos, f32 angY, const cVec &dest) { return Dest
 /* the battle begins when the player sees the enemies or is near them */
 static void taskFirst() {
     Sce()->sleep(1);
-    cOmBase *om = objbaseArray.SearchOM("om099");
-    if (om) {
-        om->m_OmFlag |= 1 << cOmBase::OM_FLAG_NO_DAMAGE;
+    cOmBase *pOm = objbaseArray.SearchOM("om099");
+    if (pOm) {
+        pOm->m_OmFlag |= 1 << cOmBase::OM_FLAG_NO_DAMAGE;
     }
     cEmWrap guard0(EM_THIEF_GUARD);
     cEmWrap guard1(EM_THIEF_GUARD2);
@@ -630,17 +630,17 @@ static void taskFirst() {
     while (!Sce()->isEventStartOk()) {
         Sce()->sleep(1);
     }
-    om = objbaseArray.SearchOM("om099");
-    if (om) {
-        om->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+    pOm = objbaseArray.SearchOM("om099");
+    if (pOm) {
+        pOm->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Event.playStartWait(27);
     }
-    om = objbaseArray.SearchOM("om099");
-    if (om) {
-        om->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-        bitOff(om->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);
+    pOm = objbaseArray.SearchOM("om099");
+    if (pOm) {
+        pOm->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+        bitOff(pOm->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);
     }
     g_EmSet.updateSetDataAppPattern(EM_THIEF_GUARD, 0);
     Sce()->taskExec(taskAmbushBack, -1);
@@ -766,8 +766,8 @@ static int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isDevil(em->m_Id) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isDevil(pEm->m_Id) && pEm->checkDeadFlag() != true) {
             num++;
         }
     }

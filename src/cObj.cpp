@@ -38,9 +38,9 @@ void cObj::R0_scenario() {
 void cObj::setTestReg(u64 test) {
     int num = getMeshNum();
     for (int i = 0; i < num; i++) {
-        MESH *mesh = getMeshPtr(i);
-        setMeshTestReg(mesh, test, 0);
-        setMeshTestReg(mesh, test, 1);
+        MESH *pMesh = getMeshPtr(i);
+        setMeshTestReg(pMesh, test, 0);
+        setMeshTestReg(pMesh, test, 1);
     }
 }
 

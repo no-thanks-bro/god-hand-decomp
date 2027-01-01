@@ -112,12 +112,12 @@ void cSe::Move() {
     m_Time++;
 }
 
-int cSe::Call(s16 blk, s16 no, cObj &obj, cParts *parts, u32 attr, int wait) {
+int cSe::Call(s16 blk, s16 no, cObj &obj, cParts *pParts, u32 attr, int wait) {
     if (IsUse() == 1) {
         return 0;
     }
     m_pObj = &obj;
-    m_pParts = parts;
+    m_pParts = pParts;
     if (!&obj) {
         m_Kind = KIND_NONE;
         m_Pos[0] = 0.0f;
@@ -126,10 +126,10 @@ int cSe::Call(s16 blk, s16 no, cObj &obj, cParts *parts, u32 attr, int wait) {
         m_Pos[3] = 1.0f;
     } else {
         m_Kind = KIND_POS;
-        if (!parts) {
+        if (!pParts) {
             sceVu0CopyVector(m_Pos, *obj.m_pPos);
         } else {
-            sceVu0CopyVector(m_Pos, *parts->m_pPos);
+            sceVu0CopyVector(m_Pos, *pParts->m_pPos);
         }
         m_Pos[1] += 1.3f;
     }

@@ -305,41 +305,41 @@ public:
     void move();
     void moveBegin();
     int hitCheckAll();
-    int hitCheckUnit(cSceAtUnit *unit, const cVec &front, const cVec &pos);
-    int isActBtnOk(cSceAtUnit *unit);
-    void getWorldArea(cArea &area, const cSceAtUnit *unit); /* the area where its object stands */
+    int hitCheckUnit(cSceAtUnit *pUnit, const cVec &front, const cVec &pos);
+    int isActBtnOk(cSceAtUnit *pUnit);
+    void getWorldArea(cArea &area, const cSceAtUnit *pUnit); /* the area where its object stands */
     int isHitFall(const cVec &pos, cVec *back); /* back: where to go on, may be 0 */
     int isHitAt13(const cVec &pos, cVec *back);
     int isHitAt12(const cVec &pos, cVec *center, f32 *radius);
-    void SetDoorFunc(cSceAtUnit *unit, void *func, void *arg);
-    void AtDataSet_exec(cSceAtUnit *unit, int taskNo, void *func, void *arg, eAreaTrgType trgType);
+    void SetDoorFunc(cSceAtUnit *pUnit, void *func, void *arg);
+    void AtDataSet_exec(cSceAtUnit *pUnit, int taskNo, void *func, void *arg, eAreaTrgType trgType);
     void AtDataSet_exec(u16 no, int taskNo, void *func, void *arg, eAreaTrgType trgType);
-    void AtDataReset(cSceAtUnit *unit);
+    void AtDataReset(cSceAtUnit *pUnit);
     void AtDataReset(u16 no);
-    void AtExecute(cSceAtUnit *unit);
+    void AtExecute(cSceAtUnit *pUnit);
     void AtExecute(u16 no);
-    int SetEnable(cSceAtUnit *unit);
+    int SetEnable(cSceAtUnit *pUnit);
     int SetEnable(u16 no);
-    int SetDisable(cSceAtUnit *unit);
+    int SetDisable(cSceAtUnit *pUnit);
     int SetDisable(u16 no);
     void getCenterPos(u16 no, cVec &pos);
     int isHit(u32 no, eScehitType type);
     cSceAtUnit *getJumpPointAt(u32 no);
     int getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY);
     void initUnit();
-    void initAt9(cSceAtUnit *unit);
-    void initFall(cSceAtUnit *unit);
+    void initAt9(cSceAtUnit *pUnit);
+    void initFall(cSceAtUnit *pUnit);
     int AtHitCheckNo(const cVec &pos, int no);
-    void addUnitData(cSceAtUnit *unit, eScePriority priority, cObj *obj, s16 partsNo);
-    void delUnitData(cSceAtUnit *unit);
+    void addUnitData(cSceAtUnit *pUnit, eScePriority priority, cObj *pObj, s16 partsNo);
+    void delUnitData(cSceAtUnit *pUnit);
     cSceAtUnit *getUnit(u32 no);
 
     /* the lists: one after the other from the last to the first, their units in between */
     void clearOt(u32 *ot, int num);
-    void addOt(u32 *ot, cSceAtUnit *unit);
-    void delOt(u32 *ot, cSceAtUnit *unit);
+    void addOt(u32 *ot, cSceAtUnit *pUnit);
+    void delOt(u32 *ot, cSceAtUnit *pUnit);
     cSceAtUnit *getTop(); /* the last list, to begin getNext() with */
-    cSceAtUnit *getNext(cSceAtUnit *unit);
+    cSceAtUnit *getNext(cSceAtUnit *pUnit);
     int isDisp(u8 no);
     f32 adjustAngle(f32 ang); /* between -pi and pi */
 

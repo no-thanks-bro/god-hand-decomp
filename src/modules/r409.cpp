@@ -110,8 +110,8 @@ int cR409::getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isDevil(em->m_Id) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isDevil(pEm->m_Id) && pEm->checkDeadFlag() != true) {
             num++;
         }
     }
@@ -120,9 +120,9 @@ int cR409::getEmNum() {
 
 cEm00 *cR409::getDevilEm() {
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isDevil(em->m_Id) && em->checkDeadFlag() != true && em->m_HpBarType == 1) {
-            return (cEm00 *)em;
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isDevil(pEm->m_Id) && pEm->checkDeadFlag() != true && pEm->m_HpBarType == 1) {
+            return (cEm00 *)pEm;
         }
     }
     return 0;
@@ -578,9 +578,9 @@ void cR409::checkBomb() {
         checkBomb_main(Getplayer());
     }
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
-            checkBomb_main(em);
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+            checkBomb_main(pEm);
         }
     }
 }

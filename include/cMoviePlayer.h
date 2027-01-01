@@ -64,8 +64,8 @@ public:
 
     void Release();
     void Move();
-    int Start(const MOVIE_SET *set); /* 0: it could not begin */
-    int Setup(const MOVIE_SET *set);
+    int Start(const MOVIE_SET *pSet); /* 0: it could not begin */
+    int Setup(const MOVIE_SET *pSet);
     int Create();
     void Free();
     int GetStat(); /* eStat */

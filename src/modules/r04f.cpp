@@ -31,9 +31,9 @@ void R04fInit() {
     getCockpit()->m_MiddleBoss.roomInit();
     getCockpit()->m_BossBar.roomInit();
     if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) {
-        cR04f *room = Room();
+        cR04f *pRoom = Room();
         g_EmManage.m_IsNoAttack = 1;
-        room->PlCtrlOff(true);
+        pRoom->PlCtrlOff(true);
         g_DataManager.loadWait(OBJ_ID_OMB3, RoomHeap, true);
         Sce()->taskExec(R04f_ExecColiseum, -1);
     } else {
@@ -68,8 +68,8 @@ static int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && pEm->checkDeadFlag() != true) {
             num++;
         }
     }

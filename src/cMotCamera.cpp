@@ -16,9 +16,9 @@ void cMotCamera::reset() {
     field_0x1c0 = 0;
 }
 
-void cMotCamera::setMotion(u32 data, cParts *parts, cVec *pos, f32 angY, int interp, bool leave) {
+void cMotCamera::setMotion(u32 data, cParts *pParts, cVec *pos, f32 angY, int interp, bool leave) {
     m_pMotion = (MOTION_DATA *)data;
-    m_pParts = parts;
+    m_pParts = pParts;
     m_Frame = 0.0f;
     m_Speed = 1.0f;
     m_Offset = pos ? *pos : cVec(0.0f, 0.0f, 0.0f);
@@ -32,18 +32,18 @@ void cMotCamera::setMotion(u32 data, cParts *parts, cVec *pos, f32 angY, int int
 }
 
 void cMotCamera::moveMotion() {
-    MOTION_DATA *motion = m_pMotion;
-    MOTION_TRACK *track = motion->m_Track;
+    MOTION_DATA *pMotion = m_pMotion;
+    MOTION_TRACK *track = pMotion->m_Track;
     cVec eye;
     cVec target;
-    eye.x = MotionTrackFunc[track->m_Type](motion, track++, m_Frame);
-    eye.y = MotionTrackFunc[track->m_Type](motion, track++, m_Frame);
-    eye.z = MotionTrackFunc[track->m_Type](motion, track++, m_Frame);
-    target.x = MotionTrackFunc[track->m_Type](motion, track++, m_Frame);
-    target.y = MotionTrackFunc[track->m_Type](motion, track++, m_Frame);
-    target.z = MotionTrackFunc[track->m_Type](motion, track++, m_Frame);
-    f32 roll = MotionTrackFunc[track->m_Type](motion, track++, m_Frame);
-    f32 fov = MotionTrackFunc[track->m_Type](motion, track, m_Frame);
+    eye.x = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
+    eye.y = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
+    eye.z = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
+    target.x = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
+    target.y = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
+    target.z = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
+    f32 roll = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
+    f32 fov = MotionTrackFunc[track->m_Type](pMotion, track, m_Frame);
 
     cMatrix mtx;
     MtxInitRotVec(mtx, m_OffsetRot, 0);

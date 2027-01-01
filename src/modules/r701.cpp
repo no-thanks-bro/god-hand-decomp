@@ -161,11 +161,11 @@ void R701Init() {
         setAddedEm();
     }
     const char *name[] = {"_p00", "_p01", "_p02", "_p03"};
-    cObj *obj[4];
+    cObj *pObj[4];
     for (u32 i = 0; i < 4; i++) {
-        obj[i] = scrArray.SearchScroll(name[i]);
-        if (obj[i]) {
-            obj[i]->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        pObj[i] = scrArray.SearchScroll(name[i]);
+        if (pObj[i]) {
+            pObj[i]->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
     }
     Sce()->taskExec(taskAddEm, -1);

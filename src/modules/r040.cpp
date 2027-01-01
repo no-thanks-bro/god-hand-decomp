@@ -391,7 +391,7 @@ static void taskStage0() {
     cEmWrap em6(6);
     cEmWrap *ems0[] = { &em0, &em1, &em2 };
     cEmWrap *ems1[] = { &em3, &em4, &em5 };
-    cEmWrap *last = &em6;
+    cEmWrap *pLast = &em6;
     int no0[] = { 0, 1, 2 };
     int no1[] = { 3, 4, 5 };
     int lastNo = 6;
@@ -417,7 +417,7 @@ static void taskStage0() {
             }
             break;
         case 4:
-            setEm(&last, &lastNo, 1);
+            setEm(&pLast, &lastNo, 1);
             Room()->m_Step++;
             break;
         case 5:
@@ -484,7 +484,7 @@ static void taskStage3() {
     cEmWrap em7(7);
     cEmWrap *ems0[] = { &em0, &em1, &em2 };
     cEmWrap *ems1[] = { &em3, &em4, &em5 };
-    cEmWrap *last = &em7;
+    cEmWrap *pLast = &em7;
     int no0[] = { 0, 1, 2 };
     int no1[] = { 3, 4, 5 };
     int lastNo = 7;
@@ -510,7 +510,7 @@ static void taskStage3() {
             }
             break;
         case 4:
-            setEm(&last, &lastNo, 1);
+            setEm(&pLast, &lastNo, 1);
             Room()->m_Step++;
             break;
         case 5:
@@ -597,9 +597,9 @@ static void taskStage6() {
             break;
         case 2: {
             setEm(ems1, no1, 1);
-            cEm00 *em = g_EmManage.GetEm(ems1[0]->m_No);
-            if (em) {
-                em->setNoLost();
+            cEm00 *pEm = g_EmManage.GetEm(ems1[0]->m_No);
+            if (pEm) {
+                pEm->setNoLost();
             }
             Room()->m_Step++;
             break;
@@ -751,8 +751,8 @@ static int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->m_Hp > 0 && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && pEm->m_Hp > 0 && pEm->checkDeadFlag() != true) {
             num++;
         }
     }
@@ -764,8 +764,8 @@ static int getKindEmNum(int kind) {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && em->checkDeadFlag() != true && em->m_Hp > 0 && em->m_EmKind == kind) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && pEm->checkDeadFlag() != true && pEm->m_Hp > 0 && pEm->m_EmKind == kind) {
             num++;
         }
     }

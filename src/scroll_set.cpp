@@ -31,9 +31,9 @@ void initScroll() {
     }
     int no = 0;
     for (;;) {
-        const SCR_HEADER *header = (const SCR_HEADER *)SearchData(data, "SCR", no);
-        if (header) {
-            createScrolls(header, isTexArchive);
+        const SCR_HEADER *pHeader = (const SCR_HEADER *)SearchData(data, "SCR", no);
+        if (pHeader) {
+            createScrolls(pHeader, isTexArchive);
             no++;
         } else {
             break;
@@ -48,16 +48,16 @@ void addScrollMesh(const MESH_DATA *pData, const void *pTex) {
 }
 
 void setScrollMesh(objScroll *pScr, int no) {
-    const MESH_DATA *data = ScrollMesh[no].m_pData;
+    const MESH_DATA *pData = ScrollMesh[no].m_pData;
     const void *tex = ScrollMesh[no].m_pTex;
-    if (data == 0 || tex == 0) {
+    if (pData == 0 || tex == 0) {
         return;
     }
-    MESH *mesh = newMesh();
+    MESH *pMesh = newMesh();
     cBoundingBox box;
-    mesh->setup(data, tex, 0x1001000, 1, &box, (cHeap *)0);
-    mesh->setup(data, tex, 0x1001000, 1, &box, pScr->m_pMeshBuf);
-    pScr->addMesh(mesh, box);
+    pMesh->setup(pData, tex, 0x1001000, 1, &box, (cHeap *)0);
+    pMesh->setup(pData, tex, 0x1001000, 1, &box, pScr->m_pMeshBuf);
+    pScr->addMesh(pMesh, box);
 }
 
 void createScroll(const MESH_INFO *pInfo, const MESH_DATA *pData, int no, u8 isTexArchive) {
@@ -67,12 +67,12 @@ void createScroll(const MESH_INFO *pInfo, const MESH_DATA *pData, int no, u8 isT
     u32 texFlag = isTexArchive ? MESH::TEX_ARCHIVE : 0;
     u32 flag = texFlag | 0x1000;
     u8 layer = pInfo->m_LayerNo;
-    MESH *mesh = newMesh();
+    MESH *pMesh = newMesh();
     flag |= MESH::VERTEX_16;
     cBoundingBox box;
-    mesh->setup(pData, 0, flag, 1, &box, (cHeap *)0);
-    scr->addMesh(mesh, box);
-    mesh->m_pInfo = (MESH_INFO *)pInfo;
+    pMesh->setup(pData, 0, flag, 1, &box, (cHeap *)0);
+    scr->addMesh(pMesh, box);
+    pMesh->m_pInfo = (MESH_INFO *)pInfo;
     scr->m_pInfo = pInfo;
     if (Sys.m_pExtraTex) {
         scr->m_ModelFlag |= cModel::MODEL_EXTRA_TEX | cModel::MODEL_NO_MATERIAL;
@@ -97,8 +97,8 @@ void createScroll(const MESH_INFO *pInfo, const MESH_DATA *pData, int no, u8 isT
 
 int createScrolls(const SCR_HEADER *pHeader, u8 isTexArchive) {
     for (int i = 0; i < pHeader->m_MeshNum; i++) {
-        const MESH_INFO *info = (const MESH_INFO *)(pHeader->m_MeshOffset[i] + (u32)pHeader);
-        createScroll(info, (const MESH_DATA *)(info->m_Offset + (u32)info), i, isTexArchive);
+        const MESH_INFO *pInfo = (const MESH_INFO *)(pHeader->m_MeshOffset[i] + (u32)pHeader);
+        createScroll(pInfo, (const MESH_DATA *)(pInfo->m_Offset + (u32)pInfo), i, isTexArchive);
     }
     return pHeader->m_MeshNum;
 }

@@ -140,18 +140,18 @@ void R001Init() {
     getCockpit()->m_Item.LoadTicket();
     getCockpit()->m_Item.setTicketNum(0);
     getCockpit()->m_Item.setTicketNum(CoreSave.getCasinoTicketNum());
-    cOmBase *item = objbaseArray.SearchOM("om01");
-    Room()->m_pItem0 = item;
+    cOmBase *pItem = objbaseArray.SearchOM("om01");
+    Room()->m_pItem0 = pItem;
     if (Room()->m_pItem0) {
         ((cOmItem *)Room()->m_pItem0)->setGetRangeLong(true);
     }
-    item = objbaseArray.SearchOM("om2");
-    Room()->m_pItem1 = item;
+    pItem = objbaseArray.SearchOM("om2");
+    Room()->m_pItem1 = pItem;
     if (Room()->m_pItem1) {
         ((cOmItem *)Room()->m_pItem1)->setGetRangeLong(true);
     }
-    item = objbaseArray.SearchOM("om3");
-    Room()->m_pItem2 = item;
+    pItem = objbaseArray.SearchOM("om3");
+    Room()->m_pItem2 = pItem;
     if (Room()->m_pItem2) {
         ((cOmItem *)Room()->m_pItem2)->setGetRangeLong(true);
     }
@@ -318,16 +318,16 @@ static void taskFight() {
         }
         Sce()->sleep(1);
     }
-    cOmBase *item = objbaseArray.SearchOM("om01");
-    if (item) {
-        item->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+    cOmBase *pItem = objbaseArray.SearchOM("om01");
+    if (pItem) {
+        pItem->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
     g_EmSet.setEm(ems[EM_FIGHT].m_No);
-    cEm00 *em = (cEm00 *)g_EmManage.GetEm(ems[EM_FIGHT].m_No);
-    if (em) {
-        em->setNeckMoveOff();
-        em->m_MutekiTime = 1800.0f;
-        em->setAlphaMode(false);
+    cEm00 *pEm = (cEm00 *)g_EmManage.GetEm(ems[EM_FIGHT].m_No);
+    if (pEm) {
+        pEm->setNeckMoveOff();
+        pEm->m_MutekiTime = 1800.0f;
+        pEm->setAlphaMode(false);
     }
     ems[EM_DOOR].release();
     Sce()->sleep(1);
@@ -350,15 +350,15 @@ static void taskDoor() {
     Sce()->sleep(2);
     if (CoreSave.getGold() < DOOR_GOLD) {
         Sce()->startSoftEvent(SOFT_EVENT_0);
-        cOmBase *item = objbaseArray.SearchOM("om01");
-        if (item) {
-            item->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        cOmBase *pItem = objbaseArray.SearchOM("om01");
+        if (pItem) {
+            pItem->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
         em.setSuspend(false);
         Sce()->setCam("A00");
         Sce()->execUpCut(0x1004, (const char *)0, false, 0, 1);
-        if (item) {
-            item->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+        if (pItem) {
+            pItem->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         }
         door->setNeckMoveOn();
         Sce()->endSoftEvent();

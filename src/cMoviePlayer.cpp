@@ -128,12 +128,12 @@ void cMoviePlayer::Move() {
     }
 }
 
-int cMoviePlayer::Start(const MOVIE_SET *set) {
+int cMoviePlayer::Start(const MOVIE_SET *pSet) {
     if (isUse() == 1) {
         return 0;
     }
-    strcpy(m_Path, set->path);
-    if (Setup(set) == 0) {
+    strcpy(m_Path, pSet->path);
+    if (Setup(pSet) == 0) {
         Release();
         return 0;
     }
@@ -146,24 +146,24 @@ int cMoviePlayer::Start(const MOVIE_SET *set) {
     return 1;
 }
 
-int cMoviePlayer::Setup(const MOVIE_SET *set) {
-    m_W = set->w;
-    m_H = set->h;
-    m_X = set->x;
-    m_Y = set->y;
-    m_DispW = set->dispW;
-    m_DispH = set->dispH;
-    m_Compo = set->compo;
-    m_FileType = set->ftype;
-    m_BufFmt = set->bufFmt;
-    m_Bps = set->bps;
-    m_FramePool = set->framePool;
+int cMoviePlayer::Setup(const MOVIE_SET *pSet) {
+    m_W = pSet->w;
+    m_H = pSet->h;
+    m_X = pSet->x;
+    m_Y = pSet->y;
+    m_DispW = pSet->dispW;
+    m_DispH = pSet->dispH;
+    m_Compo = pSet->compo;
+    m_FileType = pSet->ftype;
+    m_BufFmt = pSet->bufFmt;
+    m_Bps = pSet->bps;
+    m_FramePool = pSet->framePool;
     if (SdeSystemOutModeGet() == 2) {
-        m_Vol = m_VolStart = set->volSurround;
+        m_Vol = m_VolStart = pSet->volSurround;
     } else {
-        m_Vol = m_VolStart = set->vol;
+        m_Vol = m_VolStart = pSet->vol;
     }
-    m_Flag = set->flag;
+    m_Flag = pSet->flag;
     m_FrameNo = -1;
     m_LastFrameNo = -1;
     m_VolRate = 1.0f;

@@ -132,7 +132,7 @@ public:
         CORNER_NUM = 4
     };
 
-    cCollisionScrollBoard(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr);
+    cCollisionScrollBoard(cObj *pObj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr);
     virtual ~cCollisionScrollBoard();
     virtual void draw(int mode, int style);
     virtual void update();
@@ -155,7 +155,7 @@ public:
         FACE_NUM = 6
     };
 
-    cCollisionScrollBox(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
+    cCollisionScrollBox(cObj *pObj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
                         const AK_HIT_INFO &attr1, const AK_HIT_INFO &attr2, const AK_HIT_INFO &attr3, const AK_HIT_INFO &attr4,
                         const AK_HIT_INFO &attr5);
     virtual ~cCollisionScrollBox();
@@ -255,12 +255,12 @@ public:
     void setData(); /* from the file of the room */
     void clearData();
     void move();
-    cCollisionScrollBoard *createBoard(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr);
+    cCollisionScrollBoard *createBoard(cObj *pObj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr);
     /* a box that moves with an object, with the kind of each of its six faces */
-    cCollisionScrollBox *createBox(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
+    cCollisionScrollBox *createBox(cObj *pObj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
                                    const AK_HIT_INFO &attr1, const AK_HIT_INFO &attr2, const AK_HIT_INFO &attr3, const AK_HIT_INFO &attr4,
                                    const AK_HIT_INFO &attr5);
-    void release(cCollisionScrollBox *box);
+    void release(cCollisionScrollBox *pBox);
     void releaseAll();
     /* see ChkLine */
     int checkLine(const cVec &from, const cVec &to, cVec *pHit, cVec *pNormal, u32 mask, u32 noMask, AK_HIT_INFO **ppInfo, u32 infoMax, u32 *pInfoNum,

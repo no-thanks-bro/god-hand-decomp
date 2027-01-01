@@ -114,7 +114,7 @@ public:
     void R1_motionMove();
     void R1_motionMoveRot();
     void R1_motionFix();
-    void KageInit(GP_KAGE_WORK *work, _COBJBASE_SHADOWDATA *data);
+    void KageInit(GP_KAGE_WORK *pWork, _COBJBASE_SHADOWDATA *data);
     void KageDraw();
     void addNullSpeed(f32 rate);
     void addNullSpeed_Rotation(f32 rate);

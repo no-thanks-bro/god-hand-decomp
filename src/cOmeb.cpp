@@ -64,8 +64,8 @@ void cOmeb::R0_wait() {
 }
 
 void cOmeb::startTutorial(void *arg) {
-    cOmeb *om = (cOmeb *)arg;
-    om->m_Rno1++;
+    cOmeb *pOm = (cOmeb *)arg;
+    pOm->m_Rno1++;
     bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
     bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
     bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
@@ -77,14 +77,14 @@ void cOmeb::startTutorial(void *arg) {
     bitOn(Sys.m_StopFlag[0], cSys::STOP_ACT_BTN);
     bitOn(Sys.m_StopFlag[0], cSys::STOP_SCE_AT);
     KeyStop();
-    int no = Sce()->taskExec((void *)taskTutorial, om, 1);
+    int no = Sce()->taskExec((void *)taskTutorial, pOm, 1);
     Sce()->setTaskNoStop(no);
     bitOn(Sce()->m_Task.m_StopFlag, 0);
 }
 
 void cOmeb::taskTutorial(void *arg) {
-    cOmeb *om = (cOmeb *)arg;
-    getCockpit()->m_Tutorial.TutorialON(0x2000 + om->m_TutorialNo);
+    cOmeb *pOm = (cOmeb *)arg;
+    getCockpit()->m_Tutorial.TutorialON(0x2000 + pOm->m_TutorialNo);
     Sce()->sleep(10);
     while (!(Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL))) {
         Sce()->sleep(1);
@@ -97,8 +97,8 @@ void cOmeb::taskTutorial(void *arg) {
     memset(&Sys.m_StopFlag2, 0, sizeof(Sys.m_StopFlag2));
     Sce()->m_Task.offStopMask(Sce()->m_Task.m_TaskNo, 0);
     bitOff(Sce()->m_Task.m_StopFlag, 0);
-    om->m_Timer = 10;
-    om->m_Rno1++;
+    pOm->m_Timer = 10;
+    pOm->m_Rno1++;
     Sce()->exit();
 }
 

@@ -194,13 +194,13 @@ struct MessScript {
     void onClose();
     int isCodeAhead(const u16 *script, u16 code); /* in this message */
     cObj *getSpeaker(const char *name);
-    void playSe(int blk, s16 no, cObj *obj);
+    void playSe(int blk, s16 no, cObj *pObj);
     void nextCode(int *time, const u16 **script);
     int codeWaitCutFrame();
 
     void setMessage(u16 no);
     /* GUESS: the names of these six */
-    void init(u16 no, u8 group, cObj *obj);
+    void init(u16 no, u8 group, cObj *pObj);
     void clear();
     void draw();
     /* GUESS: the names of these seven */
@@ -211,11 +211,11 @@ struct MessScript {
     void drawHigh();
     void drawHigher();
     void drawText();
-    void link(MessScript *prev, MessScript *next, s16 priority, u16 id);
+    void link(MessScript *pPrev, MessScript *pNext, s16 priority, u16 id);
     MessScript *unlink(); /* the one behind it */
     void end();
     void startClose();
-    void setObj(cObj *obj);
+    void setObj(cObj *pObj);
 
     void setState(int state) {
         m_State = state;

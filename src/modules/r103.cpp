@@ -120,13 +120,13 @@ static void taskVoice() {
     cEmWrap em1(1);
     Sce()->sleep(30);
     if (g_EmManage.GetEm(em0.m_No)) {
-        cEm00 *em = g_EmManage.GetEm(em0.m_No);
-        Snd.SeCall(SE_BLK_ROOM, 57, *em, 0, 0, 0, 0);
+        cEm00 *pEm = g_EmManage.GetEm(em0.m_No);
+        Snd.SeCall(SE_BLK_ROOM, 57, *pEm, 0, 0, 0, 0);
     }
     Sce()->sleep(90);
     if (g_EmManage.GetEm(em1.m_No)) {
-        cEm00 *em = g_EmManage.GetEm(em1.m_No);
-        Snd.SeCall(SE_BLK_ROOM, 58, *em, 0, 0, 0, 0);
+        cEm00 *pEm = g_EmManage.GetEm(em1.m_No);
+        Snd.SeCall(SE_BLK_ROOM, 58, *pEm, 0, 0, 0, 0);
     }
     Sce()->exit();
 }

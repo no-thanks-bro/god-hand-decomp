@@ -147,9 +147,9 @@ void cObjBase::R1_motionFix() {
     }
 }
 
-void cObjBase::KageInit(GP_KAGE_WORK *work, _COBJBASE_SHADOWDATA *data) {
+void cObjBase::KageInit(GP_KAGE_WORK *pWork, _COBJBASE_SHADOWDATA *data) {
     m_pShadowData = data;
-    m_pKageWork = work;
+    m_pKageWork = pWork;
     for (int i = 0; i < 2; i++) {
         Gp_init_kage(&m_pKageWork[i]);
     }
@@ -328,13 +328,13 @@ void cObjBase::SetSeqEffect() {
 
 /* Finds the picture and the shape of an object in its file. GUESS: nothing calls this function, all that is left of it in the game are its texts */
 int cObjBase::setupFileModel(int no) {
-    const SCR_HEADER *model = (const SCR_HEADER *)SearchData(m_pData, "MD", no);
-    if (!model) {
+    const SCR_HEADER *pModel = (const SCR_HEADER *)SearchData(m_pData, "MD", no);
+    if (!pModel) {
         return 0;
     }
     u32 tex = (u32)SearchData(m_pData, "TM3", no);
     if (!tex) {
         tex = (u32)SearchData(m_pData, "T32", no);
     }
-    return setupModel(model, tex, false, false);
+    return setupModel(pModel, tex, false, false);
 }

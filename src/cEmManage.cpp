@@ -245,12 +245,12 @@ cEmBase *cEmManage::EntryEm(SET_EM_DATA *pData, int group, cEmBase *pParent) {
     return pEm;
 }
 
-int cEmManage::ReleaseEm(cEmBase *em) {
-    g_EmSet.keepEm(em);
+int cEmManage::ReleaseEm(cEmBase *pEm) {
+    g_EmSet.keepEm(pEm);
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
-        if (pNode->m_pEm == em) {
-            g_EmSet.saveHp(em);
-            ReleaseObj(em);
+        if (pNode->m_pEm == pEm) {
+            g_EmSet.saveHp(pEm);
+            ReleaseObj(pEm);
             m_List.remove(pNode);
             int group = pNode->m_Group;
             pNode->init();
@@ -312,12 +312,12 @@ int cEmManage::getGroupEmNum(int group) {
     return num;
 }
 
-bool cEmManage::ChkActiveEm(cEmBase *em) {
-    if (em == 0) {
+bool cEmManage::ChkActiveEm(cEmBase *pEm) {
+    if (pEm == 0) {
         return false;
     }
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
-        if (pNode->m_pEm == em && pNode->m_Used == 1) {
+        if (pNode->m_pEm == pEm && pNode->m_Used == 1) {
             return true;
         }
     }

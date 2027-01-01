@@ -98,14 +98,14 @@ void cSnd::SetBgmRoomAttr(u32 attr, int no, f32 time) {
     if (attr == 0) {
         attr = 0x80000000;
     }
-    BGM_ROOM_ATTR *room = GetBgmRoomAttr(no >> 8, &num);
-    if (!room) {
+    BGM_ROOM_ATTR *pRoom = GetBgmRoomAttr(no >> 8, &num);
+    if (!pRoom) {
         return;
     }
     SetBgmOutTime(time);
-    for (int i = 0; i < num; i++, room++) {
-        if (room->m_RoomNo == no) {
-            room->m_Attr = attr;
+    for (int i = 0; i < num; i++, pRoom++) {
+        if (pRoom->m_RoomNo == no) {
+            pRoom->m_Attr = attr;
             if (no == Sys.m_RoomNo) {
                 m_BgmDefAttr = attr;
             }
@@ -263,49 +263,49 @@ enum {
 
 /* 0: the room is not in the table */
 inline BGM_ROOM *SearchBgmRoom(u16 roomNo) {
-    BGM_ROOM *ret = 0;
+    BGM_ROOM *pRet = 0;
     for (u32 i = 0; i < BGM_ROOM_NUM; i++) {
         if (BgmRoomTbl[i].m_RoomNo == roomNo) {
-            ret = &BgmRoomTbl[i];
+            pRet = &BgmRoomTbl[i];
         }
     }
-    return ret;
+    return pRet;
 }
 
 void SetBgmTbl(u16 roomNo, eBgmReqNo no, eBgmState state) {
-    BGM_ROOM *room = SearchBgmRoom(roomNo);
-    if (!room) {
+    BGM_ROOM *pRoom = SearchBgmRoom(roomNo);
+    if (!pRoom) {
         return;
     }
     Snd.SetBgmState(state);
     switch (state) {
     case BGM_STATE_0:
     default:
-        room->m_BgmNo[BGM_STATE_0] = no;
+        pRoom->m_BgmNo[BGM_STATE_0] = no;
         break;
     case BGM_STATE_1:
-        room->m_BgmNo[BGM_STATE_1] = no;
+        pRoom->m_BgmNo[BGM_STATE_1] = no;
         break;
     case BGM_STATE_2:
-        room->m_BgmNo[BGM_STATE_2] = no;
+        pRoom->m_BgmNo[BGM_STATE_2] = no;
         break;
     case BGM_STATE_3:
-        room->m_BgmNo[BGM_STATE_3] = no;
+        pRoom->m_BgmNo[BGM_STATE_3] = no;
         break;
     case BGM_STATE_4:
-        room->m_BgmNo[BGM_STATE_4] = no;
+        pRoom->m_BgmNo[BGM_STATE_4] = no;
         break;
     }
 }
 
 static BGM_ROOM *GetBgmRoom(u16 roomNo) {
-    BGM_ROOM *room = 0;
+    BGM_ROOM *pRoom = 0;
     for (u32 i = 0; i < BGM_ROOM_NUM; i++) {
         if (BgmRoomTbl[i].m_RoomNo == roomNo) {
-            room = &BgmRoomTbl[i];
+            pRoom = &BgmRoomTbl[i];
         }
     }
-    if (!room) {
+    if (!pRoom) {
         int no = 2;
         u8 stage = roomNo >> 8;
         if (stage >= 1 && stage <= 8) {
@@ -317,24 +317,24 @@ static BGM_ROOM *GetBgmRoom(u16 roomNo) {
         BgmRoomDef.m_BgmNo[BGM_STATE_2] = no;
         BgmRoomDef.m_BgmNo[BGM_STATE_3] = no;
         BgmRoomDef.m_BgmNo[BGM_STATE_4] = no;
-        room = &BgmRoomDef;
+        pRoom = &BgmRoomDef;
     }
-    return room;
+    return pRoom;
 }
 
 int cSnd::IsEmThere(int id) {
-    for (EM_NODE *node = g_EmManage.m_List.m_pTop; node; node = node->m_pNext) {
-        cEmBase *em = node->m_pEm;
-        if (!em) {
+    for (EM_NODE *pNode = g_EmManage.m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+        cEmBase *pEm = pNode->m_pEm;
+        if (!pEm) {
             continue;
         }
-        if (!isIdInRange(em->m_Id, OBJ_ID_EM00, OBJ_ID_OM00) || isIdInRange(em->m_Id, OBJ_ID_EMA0, OBJ_ID_OM00)) {
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM00, OBJ_ID_OM00) || isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM00)) {
             continue;
         }
-        if (em->checkDeadFlag()) {
+        if (pEm->checkDeadFlag()) {
             continue;
         }
-        if (em->m_Id == id) {
+        if (pEm->m_Id == id) {
             return 1;
         }
     }
@@ -370,9 +370,9 @@ int cSnd::GetRoomBgmNo(u16 roomNo) {
     if (g_HeatSys.isHeatMode()) {
         return BGM_NO_HEAT;
     }
-    BGM_ROOM *room = GetBgmRoom(roomNo);
+    BGM_ROOM *pRoom = GetBgmRoom(roomNo);
     if (m_BgmState == BGM_STATE_1) {
-        return room->m_BgmNo[BGM_STATE_1];
+        return pRoom->m_BgmNo[BGM_STATE_1];
     }
     int no = GetEmBgmNo();
     if (no != BGM_REQ_ROOM) {
@@ -381,13 +381,13 @@ int cSnd::GetRoomBgmNo(u16 roomNo) {
     switch (m_BgmState) {
     case BGM_STATE_0:
     default:
-        return room->m_BgmNo[BGM_STATE_0];
+        return pRoom->m_BgmNo[BGM_STATE_0];
     case BGM_STATE_2:
-        return room->m_BgmNo[BGM_STATE_2];
+        return pRoom->m_BgmNo[BGM_STATE_2];
     case BGM_STATE_3:
-        return room->m_BgmNo[BGM_STATE_3];
+        return pRoom->m_BgmNo[BGM_STATE_3];
     case BGM_STATE_4:
-        return room->m_BgmNo[BGM_STATE_4];
+        return pRoom->m_BgmNo[BGM_STATE_4];
     }
 }
 
@@ -627,19 +627,19 @@ void cSnd::BgmEvCutSet(int cut) {
     if (!GetBgmData(1)->IsReady()) {
         return;
     }
-    SDE_LONG_HED *head = GetBgmData(1)->GetHeadPtr();
-    for (u32 i = 0; i < head->m_Num; i++) {
-        SDE_LONG_TBL *tbl = GetBgmData(1)->GetTblPtr(i);
-        if (!tbl || tbl->m_Kind == 0x80) {
+    SDE_LONG_HED *pHead = GetBgmData(1)->GetHeadPtr();
+    for (u32 i = 0; i < pHead->m_Num; i++) {
+        SDE_LONG_TBL *pTbl = GetBgmData(1)->GetTblPtr(i);
+        if (!pTbl || pTbl->m_Kind == 0x80) {
             continue;
         }
-        if (tbl->m_User[0] == cut) {
+        if (pTbl->m_User[0] == cut) {
             BgmEvStart(BGM_PT_1, (eBgmReqNo)i, 0);
-        } else if (tbl->m_User[1] == 0) {
-            if (tbl->m_User[0] == cut + 1) {
+        } else if (pTbl->m_User[1] == 0) {
+            if (pTbl->m_User[0] == cut + 1) {
                 BgmEvSet(BGM_PT_1, (eBgmReqNo)i);
             }
-        } else if (tbl->m_User[1] == cut) {
+        } else if (pTbl->m_User[1] == cut) {
             BgmEvSet(BGM_PT_1, (eBgmReqNo)i);
         }
     }
@@ -649,13 +649,13 @@ int cSnd::BgmEvCutCheck(int cut) {
     if (!GetBgmData(1)->IsReady()) {
         return 1;
     }
-    SDE_LONG_HED *head = GetBgmData(1)->GetHeadPtr();
-    for (u32 i = 0; i < head->m_Num; i++) {
-        SDE_LONG_TBL *tbl = GetBgmData(1)->GetTblPtr(i);
-        if (!tbl || tbl->m_Kind == 0x80) {
+    SDE_LONG_HED *pHead = GetBgmData(1)->GetHeadPtr();
+    for (u32 i = 0; i < pHead->m_Num; i++) {
+        SDE_LONG_TBL *pTbl = GetBgmData(1)->GetTblPtr(i);
+        if (!pTbl || pTbl->m_Kind == 0x80) {
             continue;
         }
-        if (tbl->m_User[0] == cut && BgmEvIsReady(BGM_PT_1, (eBgmReqNo)i) != 1) {
+        if (pTbl->m_User[0] == cut && BgmEvIsReady(BGM_PT_1, (eBgmReqNo)i) != 1) {
             return 0;
         }
     }
@@ -807,156 +807,156 @@ void cSnd::MoveBgmHit() {
     if (Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT) {
         return;
     }
-    cPlBase *pl = Getplayer();
-    if (!pl) {
+    cPlBase *pPl = Getplayer();
+    if (!pPl) {
         return;
     }
-    BGM_HIT *hit = m_pBgmHead->m_Hit;
+    BGM_HIT *pHit = m_pBgmHead->m_Hit;
     int num = m_pBgmHead->m_HitNum;
     if (num == 0) {
         return;
     }
     int group = 0; /* the bits of those where the player is */
     int i;
-    for (i = 0; i < num; hit++, i++) {
-        if (!hit->HitCheck(*pl->m_pPos, 1)) {
-            if (hit->isIn()) {
-                hit->m_State = BGM_HIT::STATE_LEAVE;
+    for (i = 0; i < num; pHit++, i++) {
+        if (!pHit->HitCheck(*pPl->m_pPos, 1)) {
+            if (pHit->isIn()) {
+                pHit->m_State = BGM_HIT::STATE_LEAVE;
             } else {
-                hit->m_State = 0;
+                pHit->m_State = 0;
             }
         } else {
-            if (hit->isIn()) {
-                hit->m_State = BGM_HIT::STATE_IN;
+            if (pHit->isIn()) {
+                pHit->m_State = BGM_HIT::STATE_IN;
             } else {
-                hit->m_State = BGM_HIT::STATE_IN | BGM_HIT::STATE_ENTER;
+                pHit->m_State = BGM_HIT::STATE_IN | BGM_HIT::STATE_ENTER;
             }
-            if (hit->m_Kind == BGM_HIT::KIND_DISTANCE && hit->m_Group) {
-                group |= 1 << hit->m_Group;
+            if (pHit->m_Kind == BGM_HIT::KIND_DISTANCE && pHit->m_Group) {
+                group |= 1 << pHit->m_Group;
             }
         }
     }
-    hit = m_pBgmHead->m_Hit;
-    for (i = 0; i < num; hit++, i++) {
-        switch (hit->m_Kind) {
+    pHit = m_pBgmHead->m_Hit;
+    for (i = 0; i < num; pHit++, i++) {
+        switch (pHit->m_Kind) {
         case BGM_HIT::KIND_ATTR:
-            if (!hit->isOut()) {
-                switch (hit->m_BgmNo) {
+            if (!pHit->isOut()) {
+                switch (pHit->m_BgmNo) {
                 case BGM_HIT::ATTR_SET:
-                    SetBgmAttr(1 << hit->m_Blk, 0.0f);
+                    SetBgmAttr(1 << pHit->m_Blk, 0.0f);
                     break;
                 case BGM_HIT::ATTR_ADD:
-                    AddBgmAttr(1 << hit->m_Blk);
+                    AddBgmAttr(1 << pHit->m_Blk);
                     break;
                 case BGM_HIT::ATTR_CLEAR:
-                    ClearBgmAttr(1 << hit->m_Blk);
+                    ClearBgmAttr(1 << pHit->m_Blk);
                     break;
                 }
             }
             break;
         case BGM_HIT::KIND_DEF_ATTR:
-            if (!hit->isOut()) {
-                switch (hit->m_BgmNo) {
+            if (!pHit->isOut()) {
+                switch (pHit->m_BgmNo) {
                 case BGM_HIT::ATTR_SET:
-                    SetBgmDefAttr(1 << hit->m_Blk, 0.0f);
+                    SetBgmDefAttr(1 << pHit->m_Blk, 0.0f);
                     break;
                 case BGM_HIT::ATTR_ADD:
-                    AddBgmDefAttr(1 << hit->m_Blk);
+                    AddBgmDefAttr(1 << pHit->m_Blk);
                     break;
                 case BGM_HIT::ATTR_CLEAR:
-                    ClearBgmDefAttr(1 << hit->m_Blk);
+                    ClearBgmDefAttr(1 << pHit->m_Blk);
                     break;
                 }
                 SetBgmAttr(m_BgmDefAttr, 0.0f);
             }
             break;
         case BGM_HIT::KIND_VOL:
-            if (!hit->isOut()) {
-                SetVol(0, hit->m_Vol, hit->m_VolAdd);
+            if (!pHit->isOut()) {
+                SetVol(0, pHit->m_Vol, pHit->m_VolAdd);
             }
             break;
         case BGM_HIT::KIND_LEVEL:
-            if (hit->m_State & BGM_HIT::STATE_ENTER) {
-                SetBgmLevel(hit->m_Blk, (eBgmReqNo)hit->m_BgmNo, hit->m_Level, hit->m_LevelTime);
-            } else if (hit->m_State & BGM_HIT::STATE_LEAVE) {
+            if (pHit->m_State & BGM_HIT::STATE_ENTER) {
+                SetBgmLevel(pHit->m_Blk, (eBgmReqNo)pHit->m_BgmNo, pHit->m_Level, pHit->m_LevelTime);
+            } else if (pHit->m_State & BGM_HIT::STATE_LEAVE) {
                 SetBgmLevel(-1, BGM_REQ_ROOM, -1, 0.0f);
             }
             break;
         case BGM_HIT::KIND_START:
-            if (hit->m_State & BGM_HIT::STATE_ENTER) {
+            if (pHit->m_State & BGM_HIT::STATE_ENTER) {
                 cBgm *bgm = GetFreeBgm();
                 if (bgm) {
-                    bgm->Start(hit->m_Blk, hit->m_BgmNo, cBgm::KIND_EVENT, 0xFFFFFFFF, 0, 0);
+                    bgm->Start(pHit->m_Blk, pHit->m_BgmNo, cBgm::KIND_EVENT, 0xFFFFFFFF, 0, 0);
                 }
             }
             break;
         case BGM_HIT::KIND_HIT:
-            if (hit->m_State & BGM_HIT::STATE_ENTER) {
-                BgmHitBeSet(hit->m_On, hit->m_Blk);
+            if (pHit->m_State & BGM_HIT::STATE_ENTER) {
+                BgmHitBeSet(pHit->m_On, pHit->m_Blk);
             }
             break;
         case BGM_HIT::KIND_DISTANCE: {
-            cBgm *bgm = SearchBgm(hit->m_Blk, hit->m_BgmNo);
-            if (hit->isInOrEnter()) {
+            cBgm *bgm = SearchBgm(pHit->m_Blk, pHit->m_BgmNo);
+            if (pHit->isInOrEnter()) {
                 int now = 0;
                 if (!bgm) {
                     bgm = GetFreeBgm();
-                    bgm->Start(hit->m_Blk, hit->m_BgmNo, cBgm::KIND_EVENT, 0xFFFFFFFF, 1, 0);
+                    bgm->Start(pHit->m_Blk, pHit->m_BgmNo, cBgm::KIND_EVENT, 0xFFFFFFFF, 1, 0);
                     bgm->setOutVol(0.0f, -1);
                 }
-                if (hit->m_State & BGM_HIT::STATE_ENTER) {
-                    if (hit->m_IsAlone) {
+                if (pHit->m_State & BGM_HIT::STATE_ENTER) {
+                    if (pHit->m_IsAlone) {
                         for (cBgm *p = m_pBgmTop; p; p = p->m_pNext) {
                             if (p != bgm) {
                                 p->m_Flag |= 0x4000;
                                 if (p->m_Step != cBgm::STEP_FADE_OUT) {
-                                    p->FadeOut(hit->m_FadeTime);
+                                    p->FadeOut(pHit->m_FadeTime);
                                 }
                             }
                         }
                     }
-                    bgm->FadeIn(hit->m_FadeTime);
+                    bgm->FadeIn(pHit->m_FadeTime);
                     now = 1;
                 }
                 f32 dist = 1000000.0f;
                 cVec pos0;
                 cVec pos1;
                 cVec ear;
-                int shape = hit->m_Shape;
+                int shape = pHit->m_Shape;
                 if (shape == BGM_HIT::SHAPE_AREA) {
-                    switch (hit->m_Flag & cSceHitArea::KIND_MASK) {
+                    switch (pHit->m_Flag & cSceHitArea::KIND_MASK) {
                     case cSceHitArea::KIND_QUAD: {
                         shape = BGM_HIT::SHAPE_LINE;
                         f32 x = 0.0f;
                         f32 z = 0.0f;
                         for (int j = 0; j < 4; j++) {
-                            x += hit->m_Corner[j].x;
-                            z += hit->m_Corner[j].z;
+                            x += pHit->m_Corner[j].x;
+                            z += pHit->m_Corner[j].z;
                         }
-                        pos0.set(x, hit->m_Low, z, 1.0f);
-                        pos1.set(x, hit->m_High, z, 1.0f);
+                        pos0.set(x, pHit->m_Low, z, 1.0f);
+                        pos1.set(x, pHit->m_High, z, 1.0f);
                         break;
                     }
                     case cSceHitArea::KIND_CIRCLE:
                         shape = BGM_HIT::SHAPE_LINE;
-                        pos0.set(hit->m_Center.x, hit->m_Low, hit->m_Center.z, 1.0f);
-                        pos1.set(hit->m_Center.x, hit->m_High, hit->m_Center.z, 1.0f);
+                        pos0.set(pHit->m_Center.x, pHit->m_Low, pHit->m_Center.z, 1.0f);
+                        pos1.set(pHit->m_Center.x, pHit->m_High, pHit->m_Center.z, 1.0f);
                         break;
                     case cSceHitArea::KIND_SPHERE:
                         shape = BGM_HIT::SHAPE_POINT;
-                        pos0.set(hit->m_Center.x, hit->m_Low, hit->m_Center.z, 1.0f);
+                        pos0.set(pHit->m_Center.x, pHit->m_Low, pHit->m_Center.z, 1.0f);
                         break;
                     }
                 } else {
-                    pos0.set(hit->m_Pos0[0], hit->m_Pos0[1], hit->m_Pos0[2], 1.0f);
-                    pos1.set(hit->m_Pos1[0], hit->m_Pos1[1], hit->m_Pos1[2], 1.0f);
+                    pos0.set(pHit->m_Pos0[0], pHit->m_Pos0[1], pHit->m_Pos0[2], 1.0f);
+                    pos1.set(pHit->m_Pos1[0], pHit->m_Pos1[1], pHit->m_Pos1[2], 1.0f);
                 }
-                switch (hit->m_Ear) {
+                switch (pHit->m_Ear) {
                 case BGM_HIT::EAR_CAMERA:
                     ear = CamWork()->m_Pos;
                     break;
                 case BGM_HIT::EAR_PLAYER:
-                    ear = *pl->m_pPos;
+                    ear = *pPl->m_pPos;
                     break;
                 }
                 switch (shape) {
@@ -968,7 +968,7 @@ void cSnd::MoveBgmHit() {
                     dist = fpuSqrt(pos0.magnitudeSq());
                     break;
                 }
-                f32 vol = 1.0f - dist / hit->m_Radius + hit->m_AddVol;
+                f32 vol = 1.0f - dist / pHit->m_Radius + pHit->m_AddVol;
                 if (vol <= 0.0f) {
                     vol = 0.01f;
                 }
@@ -976,34 +976,34 @@ void cSnd::MoveBgmHit() {
                     vol = 1.0f;
                 }
                 bgm->setMasterVol(vol, now);
-            } else if (hit->m_State & BGM_HIT::STATE_LEAVE) {
-                int bit = 1 << hit->m_Group;
+            } else if (pHit->m_State & BGM_HIT::STATE_LEAVE) {
+                int bit = 1 << pHit->m_Group;
                 if (group & bit) {
                     break;
                 }
-                if (hit->m_IsAlone) {
+                if (pHit->m_IsAlone) {
                     for (cBgm *p = m_pBgmTop; p; p = p->m_pNext) {
                         if (p != bgm && (p->m_Flag & 0x4000)) {
                             p->ClearFlag(0x4000);
                             if (!(p->m_Flag & cBgm::FLAG_HOLD) && p->m_Step != cBgm::STEP_FADE_OUT) {
-                                p->FadeIn(hit->m_FadeTime);
+                                p->FadeIn(pHit->m_FadeTime);
                             }
                         }
                     }
                 }
                 if (bgm) {
                     bgm->clearFlag(8);
-                    bgm->FadeOut(hit->m_FadeTime);
+                    bgm->FadeOut(pHit->m_FadeTime);
                 }
             }
             break;
         }
         case BGM_HIT::KIND_SUSPEND:
-            if (!hit->isOut()) {
-                if (hit->m_On == true) {
-                    bitOnTop(&m_SuspendFlag, hit->m_Blk);
+            if (!pHit->isOut()) {
+                if (pHit->m_On == true) {
+                    bitOnTop(&m_SuspendFlag, pHit->m_Blk);
                 } else {
-                    bitOffTop(&m_SuspendFlag, hit->m_Blk);
+                    bitOffTop(&m_SuspendFlag, pHit->m_Blk);
                 }
             }
             break;
@@ -1018,13 +1018,13 @@ void cSnd::BgmHitBeSet(bool on, u16 no) {
     if (m_pBgmHead->m_HitNum == 0) {
         return;
     }
-    BGM_HIT *hit = m_pBgmHead->m_Hit;
-    for (u32 i = 0; i < m_pBgmHead->m_HitNum; i++, hit++) {
-        if (hit->m_No == no) {
+    BGM_HIT *pHit = m_pBgmHead->m_Hit;
+    for (u32 i = 0; i < m_pBgmHead->m_HitNum; i++, pHit++) {
+        if (pHit->m_No == no) {
             if (on == true) {
-                hit->m_Flag |= cSceHitArea::FLAG_ENABLE;
+                pHit->m_Flag |= cSceHitArea::FLAG_ENABLE;
             } else {
-                hit->m_Flag &= ~cSceHitArea::FLAG_ENABLE;
+                pHit->m_Flag &= ~cSceHitArea::FLAG_ENABLE;
             }
         }
     }

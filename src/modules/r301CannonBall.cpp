@@ -22,12 +22,12 @@ cR301CannonBall::~cR301CannonBall() {
 }
 
 int cR301CannonBall::Create(const cVec &pos, const cVec &rot, f32 scale, const cVec &move, f32 gravity, u16 cannon) {
-    cOmb2 *obj = (cOmb2 *)CreateObj(OBJ_ID_OMB2, OBJ_ID_NONE);
-    if (!obj) {
+    cOmb2 *pObj = (cOmb2 *)CreateObj(OBJ_ID_OMB2, OBJ_ID_NONE);
+    if (!pObj) {
         return 0;
     }
-    m_pObj = obj;
-    obj->Initialize();
+    m_pObj = pObj;
+    pObj->Initialize();
     *m_pObj->m_pPos = pos;
     m_pObj->m_Scale.x = m_pObj->m_Scale.y = m_pObj->m_Scale.z = scale;
     m_pObj->SetMove(rot, move, gravity);
@@ -42,8 +42,8 @@ int cR301CannonBall::Create(const cVec &pos, const cVec &rot, f32 scale, const c
 void cR301CannonBall::Delete() {
     if (m_pObj) {
         for (cObj **p = objArray.begin(); p != objArray.end(); p++) {
-            cObj *obj = *p;
-            if (obj->m_Id == OBJ_ID_OMB2 && m_pObj == obj) {
+            cObj *pObj = *p;
+            if (pObj->m_Id == OBJ_ID_OMB2 && m_pObj == pObj) {
                 if (!(m_pObj->m_ModelFlag & cObj::MODEL_RELEASED)) {
                     m_pObj->m_Rno0 = cOmb2::R0_DIE;
                 }

@@ -41,8 +41,6 @@ void MtxInitTrans2D(cMatrix &mtx, f32 x, f32 y);
 void MtxInitScale2D(cMatrix &mtx, f32 x, f32 y);
 void MtxInitRot2D(cMatrix &mtx, f32 ang);
 
-void MtxInitRotY(cMatrix &m, f32 ang);
-
 /* GUESS: the names of these */
 inline void MtxInitUnit(cMatrix &mtx) { sceVu0UnitMatrix(mtx.m); }
 inline void MtxRotVec(cMatrix &mtx, const cVec &rot) { sceVu0RotMatrix(mtx.m, mtx.m, rot.v); }

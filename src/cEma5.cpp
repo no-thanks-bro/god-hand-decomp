@@ -32,26 +32,26 @@ static void (cEma5::*R1_move_func[])() = {
 };
 
 /* GUESS: the names of both */
-inline void fadeOut(cObj *obj) {
-    if (obj->m_Color.w > 1.0f) {
-        obj->m_Color.w = 1.0f;
+inline void fadeOut(cObj *pObj) {
+    if (pObj->m_Color.w > 1.0f) {
+        pObj->m_Color.w = 1.0f;
     }
-    obj->m_Color.w -= 0.1f;
-    obj->m_ModelFlag |= cObj::MODEL_FADE;
-    if (obj->m_Color.w <= 0.15f) {
-        obj->m_Color.w = 0.0f;
-        obj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
-        obj->m_ModelFlag &= ~cObj::MODEL_FADE;
+    pObj->m_Color.w -= 0.1f;
+    pObj->m_ModelFlag |= cObj::MODEL_FADE;
+    if (pObj->m_Color.w <= 0.15f) {
+        pObj->m_Color.w = 0.0f;
+        pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        pObj->m_ModelFlag &= ~cObj::MODEL_FADE;
     }
 }
 
-inline void fadeIn(cObj *obj) {
-    obj->m_Color.w += 0.1f;
-    if (obj->m_Color.w >= 1.0f) {
-        obj->m_Color.w = 1.0f;
-        obj->m_ModelFlag &= ~cObj::MODEL_FADE;
+inline void fadeIn(cObj *pObj) {
+    pObj->m_Color.w += 0.1f;
+    if (pObj->m_Color.w >= 1.0f) {
+        pObj->m_Color.w = 1.0f;
+        pObj->m_ModelFlag &= ~cObj::MODEL_FADE;
     } else {
-        obj->m_ModelFlag |= cObj::MODEL_FADE;
+        pObj->m_ModelFlag |= cObj::MODEL_FADE;
     }
 }
 

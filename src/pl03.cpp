@@ -65,7 +65,7 @@ pl03::~pl03() {
 }
 
 void pl03::Move() {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_PL)) {
         return;
     }
@@ -79,8 +79,8 @@ void pl03::Move() {
     g_CollSolidManage.ChkHit(this);
     if (flagTest(m_Pl03Flag, PL03_ACTIVE)) {
         cVec hit;
-        AK_HIT_INFO *info;
-        if (ChkCollScrWall(*this, 0.4f, &hit, 0, &info, 0, 0)) {
+        AK_HIT_INFO *pInfo;
+        if (ChkCollScrWall(*this, 0.4f, &hit, 0, &pInfo, 0, 0)) {
             m_pPos->x = hit.x;
             m_pPos->z = hit.z;
         }
@@ -89,10 +89,10 @@ void pl03::Move() {
         m_FloorAttr = 0;
         f32 y = m_pPos->y;
         cVec hit;
-        AK_HIT_INFO *info;
-        if (ChkCollScrGround(*this, 20.0f, &hit, 0, &info)) {
+        AK_HIT_INFO *pInfo;
+        if (ChkCollScrGround(*this, 20.0f, &hit, 0, &pInfo)) {
             y = hit.y;
-            m_FloorAttr = info->m_Material;
+            m_FloorAttr = pInfo->m_Material;
         }
         m_SpeedY -= m_Gravity;
         m_pPos->y += m_SpeedY;
@@ -107,8 +107,8 @@ void pl03::Move() {
     calcWorldParts();
     m_PosOld = *m_pPos;
     if (flagTest(m_Pl03Flag, PL03_ACTIVE)) {
-        *pl->m_pPos = *m_pPos;
-        pl->m_Rot = m_Rot;
+        *pPl->m_pPos = *m_pPos;
+        pPl->m_Rot = m_Rot;
     }
 }
 
@@ -122,7 +122,7 @@ void pl03::checkDamage() {
         }
         if (flagTest(m_Pl03Flag, PL03_ACTIVE) && m_pDmgTake && flagTest(m_pDmgTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
             int damage = m_pDmgTake->m_Damage;
-            cGameObj *em = m_pDmgTake->m_pHitObj;
+            cGameObj *pEm = m_pDmgTake->m_pHitObj;
             pl->addDamage(damage);
             if (damage > 0) {
                 CoreSave.addGameLevelPoint(-320);
@@ -136,28 +136,28 @@ void pl03::checkDamage() {
             }
             switch (m_pDmgTake->m_DamageNo) {
             default: {
-                cParts *parts = getParts(MAN_HEAD);
-                if (parts) {
-                    SetEffectPos(eEffDataType_Core, eEffId_3, 0, *parts->m_pPos, 1.0f, -1);
+                cParts *pParts = getParts(MAN_HEAD);
+                if (pParts) {
+                    SetEffectPos(eEffDataType_Core, eEffId_3, 0, *pParts->m_pPos, 1.0f, -1);
                 }
                 break;
             }
             case 0x4A:
                 SetEffect(eEffDataType_Em00, eEffId_2A, 0, 0, -1, EFF_OWNER_SAME);
-                if (em) {
-                    Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x1F, -1, -1, 0, 0);
+                if (pEm) {
+                    Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, -1, -1, 0, 0);
                 }
                 break;
             case 0x4B:
                 SetEffect(eEffDataType_Em50, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
-                if (em) {
-                    Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x1F, -1, -1, 0, 0);
+                if (pEm) {
+                    Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, -1, -1, 0, 0);
                 }
                 break;
             case 0x4C:
                 SetEffect(eEffDataType_Em0b, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
-                if (em) {
-                    Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x1F, -1, -1, 0, 0);
+                if (pEm) {
+                    Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, -1, -1, 0, 0);
                 }
                 break;
             }
@@ -364,7 +364,7 @@ void pl03::R1_attack() {
 }
 
 void pl03::R1_hidden() {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     g_CollSolidManage.SetActive(this, false);
     m_ModelFlag |= MODEL_NO_CLIP_OUT;
     m_MutekiTime = 2.0f;
@@ -373,8 +373,8 @@ void pl03::R1_hidden() {
         SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
-        *m_pPos = *pl->m_pPos;
-        m_Rot = pl->m_Rot;
+        *m_pPos = *pPl->m_pPos;
+        m_Rot = pPl->m_Rot;
         moveMotion(this);
         break;
     }

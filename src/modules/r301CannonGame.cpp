@@ -201,8 +201,8 @@ void cR301CannonGame::ExecStart() {
 }
 
 void cR301CannonGame::ExecGame() {
-    cPlBase *pl = Getplayer();
-    if (!pl) {
+    cPlBase *pPl = Getplayer();
+    if (!pPl) {
         return;
     }
     bitOff(m_Flag, BIT_PL_DAMAGE);
@@ -279,7 +279,7 @@ void cR301CannonGame::ExecGame() {
             break;
         }
     }
-    if (pl->m_Hp > 0) {
+    if (pPl->m_Hp > 0) {
         ChkCannonBallReflect();
         for (int i = 0; i < BALL_NUM; i++) {
             if (m_pBall[i]) {
@@ -436,13 +436,13 @@ int cR301CannonGame::ChkReflectKeyInput(cR301CannonBall *pBall) {
     if (!pBall) {
         return KEY_INPUT_FAR;
     }
-    cPlBase *pl = Getplayer();
-    if (!pl) {
+    cPlBase *pPl = Getplayer();
+    if (!pPl) {
         return KEY_INPUT_FAR;
     }
     cVec pos;
     pBall->GetPos(pos);
-    f32 dist = getLengthXZ(pos - *pl->m_pPos);
+    f32 dist = getLengthXZ(pos - *pPl->m_pPos);
     if (dist > 6.0f) {
         return KEY_INPUT_FAR;
     }

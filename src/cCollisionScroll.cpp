@@ -61,13 +61,13 @@ inline void calcNormal(cVec &normal, const cVec &a, const cVec &b, const cVec &c
     sceVu0Normalize(normal, normal);
 }
 
-cCollisionScrollBoard::cCollisionScrollBoard(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr) {
+cCollisionScrollBoard::cCollisionScrollBoard(cObj *pObj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr) {
     m_pMtx = mtx;
     m_Type = TYPE_BOARD;
-    m_pObj = obj;
-    m_ObjPos = *obj->m_pPos;
+    m_pObj = pObj;
+    m_ObjPos = *pObj->m_pPos;
     m_Offset = ofs;
-    m_ObjRot = obj->m_Rot;
+    m_ObjRot = pObj->m_Rot;
     m_Rot = rot;
     m_Width = getAbs(width);
     m_Height = getAbs(height);
@@ -254,15 +254,15 @@ void cCollisionScrollBoard::draw(int mode, int style) {
     }
 }
 
-cCollisionScrollBox::cCollisionScrollBox(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
+cCollisionScrollBox::cCollisionScrollBox(cObj *pObj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
                                          const AK_HIT_INFO &attr1, const AK_HIT_INFO &attr2, const AK_HIT_INFO &attr3, const AK_HIT_INFO &attr4,
                                          const AK_HIT_INFO &attr5) {
     m_pMtx = mtx;
     m_Type = TYPE_BOX;
-    m_pObj = obj;
-    m_ObjPos = *obj->m_pPos;
+    m_pObj = pObj;
+    m_ObjPos = *pObj->m_pPos;
     m_Offset = ofs;
-    m_ObjRot = obj->m_Rot;
+    m_ObjRot = pObj->m_Rot;
     m_Rot = rot;
     m_Size.x = getAbs(size.x);
     m_Size.y = getAbs(size.y);
@@ -596,20 +596,20 @@ void printMaterial(int x, int y, int no, const AK_HIT_INFO &info) {
     }
 }
 
-cCollisionScrollBoard *cCollisionScroll::createBoard(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr) {
-    if (obj) {
+cCollisionScrollBoard *cCollisionScroll::createBoard(cObj *pObj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr) {
+    if (pObj) {
         if (m_pSolid) {
             cCollisionScrollSolid *p = m_pSolid;
             while (p->m_pNext) {
                 p = p->m_pNext;
             }
-            p->m_pNext = new cCollisionScrollBoard(obj, mtx, ofs, rot, width, height, attr);
+            p->m_pNext = new cCollisionScrollBoard(pObj, mtx, ofs, rot, width, height, attr);
             if (p->m_pNext) {
                 m_SolidNum++;
                 return (cCollisionScrollBoard *)p->m_pNext;
             }
         } else {
-            m_pSolid = new cCollisionScrollBoard(obj, mtx, ofs, rot, width, height, attr);
+            m_pSolid = new cCollisionScrollBoard(pObj, mtx, ofs, rot, width, height, attr);
             if (m_pSolid) {
                 m_SolidNum++;
                 return (cCollisionScrollBoard *)m_pSolid;
@@ -619,22 +619,22 @@ cCollisionScrollBoard *cCollisionScroll::createBoard(cObj *obj, const cMatrix *m
     return 0;
 }
 
-cCollisionScrollBox *cCollisionScroll::createBox(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
+cCollisionScrollBox *cCollisionScroll::createBox(cObj *pObj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
                                                        const AK_HIT_INFO &attr1, const AK_HIT_INFO &attr2, const AK_HIT_INFO &attr3, const AK_HIT_INFO &attr4,
                                                        const AK_HIT_INFO &attr5) {
-    if (obj) {
+    if (pObj) {
         if (m_pSolid) {
             cCollisionScrollSolid *p = m_pSolid;
             while (p->m_pNext) {
                 p = p->m_pNext;
             }
-            p->m_pNext = new cCollisionScrollBox(obj, mtx, ofs, rot, size, attr0, attr1, attr2, attr3, attr4, attr5);
+            p->m_pNext = new cCollisionScrollBox(pObj, mtx, ofs, rot, size, attr0, attr1, attr2, attr3, attr4, attr5);
             if (p->m_pNext) {
                 m_SolidNum++;
                 return (cCollisionScrollBox *)p->m_pNext;
             }
         } else {
-            m_pSolid = new cCollisionScrollBox(obj, mtx, ofs, rot, size, attr0, attr1, attr2, attr3, attr4, attr5);
+            m_pSolid = new cCollisionScrollBox(pObj, mtx, ofs, rot, size, attr0, attr1, attr2, attr3, attr4, attr5);
             if (m_pSolid) {
                 m_SolidNum++;
                 return (cCollisionScrollBox *)m_pSolid;
@@ -644,11 +644,11 @@ cCollisionScrollBox *cCollisionScroll::createBox(cObj *obj, const cMatrix *mtx, 
     return 0;
 }
 
-void cCollisionScroll::release(cCollisionScrollBox *box) {
+void cCollisionScroll::release(cCollisionScrollBox *pBox) {
     cCollisionScrollSolid *p = m_pSolid;
     cCollisionScrollSolid *pPrev = 0;
     while (p) {
-        if (box == p) {
+        if (pBox == p) {
             break;
         }
         pPrev = p;

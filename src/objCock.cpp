@@ -80,13 +80,13 @@ bool objCock::isClip() const {
     return bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_EM_DISP);
 }
 
-void objCock::copyParts(cModel *from) {
-    cParts *src = from->m_pNext;
-    cParts *parts = m_pNext;
+void objCock::copyParts(cModel *pFrom) {
+    cParts *src = pFrom->m_pNext;
+    cParts *pParts = m_pNext;
     for (int i = 0; i < m_PartsNum; i++) {
-        MtxCopy(parts->m_LocalMtx, src->m_LocalMtx);
-        parts->m_PartsFlag |= 1 << cParts::PARTS_NO_CALC_LOCAL;
-        parts = parts->m_pNext;
+        MtxCopy(pParts->m_LocalMtx, src->m_LocalMtx);
+        pParts->m_PartsFlag |= 1 << cParts::PARTS_NO_CALC_LOCAL;
+        pParts = pParts->m_pNext;
         src = src->m_pNext;
     }
 }

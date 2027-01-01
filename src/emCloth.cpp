@@ -171,8 +171,8 @@ static CLOTH_COLLISION Em52OtherCollision[] = {
     { CLOTH_COLLISION::BALL, 11, 11, 1.0f, 0.09f, cVec(0.03f, -0.015f, 0.0f), cVec(0.03f, -0.015f, 0.0f) }
 };
 
-void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
-    if (obj && pen && cloth) {
+void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
+    if (pObj && pen && cloth) {
         switch (id) {
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
@@ -191,7 +191,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_pGravity = 0;
             cloth->m_pDamping = 0;
             cloth->m_CollisionNum = sizeof(Em50Collision) / sizeof(Em50Collision[0]);
-            cloth->m_pBody = obj;
+            cloth->m_pBody = pObj;
             cloth->m_Gravity = 0.015f;
             cloth->m_Damping = 0.8f;
             cloth->m_LengthLoop = 1;
@@ -202,7 +202,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.1f, 0.0f);
+            ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -221,7 +221,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_pGravity = 0;
             cloth->m_pDamping = 0;
             cloth->m_CollisionNum = sizeof(Em14Collision) / sizeof(Em14Collision[0]);
-            cloth->m_pBody = obj;
+            cloth->m_pBody = pObj;
             cloth->m_Gravity = 0.015f;
             cloth->m_Damping = 0.8f;
             cloth->m_LengthLoop = 1;
@@ -232,7 +232,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.1f, 0.0f);
+            ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EM1C:
             cloth->m_Num = sizeof(Em1cParts);
@@ -250,7 +250,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_pGravity = 0;
             cloth->m_pDamping = 0;
             cloth->m_CollisionNum = sizeof(Em1cCollision) / sizeof(Em1cCollision[0]);
-            cloth->m_pBody = obj;
+            cloth->m_pBody = pObj;
             cloth->m_Gravity = 0.015f;
             cloth->m_Damping = 0.8f;
             cloth->m_LengthLoop = 1;
@@ -261,7 +261,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.1f, 0.0f);
+            ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EM70:
         case OBJ_ID_EM71:
@@ -283,7 +283,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_pGravity = 0;
             cloth->m_pDamping = 0;
             cloth->m_CollisionNum = sizeof(Em70Collision) / sizeof(Em70Collision[0]);
-            cloth->m_pBody = obj;
+            cloth->m_pBody = pObj;
             cloth->m_Gravity = 0.015f;
             cloth->m_Damping = 0.8f;
             cloth->m_LengthLoop = 1;
@@ -294,10 +294,10 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.02f, -0.02f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.1f, 0.0f);
+            ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EM56:
-            if (obj->m_Id == OBJ_ID_EM56 || obj->m_Id == OBJ_ID_EM58 || obj->m_Id == OBJ_ID_EMA6) {
+            if (pObj->m_Id == OBJ_ID_EM56 || pObj->m_Id == OBJ_ID_EM58 || pObj->m_Id == OBJ_ID_EMA6) {
                 cloth->m_Num = sizeof(Em56Parts);
                 cloth->m_pParts = Em56Parts;
                 cloth->m_pLink[0] = 0;
@@ -313,7 +313,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_pGravity = 0;
                 cloth->m_pDamping = 0;
                 cloth->m_CollisionNum = sizeof(Em56Collision) / sizeof(Em56Collision[0]);
-                cloth->m_pBody = obj;
+                cloth->m_pBody = pObj;
                 cloth->m_Gravity = 0.015f;
                 cloth->m_Damping = 0.8f;
                 cloth->m_LengthLoop = 1;
@@ -324,7 +324,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_ppParts = 0;
                 cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
                 cloth->m_WindAngSpeed = 1.0471976f;
-                ClothInit(obj, cloth, pen, 0.1f, 0.0f);
+                ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             } else {
                 cloth->m_Num = sizeof(Em56OtherParts);
                 cloth->m_pParts = Em56OtherParts;
@@ -341,7 +341,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_pGravity = 0;
                 cloth->m_pDamping = 0;
                 cloth->m_CollisionNum = sizeof(Em56OtherCollision) / sizeof(Em56OtherCollision[0]);
-                cloth->m_pBody = obj;
+                cloth->m_pBody = pObj;
                 cloth->m_Gravity = 0.015f;
                 cloth->m_Damping = 0.8f;
                 cloth->m_LengthLoop = 1;
@@ -352,7 +352,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_ppParts = 0;
                 cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
                 cloth->m_WindAngSpeed = 1.0471976f;
-                ClothInit(obj, cloth, pen, 0.05f, 0.0f);
+                ClothInit(pObj, cloth, pen, 0.05f, 0.0f);
             }
             break;
         case OBJ_ID_EM23:
@@ -382,7 +382,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.1f, 0.1f);
+            ClothInit(pObj, cloth, pen, 0.1f, 0.1f);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
@@ -401,7 +401,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_pGravity = 0;
             cloth->m_pDamping = 0;
             cloth->m_CollisionNum = sizeof(Em42Collision) / sizeof(Em42Collision[0]);
-            cloth->m_pBody = obj;
+            cloth->m_pBody = pObj;
             cloth->m_Gravity = 0.005f;
             cloth->m_Damping = 0.5f;
             cloth->m_LengthLoop = 1;
@@ -412,7 +412,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.1f, 0.0f);
+            ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EMA0:
             cloth->m_Num = sizeof(Ema0Parts);
@@ -430,7 +430,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_pGravity = 0;
             cloth->m_pDamping = 0;
             cloth->m_CollisionNum = sizeof(Ema0Collision) / sizeof(Ema0Collision[0]);
-            cloth->m_pBody = obj;
+            cloth->m_pBody = pObj;
             cloth->m_Gravity = 0.005f;
             cloth->m_Damping = 0.5f;
             cloth->m_LengthLoop = 1;
@@ -441,10 +441,10 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.06f, 0.0f);
+            ClothInit(pObj, cloth, pen, 0.06f, 0.0f);
             break;
         case OBJ_ID_EM52:
-            if (obj->m_Id == OBJ_ID_EM52 || obj->m_Id == OBJ_ID_EMA6) {
+            if (pObj->m_Id == OBJ_ID_EM52 || pObj->m_Id == OBJ_ID_EMA6) {
                 cloth->m_Num = sizeof(Em52Parts);
                 cloth->m_pParts = Em52Parts;
                 cloth->m_pLink[0] = 0;
@@ -460,7 +460,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_pGravity = 0;
                 cloth->m_pDamping = 0;
                 cloth->m_CollisionNum = sizeof(Em52Collision) / sizeof(Em52Collision[0]);
-                cloth->m_pBody = obj;
+                cloth->m_pBody = pObj;
                 cloth->m_Gravity = 0.005f;
                 cloth->m_Damping = 0.5f;
                 cloth->m_LengthLoop = 1;
@@ -487,7 +487,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_pGravity = 0;
                 cloth->m_pDamping = 0;
                 cloth->m_CollisionNum = sizeof(Em52OtherCollision) / sizeof(Em52OtherCollision[0]);
-                cloth->m_pBody = obj;
+                cloth->m_pBody = pObj;
                 cloth->m_Gravity = 0.005f;
                 cloth->m_Damping = 0.5f;
                 cloth->m_LengthLoop = 1;
@@ -499,7 +499,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
                 cloth->m_WindAngSpeed = 1.0471976f;
             }
-            ClothInit(obj, cloth, pen, 0.06f, 0.0f);
+            ClothInit(pObj, cloth, pen, 0.06f, 0.0f);
             break;
         case OBJ_ID_EM66:
             cloth->m_Num = sizeof(Em66Parts);
@@ -528,7 +528,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.1f, 0.3f);
+            ClothInit(pObj, cloth, pen, 0.1f, 0.3f);
             break;
         case OBJ_ID_EM44:
             cloth->m_Num = sizeof(Em44Parts);
@@ -546,7 +546,7 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_pGravity = 0;
             cloth->m_pDamping = 0;
             cloth->m_CollisionNum = 0;
-            cloth->m_pBody = obj;
+            cloth->m_pBody = pObj;
             cloth->m_Gravity = 0.015f;
             cloth->m_Damping = 0.8f;
             cloth->m_LengthLoop = 1;
@@ -557,14 +557,14 @@ void EmClothInit(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
             cloth->m_WindAngSpeed = 1.0471976f;
-            ClothInit(obj, cloth, pen, 0.1f, 0.0f);
+            ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         }
     }
 }
 
-void EmClothMove(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
-    if (obj && pen && cloth) {
+void EmClothMove(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
+    if (pObj && pen && cloth) {
         cMatrix mtx;
         cVec wind;
         switch (id) {
@@ -573,7 +573,7 @@ void EmClothMove(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            MtxInitRotY(mtx, obj->m_Rot.y);
+            MtxInitRotY(mtx, pObj->m_Rot.y);
             wind.x = 0.02f;
             wind.y = 0.02f;
             wind.z = -0.02f;
@@ -581,7 +581,7 @@ void EmClothMove(eObjId id, cObj *obj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Wind = wind;
             break;
         }
-        ClothMove(obj, cloth, pen);
+        ClothMove(pObj, cloth, pen);
     }
 }
 

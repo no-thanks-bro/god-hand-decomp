@@ -50,7 +50,7 @@ void cR504::Move() {
 }
 
 void cR504::BossControlTask() {
-    cR504 *room = Room();
+    cR504 *pRoom = Room();
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
         while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
             Sce()->sleep(1);
@@ -71,7 +71,7 @@ void cR504::BossControlTask() {
         cEmWrap boss(0);
         g_EmSet.setEm(boss.m_No);
         int num;
-        while ((num = room->NumberEm()) > 0) {
+        while ((num = pRoom->NumberEm()) > 0) {
             Sce()->debugPrint("EmCtrl:wait em(%d)", num);
             Sce()->sleep(1);
         }
@@ -87,8 +87,8 @@ int cR504::NumberEm() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && pEm->checkDeadFlag() != true) {
             num++;
         }
     }

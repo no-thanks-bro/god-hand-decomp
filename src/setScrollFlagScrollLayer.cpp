@@ -155,18 +155,18 @@ f32 Diff_theta(f32 ang1, f32 ang2) {
     return diff;
 }
 
-void Add_nullspeed(cObjBase *obj) {
-    sceVu0ApplyMatrix(*obj->m_pPos, obj->m_Mtx, obj->m_MotionPosDiff);
+void Add_nullspeed(cObjBase *pObj) {
+    sceVu0ApplyMatrix(*pObj->m_pPos, pObj->m_Mtx, pObj->m_MotionPosDiff);
 }
 
-void Add_nullspeedDir(cObjBase *obj, f32 angY) {
+void Add_nullspeedDir(cObjBase *pObj, f32 angY) {
     cMatrix mtx;
     cVec rot;
     rot.y = angY;
     rot.x = 0.0f;
     rot.z = 0.0f;
-    MtxInitCoord(mtx, *obj->m_pPos, rot, obj->m_Scale, obj->m_RotOrder);
-    sceVu0ApplyMatrix(*obj->m_pPos, mtx, obj->m_MotionPosDiff);
+    MtxInitCoord(mtx, *pObj->m_pPos, rot, pObj->m_Scale, pObj->m_RotOrder);
+    sceVu0ApplyMatrix(*pObj->m_pPos, mtx, pObj->m_MotionPosDiff);
 }
 
 bool hitCkCylinder(const cVec *from, const cVec *to, const cVec *pos, f32 radius, f32 posRadius, f32 *pDist, cVec *pHit) {
@@ -273,33 +273,33 @@ cObj *getNearestObj(int id, const cVec *pos, f32 distance) {
         }
         return 0;
     }
-    cObj *near;
+    cObj *pNear;
     if (distance >= 0.0f) {
         f32 min = distance;
-        near = 0;
+        pNear = 0;
         for (p = objArray.begin(); p != objArray.end(); p++) {
             if ((*p)->m_Id == id && !((*p)->m_ModelFlag & cObj::MODEL_RELEASE_ANY)) {
                 f32 length = capVu0LengthAB(*pos, *(*p)->m_pPos);
                 if (length < min) {
-                    near = *p;
+                    pNear = *p;
                     min = length;
                 }
             }
         }
     } else {
         f32 min = -1.0f;
-        near = 0;
+        pNear = 0;
         for (p = objArray.begin(); p != objArray.end(); p++) {
             if ((*p)->m_Id == id && !((*p)->m_ModelFlag & cObj::MODEL_RELEASE_ANY)) {
                 f32 length = capVu0LengthAB(*pos, *(*p)->m_pPos);
                 if (min < 0.0f || length < min) {
-                    near = *p;
+                    pNear = *p;
                     min = length;
                 }
             }
         }
     }
-    return near;
+    return pNear;
 }
 
 void displayScrollLayer(u32 layer, bool on) {
@@ -426,15 +426,15 @@ void setMashActBtn() {
 
 /* the player stands at the place, or he looks at it from near */
 static bool isPlayerAt(const cVec &pos) {
-    cPlBase *pl = Getplayer();
-    f32 dist = capVu0MagnitudeSqXZ(*pl->m_pPos, pos);
+    cPlBase *pPl = Getplayer();
+    f32 dist = capVu0MagnitudeSqXZ(*pPl->m_pPos, pos);
     if (dist > 2.0f) {
         return false;
     }
     if (dist < 0.5f) {
         return true;
     }
-    f32 diff = Turn_dest(*pl->m_pPos, pl->m_Rot.y, pos, PI);
+    f32 diff = Turn_dest(*pPl->m_pPos, pPl->m_Rot.y, pos, PI);
     diff = absV(diff);
     if (diff < RAD(15.0f)) {
         return true;
@@ -449,7 +449,7 @@ static bool isPlayerAt(const cVec &pos) {
 static void actPickUpItem(cOmItem *pItem);
 static void actKickBomb();
 static void actClearFire();
-static void actStamp(cGameObj *obj);
+static void actStamp(cGameObj *pObj);
 static void actTakeWeapon();
 static void actCreateWeapon();
 static void actTakeNextWeapon();
@@ -463,8 +463,8 @@ static void actJumpUp();
 static void actJumpDown();
 
 void SetActionPickUpItem(cOmItem *pItem) {
-    cPlBase *pl = Getplayer();
-    if (IS_FREE(pl) && pItem) {
+    cPlBase *pPl = Getplayer();
+    if (IS_FREE(pPl) && pItem) {
         if (isPlayerAt(*pItem->m_pPos)) {
             g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actPickUpItem, pItem, ACT_FUNC_CALL);
         } else {
@@ -474,8 +474,8 @@ void SetActionPickUpItem(cOmItem *pItem) {
 }
 
 static void actPickUpItem(cOmItem *pItem) {
-    cPlBase *pl = Getplayer();
-    if (IS_FREE(pl) && pItem) {
+    cPlBase *pPl = Getplayer();
+    if (IS_FREE(pPl) && pItem) {
         if (!(pItem->m_ModelFlag & cObj::MODEL_RELEASED) && strcmp("cOmItem", pItem->m_pClassName) == 0) {
             pItem->setPickedUp();
         }
@@ -483,53 +483,53 @@ static void actPickUpItem(cOmItem *pItem) {
 }
 
 void SetActionKickBomb() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_KICK, ACT_BTN_TYPE_0, (void *)actKickBomb, 0, ACT_FUNC_CALL);
     }
 }
 
 static void actKickBomb() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_KICK_BOMB, 0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_KICK_BOMB, 0, 0);
     }
 }
 
 void SetActionClearFire() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_STOMP, ACT_BTN_TYPE_0, (void *)actClearFire, 0, ACT_FUNC_CALL);
     }
 }
 
 static void actClearFire() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_CLEAR_FIRE, 0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_CLEAR_FIRE, 0, 0);
     }
 }
 
 void SetActionStamp(void *obj) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_STOMP, ACT_BTN_TYPE_0, (void *)actStamp, obj, ACT_FUNC_CALL);
     }
 }
 
-static void actStamp(cGameObj *obj) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        ((pl00 *)pl)->m_pTarget = obj;
-        setRno(pl, pl00::R0_MOVE, pl00::R1_DOWN_ATTACK, 0, 0);
-        ((pl00 *)pl)->m_TargetTime = 20;
-        ((pl00 *)pl)->clearMotionCam(0, 0);
+static void actStamp(cGameObj *pObj) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        ((pl00 *)pPl)->m_pTarget = pObj;
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_DOWN_ATTACK, 0, 0);
+        ((pl00 *)pPl)->m_TargetTime = 20;
+        ((pl00 *)pPl)->clearMotionCam(0, 0);
     }
 }
 
 void SetActionTakeWeapon(const cVec &pos) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         if (isPlayerAt(pos)) {
             g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actTakeWeapon, 0, ACT_FUNC_CALL);
         } else {
@@ -539,31 +539,31 @@ void SetActionTakeWeapon(const cVec &pos) {
 }
 
 static void actTakeWeapon() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_TAKE_WEAPON, 0, 0);
-        ((pl00 *)pl)->clearMotionCam(0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_TAKE_WEAPON, 0, 0);
+        ((pl00 *)pPl)->clearMotionCam(0, 0);
     }
 }
 
 void SetActionCreateWeapon() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actCreateWeapon, 0, ACT_FUNC_CALL);
     }
 }
 
 static void actCreateWeapon() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_CREATE_WEAPON, 0, 0);
-        ((pl00 *)pl)->clearMotionCam(0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_CREATE_WEAPON, 0, 0);
+        ((pl00 *)pPl)->clearMotionCam(0, 0);
     }
 }
 
 void SetActionTakeNextWeapon(const cVec &pos) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         if (isPlayerAt(pos)) {
             g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PULL_OUT, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, 0, ACT_FUNC_CALL);
         } else {
@@ -573,16 +573,16 @@ void SetActionTakeNextWeapon(const cVec &pos) {
 }
 
 static void actTakeNextWeapon() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_TAKE_NEXT_WEAPON, 0, 0);
-        ((pl00 *)pl)->clearMotionCam(0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_TAKE_NEXT_WEAPON, 0, 0);
+        ((pl00 *)pPl)->clearMotionCam(0, 0);
     }
 }
 
 void SetActionTakeThrowObj(const cVec &pos) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         if (isPlayerAt(pos)) {
             g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_CARRY, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, 0, ACT_FUNC_CALL);
         } else {
@@ -592,86 +592,86 @@ void SetActionTakeThrowObj(const cVec &pos) {
 }
 
 static void actTakeThrowObj() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_TAKE_THROW_OBJ, 0, 0);
-        ((pl00 *)pl)->clearMotionCam(0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_TAKE_THROW_OBJ, 0, 0);
+        ((pl00 *)pPl)->clearMotionCam(0, 0);
     }
 }
 
 void SetActionBackAttack(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_COUNTER, ACT_BTN_TYPE_0, (void *)actBackAttack, pEm, ACT_FUNC_CALL);
     }
 }
 
 static void actBackAttack(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_BACK_ATTACK, 0, 0);
-        Turn_dest(*pl->m_pPos, pl->m_Rot.y, *pEm->m_pPos, PI);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_BACK_ATTACK, 0, 0);
+        Turn_dest(*pPl->m_pPos, pPl->m_Rot.y, *pEm->m_pPos, PI);
     }
 }
 
 void SetActionCatched22(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_AVOID, ACT_BTN_TYPE_0, (void *)actCatched22, pEm, ACT_FUNC_CALL);
     }
 }
 
 static void actCatched22(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         setRno(pEm, cEm00::R0_ACT, cEm00::R1_CATCH21, 2, 0);
-        ((pl00 *)pl)->setCatched(pEm, 22);
+        ((pl00 *)pPl)->setCatched(pEm, 22);
     }
 }
 
 void SetActionCatched39(cObj *pObj) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_COUNTER, ACT_BTN_TYPE_0, (void *)actCatched39, pObj, ACT_FUNC_CALL);
     }
 }
 
 static void actCatched39(cObj *pObj) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         setRno(pObj, cEm00::R0_DAMAGE, cEm00::R1_CATCHED28, 0, 0);
-        ((pl00 *)pl)->setCatched((cEm00 *)pObj, 39);
+        ((pl00 *)pPl)->setCatched((cEm00 *)pObj, 39);
     }
 }
 
 void SetActionBackAttackTurn(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_COUNTER, ACT_BTN_TYPE_0, (void *)actBackAttackTurn, pEm, ACT_FUNC_CALL);
     }
 }
 
 static void actBackAttackTurn(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_BACK_ATTACK, 0, 1);
-        pl->m_Rot.y += Turn_dest(*pl->m_pPos, pl->m_Rot.y, *pEm->m_pPos, PI) + PI;
-        pl->m_Rot.y = Adjust_theta(pl->m_Rot.y);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_BACK_ATTACK, 0, 1);
+        pPl->m_Rot.y += Turn_dest(*pPl->m_pPos, pPl->m_Rot.y, *pEm->m_pPos, PI) + PI;
+        pPl->m_Rot.y = Adjust_theta(pPl->m_Rot.y);
     }
 }
 
 void SetActionCatchWeak(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        if (capVu0MagnitudeSqXZ(*pEm->m_pPos, *pl->m_pPos) > 4.0f) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        if (capVu0MagnitudeSqXZ(*pEm->m_pPos, *pPl->m_pPos) > 4.0f) {
             return;
         }
-        f32 height = pl->m_pPos->y - pEm->m_pPos->y;
+        f32 height = pPl->m_pPos->y - pEm->m_pPos->y;
         height = absV(height);
         if (height > 0.5f) {
             return;
         }
-        f32 diff = Turn_dest(*pl->m_pPos, pl->m_Rot.y, *pEm->m_pPos, PI);
+        f32 diff = Turn_dest(*pPl->m_pPos, pPl->m_Rot.y, *pEm->m_pPos, PI);
         diff = absV(diff);
         if (diff > PI / 4.0f) {
             return;
@@ -681,39 +681,39 @@ void SetActionCatchWeak(cEm00 *pEm) {
 }
 
 static void actCatchWeak(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        ((pl00 *)pl)->m_pCatchEm = pEm;
-        setRno(pl, pl00::R0_MOVE, pl00::R1_CATCH_WEAK, 0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        ((pl00 *)pPl)->m_pCatchEm = pEm;
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_CATCH_WEAK, 0, 0);
     }
 }
 
 void SetActionJumpUp() {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     cVec to;
     f32 ang;
-    if (IS_ACT_ENABLE(pl) && g_SceAt.getJumpUpPoint(*pl->m_pPos, &to, &ang)) {
-        f32 diff = Turn_dest_dir(pl->m_Rot.y, ang, PI);
+    if (IS_ACT_ENABLE(pPl) && g_SceAt.getJumpUpPoint(*pPl->m_pPos, &to, &ang)) {
+        f32 diff = Turn_dest_dir(pPl->m_Rot.y, ang, PI);
         diff = absV(diff);
         if (diff > RAD(75.0f)) {
             return;
         }
-        ((pl00 *)pl)->m_ActionPos = to;
-        ((pl00 *)pl)->m_ActionAngY = ang;
+        ((pl00 *)pPl)->m_ActionPos = to;
+        ((pl00 *)pPl)->m_ActionAngY = ang;
         g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_JUMP_UP, ACT_BTN_TYPE_0, (void *)actJumpUp, 0, ACT_FUNC_CALL);
     }
 }
 
 static void actJumpUp() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_JUMP_UP, 0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_JUMP_UP, 0, 0);
     }
 }
 
 void SetActionJumpDown() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
         cVec from;
         cVec to;
         cVec hit;
@@ -724,8 +724,8 @@ void SetActionJumpDown() {
         to.x = 0.0f;
         to.y = 0.5f;
         to.z = 1.0f;
-        from *= pl->m_Mtx;
-        to *= pl->m_Mtx;
+        from *= pPl->m_Mtx;
+        to *= pPl->m_Mtx;
         AK_HIT_INFO *pInfo;
         if (ChkLine(from, to, &hit, &normal, 1, 0, &pInfo, 1, 0, 0, 0, 0, true) && (pInfo->m_Flag & 0x20)) {
             cMatrix mtx;
@@ -737,18 +737,18 @@ void SetActionJumpDown() {
             MtxInitRotY(mtx, ang);
             pos *= mtx;
             pos += hit;
-            pos.y = pl->m_pPos->y;
-            ((pl00 *)pl)->m_ActionPos = pos;
-            ((pl00 *)pl)->m_ActionAngY = ang;
+            pos.y = pPl->m_pPos->y;
+            ((pl00 *)pPl)->m_ActionPos = pos;
+            ((pl00 *)pPl)->m_ActionAngY = ang;
             g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_JUMP_DOWN, ACT_BTN_TYPE_0, (void *)actJumpDown, 0, ACT_FUNC_CALL);
         }
     }
 }
 
 static void actJumpDown() {
-    cPlBase *pl = Getplayer();
-    if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, pl00::R1_JUMP_DOWN, 0, 0);
+    cPlBase *pPl = Getplayer();
+    if (IS_ACT_ENABLE(pPl)) {
+        setRno(pPl, pl00::R0_MOVE, pl00::R1_JUMP_DOWN, 0, 0);
     }
 }
 
@@ -765,11 +765,11 @@ void actCatched37(cEm00 *pEm);
 void actCatched38(cEm00 *pEm);
 
 void SetActionCatch(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     if (g_EmManage.CkPlCatched()) {
         return;
     }
-    if (IS_ACT_ENABLE(pl)) {
+    if (IS_ACT_ENABLE(pPl)) {
         f32 range;
         switch (pEm->m_EmKind) {
         default:
@@ -792,15 +792,15 @@ void SetActionCatch(cEm00 *pEm) {
             }
             break;
         }
-        if (capVu0MagnitudeSqXZ(*pEm->getLockOnPos(), *pl->m_pPos) > range) {
+        if (capVu0MagnitudeSqXZ(*pEm->getLockOnPos(), *pPl->m_pPos) > range) {
             return;
         }
-        f32 height = pl->m_pPos->y - pEm->getLockOnPos()->y;
+        f32 height = pPl->m_pPos->y - pEm->getLockOnPos()->y;
         height = absV(height);
         if (height > 0.5f) {
             return;
         }
-        f32 diff = Turn_dest(*pl->m_pPos, pl->m_Rot.y, *pEm->getLockOnPos(), PI);
+        f32 diff = Turn_dest(*pPl->m_pPos, pPl->m_Rot.y, *pEm->getLockOnPos(), PI);
         diff = absV(diff);
         if (diff > PI / 4.0f) {
             return;
@@ -814,7 +814,7 @@ void SetActionCatch(cEm00 *pEm) {
         case OBJ_ID_EM6A:
             break;
         default:
-            from = *pl->m_pPos;
+            from = *pPl->m_pPos;
             to = *pEm->getLockOnPos();
             from.y += 0.5f;
             to.y += 0.5f;
@@ -950,114 +950,114 @@ void SetActionCatch(cEm00 *pEm) {
 }
 
 void actCatched28(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
-        ((pl00 *)pl)->m_pTarget = pEm;
-        ((pl00 *)pl)->m_TargetTime = 20;
-        ((pl00 *)pl)->setCatched(pEm, 28);
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
+        ((pl00 *)pPl)->m_pTarget = pEm;
+        ((pl00 *)pPl)->m_TargetTime = 20;
+        ((pl00 *)pPl)->setCatched(pEm, 28);
     }
 }
 
 void actCatched29(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED29, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 29);
+        ((pl00 *)pPl)->setCatched(pEm, 29);
     }
 }
 
 void actCatched30(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED30, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 30);
+        ((pl00 *)pPl)->setCatched(pEm, 30);
     }
 }
 
 void actCatched31(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED31, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 31);
+        ((pl00 *)pPl)->setCatched(pEm, 31);
     }
 }
 
 void actCatched32(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED32, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 32);
+        ((pl00 *)pPl)->setCatched(pEm, 32);
     }
 }
 
 void actCatched33(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED33, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 33);
+        ((pl00 *)pPl)->setCatched(pEm, 33);
     }
 }
 
 void actCatched34(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         if (pEm->m_DeathTime > 0.0f && pEm->m_DeathTime < 10.0f) {
             pEm->m_DeathTime = 10.0f;
         }
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED34, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 34);
+        ((pl00 *)pPl)->setCatched(pEm, 34);
     }
 }
 
 void actCatched35(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED36, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 35);
+        ((pl00 *)pPl)->setCatched(pEm, 35);
     }
 }
 
 void actCatched36(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED37, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 36);
+        ((pl00 *)pPl)->setCatched(pEm, 36);
     }
 }
 
 void actCatched37(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED38, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 37);
+        ((pl00 *)pPl)->setCatched(pEm, 37);
     }
 }
 
 void actCatched38(cEm00 *pEm) {
-    cPlBase *pl = Getplayer();
-    if (pEm && IS_ACT_ENABLE(pl)) {
+    cPlBase *pPl = Getplayer();
+    if (pEm && IS_ACT_ENABLE(pPl)) {
         pEm->m_MutekiTime = 30.0f;
         setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED39, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
-        ((pl00 *)pl)->setCatched(pEm, 38);
+        ((pl00 *)pPl)->setCatched(pEm, 38);
     }
 }
 

@@ -221,8 +221,8 @@ int cOmSub::move3() {
     return 1;
 }
 
-void cOmSub::initMove1_pos(cObj *obj, int parts, u32 time, const cVec &move, f32 begin, f32 end) {
-    setObj(obj, parts);
+void cOmSub::initMove1_pos(cObj *pObj, int parts, u32 time, const cVec &move, f32 begin, f32 end) {
+    setObj(pObj, parts);
     setMove1_pos(time, move, begin, end);
 }
 
@@ -230,9 +230,9 @@ void cOmSub::setMove1_pos(u32 time, const cVec &move, f32 begin, f32 end) {
     setMove1(time, move, m_BaseAng, FLAG_KEEP_ANG, begin, end);
 }
 
-void cOmSub::initMove1_ang(cObj *obj, int parts, u32 time, const cVec &move, f32 begin, f32 end, u32 flag) {
+void cOmSub::initMove1_ang(cObj *pObj, int parts, u32 time, const cVec &move, f32 begin, f32 end, u32 flag) {
     flag |= FLAG_KEEP_POS;
-    setObj(obj, parts);
+    setObj(pObj, parts);
     setMove1_ang(time, move, begin, end, flag);
 }
 
@@ -256,8 +256,8 @@ void cOmSub::setMove1(u32 time, const cVec &movePos, const cVec &moveAng, u32 fl
     setReverse(false);
 }
 
-void cOmSub::initMove3_y(cObj *obj, int parts, const cVec &speed, f32 accel, f32 height, f32 bounce) {
-    setObj(obj, parts);
+void cOmSub::initMove3_y(cObj *pObj, int parts, const cVec &speed, f32 accel, f32 height, f32 bounce) {
+    setObj(pObj, parts);
     setMove3_y(speed, accel, height, bounce);
 }
 

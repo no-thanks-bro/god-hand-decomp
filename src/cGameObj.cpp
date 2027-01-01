@@ -129,22 +129,22 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
         }
         return;
     }
-    PATH_LINE *line = searchNearLine(from, 1);
-    if (!line) {
+    PATH_LINE *pLine = searchNearLine(from, 1);
+    if (!pLine) {
         return;
     }
-    m_RouteLineNo = line - path->getLine(0);
-    PATH_POINT *start = path->getPoint(line->m_PointNo[0]);
-    PATH_POINT *end = path->getPoint(line->m_PointNo[1]);
-    if (!start || !end) {
+    m_RouteLineNo = pLine - path->getLine(0);
+    PATH_POINT *pStart = path->getPoint(pLine->m_PointNo[0]);
+    PATH_POINT *pEnd = path->getPoint(pLine->m_PointNo[1]);
+    if (!pStart || !pEnd) {
         return;
     }
-    m_RouteLength = path->search(m_RoutePointNo, 16, line->m_PointNo[0], goalPoint - path->getPoint(0), depth);
-    if (m_RoutePointNo[1] == line->m_PointNo[1]) {
+    m_RouteLength = path->search(m_RoutePointNo, 16, pLine->m_PointNo[0], goalPoint - path->getPoint(0), depth);
+    if (m_RoutePointNo[1] == pLine->m_PointNo[1]) {
         memcpy(&m_RoutePointNo[0], &m_RoutePointNo[1], sizeof(int) * 15);
     }
-    cVec normal = getLineNormal(start->m_Pos, end->m_Pos, from);
-    m_RoutePos = getFootOnLine(start->m_Pos, end->m_Pos, from, from + normal);
+    cVec normal = getLineNormal(pStart->m_Pos, pEnd->m_Pos, from);
+    m_RoutePos = getFootOnLine(pStart->m_Pos, pEnd->m_Pos, from, from + normal);
     m_RouteDirect = 0;
     if (m_RoutePointNo[0] != PathFinding::NO_POINT) {
         PATH_POINT *point = path->getPoint(m_RoutePointNo[0]);
@@ -260,15 +260,15 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
     int no = 0;
     memset(list, 0, sizeof(list));
     for (int i = 0; i < path->m_LineNum; i++) {
-        PATH_LINE *line = path->getLine(i);
-        if (!bitCkTop(&line->m_Flag, PATH_LINE::ENABLE) && bitCkTop(&line->m_Flag, PATH_LINE::DISABLE)) {
+        PATH_LINE *pLine = path->getLine(i);
+        if (!bitCkTop(&pLine->m_Flag, PATH_LINE::ENABLE) && bitCkTop(&pLine->m_Flag, PATH_LINE::DISABLE)) {
             continue;
         }
         LenPosLineReslt result;
-        f32 d = LengthPositionToGivenLine(pos, path->getPoint(line->m_PointNo[0])->m_Pos, path->getPoint(line->m_PointNo[1])->m_Pos, &result);
+        f32 d = LengthPositionToGivenLine(pos, path->getPoint(pLine->m_PointNo[0])->m_Pos, path->getPoint(pLine->m_PointNo[1])->m_Pos, &result);
         if (d < dist[no]) {
             dist[no] = d;
-            list[no] = line;
+            list[no] = pLine;
             no = 0;
             for (int j = 1; j < 4; j++) {
                 if (dist[no] < dist[j]) {
@@ -280,21 +280,21 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
     if (check) {
         for (int i = 0; i < 4; i++) {
             if (list[i]) {
-                PATH_POINT *start = path->getPoint(list[i]->m_PointNo[0]);
-                PATH_POINT *end = path->getPoint(list[i]->m_PointNo[1]);
+                PATH_POINT *pStart = path->getPoint(list[i]->m_PointNo[0]);
+                PATH_POINT *pEnd = path->getPoint(list[i]->m_PointNo[1]);
                 LenPosLineReslt result;
-                LengthPositionToGivenLine(pos, start->m_Pos, end->m_Pos, &result);
+                LengthPositionToGivenLine(pos, pStart->m_Pos, pEnd->m_Pos, &result);
                 if (result == LEN_POS_LINE_START) {
-                    if (!ChkLine(pos, start->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+                    if (!ChkLine(pos, pStart->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 } else if (result == LEN_POS_LINE_END) {
-                    if (!ChkLine(pos, end->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+                    if (!ChkLine(pos, pEnd->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 } else {
-                    cVec foot = getLineNormal(start->m_Pos, end->m_Pos, pos);
-                    foot = getFootOnLine(start->m_Pos, end->m_Pos, pos, pos + foot);
+                    cVec foot = getLineNormal(pStart->m_Pos, pEnd->m_Pos, pos);
+                    foot = getFootOnLine(pStart->m_Pos, pEnd->m_Pos, pos, pos + foot);
                     if (!ChkLine(pos, foot, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
@@ -313,71 +313,71 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
     return list[no];
 }
 
-void KillMotionEffect(cGameObj *obj) {
-    SEQ_DATA_HEADER_1 *seq = obj->m_pSeq;
-    if (seq) {
-        SEQ_EFFECT *effect = (SEQ_EFFECT *)((u8 *)seq + seq->m_EffectOfs);
-        for (u32 i = 0; i < seq->m_EffectNum; i++, effect++) {
+void KillMotionEffect(cGameObj *pObj) {
+    SEQ_DATA_HEADER_1 *pSeq = pObj->m_pSeq;
+    if (pSeq) {
+        SEQ_EFFECT *effect = (SEQ_EFFECT *)((u8 *)pSeq + pSeq->m_EffectOfs);
+        for (u32 i = 0; i < pSeq->m_EffectNum; i++, effect++) {
             if (effect->m_No != -1) {
                 if (effect->m_Flag & 2) {
-                    KillEffect(obj, effect->m_No, eEspEraseMode_2);
+                    KillEffect(pObj, effect->m_No, eEspEraseMode_2);
                 } else {
-                    KillEffect(obj, effect->m_No, eEspEraseMode_0);
+                    KillEffect(pObj, effect->m_No, eEspEraseMode_0);
                 }
             }
         }
     }
-    if (obj->m_MotionEffNo != -1) {
-        KillEffect(obj, obj->m_MotionEffNo, (eEspEraseMode)obj->m_MotionEffErase);
+    if (pObj->m_MotionEffNo != -1) {
+        KillEffect(pObj, pObj->m_MotionEffNo, (eEspEraseMode)pObj->m_MotionEffErase);
     }
-    obj->m_MotionEffNo = -1;
-    obj->m_MotionEffErase = 2;
+    pObj->m_MotionEffNo = -1;
+    pObj->m_MotionEffErase = 2;
 }
 
-void SetMotion(cGameObj *obj, u32 data, u32 seq, u32 blend, f32 frame, u16 mode, u16 keepEffect) {
+void SetMotion(cGameObj *pObj, u32 data, u32 seq, u32 blend, f32 frame, u16 mode, u16 keepEffect) {
     if (!keepEffect) {
-        KillMotionEffect(obj);
+        KillMotionEffect(pObj);
     }
-    setMotionInfo(obj, data, seq, blend, obj->m_MotionSpeed, frame, mode);
+    setMotionInfo(pObj, data, seq, blend, pObj->m_MotionSpeed, frame, mode);
 }
 
-void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *parent) {
+void SetMotionEffect(cGameObj *pObj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *pParent) {
     tagEFF_PARAM param;
-    obj->m_MotionEffNo = no;
-    obj->m_MotionEffErase = erase;
-    if (!parent) {
-        if (obj && (obj->m_MotionMode & cObjBase::MOTION_MIRROR)) {
+    pObj->m_MotionEffNo = no;
+    pObj->m_MotionEffErase = erase;
+    if (!pParent) {
+        if (pObj && (pObj->m_MotionMode & cObjBase::MOTION_MIRROR)) {
             param.m_Flag |= 0x80;
-            param.m_SizeRate = obj->m_Scale.y;
+            param.m_SizeRate = pObj->m_Scale.y;
         }
-        SetEffect(type, id, obj, &param, no, obj);
+        SetEffect(type, id, pObj, &param, no, pObj);
     } else {
-        if (obj) {
-            param.m_SizeRate = obj->m_Scale.y;
+        if (pObj) {
+            param.m_SizeRate = pObj->m_Scale.y;
         }
-        SetEffect(type, id, parent, &param, no, obj);
+        SetEffect(type, id, pParent, &param, no, pObj);
     }
 }
 
-void KillMotionEffectSub(cGameObj *obj) {
-    SEQ_DATA_HEADER_1 *seq = obj->m_pSeq;
-    if (seq) {
-        SEQ_EFFECT *effect = (SEQ_EFFECT *)((u8 *)seq + seq->m_EffectOfs);
-        for (u32 i = 0; i < seq->m_EffectNum; i++, effect++) {
+void KillMotionEffectSub(cGameObj *pObj) {
+    SEQ_DATA_HEADER_1 *pSeq = pObj->m_pSeq;
+    if (pSeq) {
+        SEQ_EFFECT *effect = (SEQ_EFFECT *)((u8 *)pSeq + pSeq->m_EffectOfs);
+        for (u32 i = 0; i < pSeq->m_EffectNum; i++, effect++) {
             if (effect->m_No != -1) {
                 if (effect->m_Flag & 2) {
-                    KillEffect(obj, effect->m_No, eEspEraseMode_2);
+                    KillEffect(pObj, effect->m_No, eEspEraseMode_2);
                 } else {
-                    KillEffect(obj, effect->m_No, eEspEraseMode_0);
+                    KillEffect(pObj, effect->m_No, eEspEraseMode_0);
                 }
             }
         }
     }
-    if (obj->m_MotionEffNo != -1) {
-        KillEffect(obj, obj->m_MotionEffNo, (eEspEraseMode)obj->m_MotionEffErase);
+    if (pObj->m_MotionEffNo != -1) {
+        KillEffect(pObj, pObj->m_MotionEffNo, (eEspEraseMode)pObj->m_MotionEffErase);
     }
-    obj->m_MotionEffNo = -1;
-    obj->m_MotionEffErase = 2;
+    pObj->m_MotionEffNo = -1;
+    pObj->m_MotionEffErase = 2;
 }
 
 void cGameObj::fadeNearCamera(const cVec *pPos) {
@@ -387,7 +387,7 @@ void cGameObj::fadeNearCamera(const cVec *pPos) {
         return;
     }
     cCamera *camera = &CamManager.m_PlCamera;
-    cPlBase *player = Getplayer();
+    cPlBase *pPlayer = Getplayer();
     cVec camPos;
     if (!CamWork()) {
         return;
@@ -396,7 +396,7 @@ void cGameObj::fadeNearCamera(const cVec *pPos) {
         pPos = m_pPos;
     }
     camPos = CamWork()->m_Pos;
-    f32 playerDist = fpuSqrt((camPos.x - player->m_pPos->x) * (camPos.x - player->m_pPos->x) + (camPos.z - player->m_pPos->z) * (camPos.z - player->m_pPos->z));
+    f32 playerDist = fpuSqrt((camPos.x - pPlayer->m_pPos->x) * (camPos.x - pPlayer->m_pPos->x) + (camPos.z - pPlayer->m_pPos->z) * (camPos.z - pPlayer->m_pPos->z));
     f32 dist = fpuSqrt((camPos.x - pPos->x) * (camPos.x - pPos->x) + (camPos.z - pPos->z) * (camPos.z - pPos->z));
     f32 rate = dist - 2.0f;
     rate *= rate * rate;

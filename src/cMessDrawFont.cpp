@@ -1110,8 +1110,8 @@ void MessScript::drawText() {
 }
 
 void MESS_WINDOW::drawRect(int no, u32 color, f32 left, f32 top, f32 right, f32 bottom) {
-    const MESS_WINDOW_PART *part = &m_pPart[no];
-    int tex = part->m_Tex;
+    const MESS_WINDOW_PART *pPart = &m_pPart[no];
+    int tex = pPart->m_Tex;
     if (tex == -1) {
         tex = m_Tex;
     }
@@ -1119,10 +1119,10 @@ void MESS_WINDOW::drawRect(int no, u32 color, f32 left, f32 top, f32 right, f32 
     GP_INFO info;
     f32 pos[2][4];
     info.m_Flag = GP_INFO::UV_RECT;
-    info.m_Uv[0] = part->m_Uv[0];
-    info.m_Uv[1] = part->m_Uv[1];
-    info.m_Uv[2] = part->m_Uv[2];
-    info.m_Uv[3] = part->m_Uv[3];
+    info.m_Uv[0] = pPart->m_Uv[0];
+    info.m_Uv[1] = pPart->m_Uv[1];
+    info.m_Uv[2] = pPart->m_Uv[2];
+    info.m_Uv[3] = pPart->m_Uv[3];
     pos[0][0] = left;
     pos[0][1] = top;
     pos[0][2] = 65535.0f;
@@ -1142,9 +1142,9 @@ void MessScript::clear() {
     *this = MessScriptEmpty;
 }
 
-void MessScript::init(u16 no, u8 group, cObj *obj) {
+void MessScript::init(u16 no, u8 group, cObj *pObj) {
     m_Flag |= FLAG_USED;
-    setObj(obj);
+    setObj(pObj);
     m_Group = group;
     m_pVoiceData = 0;
     field_0x2d = 0;
@@ -1187,19 +1187,19 @@ void MessScript::setMessage(u16 no) {
     field_0x3c = 0;
 }
 
-void MessScript::setObj(cObj *obj) {
-    m_pObj = obj;
+void MessScript::setObj(cObj *pObj) {
+    m_pObj = pObj;
 }
 
-void MessScript::link(MessScript *prev, MessScript *next, s16 priority, u16 id) {
-    if (prev) {
-        prev->m_pNext = this;
+void MessScript::link(MessScript *pPrev, MessScript *pNext, s16 priority, u16 id) {
+    if (pPrev) {
+        pPrev->m_pNext = this;
     }
-    if (next) {
-        next->m_pPrev = this;
+    if (pNext) {
+        pNext->m_pPrev = this;
     }
-    m_pPrev = prev;
-    m_pNext = next;
+    m_pPrev = pPrev;
+    m_pNext = pNext;
     m_Priority = priority;
     m_Id = id;
 }

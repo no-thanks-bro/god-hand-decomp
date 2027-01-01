@@ -179,12 +179,12 @@ static void taskEnterPyramid();
 void R700Init() {
     Room() = new cR700;
     int i;
-    cObj *obj[4];
+    cObj *pObj[4];
     const char *name[] = {"light1", "light2", "light3", "light4"};
     for (i = 0; i < 4; i++) {
-        obj[i] = scrArray.SearchScroll(name[i]);
-        if (obj[i]) {
-            obj[i]->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
+        pObj[i] = scrArray.SearchScroll(name[i]);
+        if (pObj[i]) {
+            pObj[i]->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         }
     }
     g_RoomSave.getFree(FREE_ADD_ON) = 0;
@@ -259,11 +259,11 @@ void R700Init() {
         g_SceAt.SetDisable(AT_MESS);
         displayScrollLayer(LAYER_LIGHT, true);
         const char *name[] = {"_p00", "_p01", "_p02", "_p03"};
-        cObj *obj[4];
+        cObj *pObj[4];
         for (i = 0; i < 4; i++) {
-            obj[i] = scrArray.SearchScroll(name[i]);
-            if (obj[i]) {
-                *obj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
+            pObj[i] = scrArray.SearchScroll(name[i]);
+            if (pObj[i]) {
+                *pObj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
             }
         }
         SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
@@ -277,9 +277,9 @@ void R700Init() {
         Sce()->taskExec(taskAddEm, -1);
         Sce()->taskExec(taskPillar, -1);
     }
-    cOmBase *box = objbaseArray.SearchOM("omda");
-    if (box) {
-        box->m_DropItem = 0x908;
+    cOmBase *pBox = objbaseArray.SearchOM("omda");
+    if (pBox) {
+        pBox->m_DropItem = 0x908;
     }
 }
 
@@ -490,7 +490,7 @@ static void taskBoss() {
 
 static void taskLight() {
     const char *name[] = {"_p00", "_p01", "_p02", "_p03"};
-    cObj *obj[4];
+    cObj *pObj[4];
     int num = sizeof(name) / sizeof(name[0]);
     u8 step = 0;
     u8 no = g_RoomSave.getFree(FREE_PILLAR_NO);
@@ -513,7 +513,7 @@ static void taskLight() {
                 bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
                 bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
                 for (int i = 0; i < num; i++) {
-                    obj[i] = scrArray.SearchScroll(name[i]);
+                    pObj[i] = scrArray.SearchScroll(name[i]);
                 }
                 move.set(0.0f, 0.25f, 0.0f);
                 step++;
@@ -527,8 +527,8 @@ static void taskLight() {
             break;
         case 2:
             for (int i = 0; i < 4; i++) {
-                if (obj[i]) {
-                    *obj[i]->m_pPos += move;
+                if (pObj[i]) {
+                    *pObj[i]->m_pPos += move;
                 }
             }
             way += move;
@@ -543,8 +543,8 @@ static void taskLight() {
         case 4:
             if (Fade.isEnd()) {
                 for (int i = 0; i < 4; i++) {
-                    if (obj[i]) {
-                        obj[i]->m_pPos->y = 45.0f;
+                    if (pObj[i]) {
+                        pObj[i]->m_pPos->y = 45.0f;
                     }
                 }
                 move.set(0.0f, 0.0f, 0.5f);
@@ -554,16 +554,16 @@ static void taskLight() {
                 Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             } else {
                 for (int i = 0; i < 4; i++) {
-                    if (obj[i]) {
-                        *obj[i]->m_pPos += move;
+                    if (pObj[i]) {
+                        *pObj[i]->m_pPos += move;
                     }
                 }
             }
             break;
         case 5:
             for (int i = 0; i < 4; i++) {
-                if (obj[i]) {
-                    *obj[i]->m_pPos += move;
+                if (pObj[i]) {
+                    *pObj[i]->m_pPos += move;
                 }
             }
             way += move;
@@ -574,8 +574,8 @@ static void taskLight() {
             break;
         case 6:
             for (int i = 0; i < 4; i++) {
-                if (obj[i]) {
-                    *obj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
+                if (pObj[i]) {
+                    *pObj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
                 }
             }
             isEnd = true;
@@ -685,8 +685,8 @@ static int addEm(const cVec &pos) {
 static int getEmNum() {
     int num = 0;
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && em->checkDeadFlag() != true && (em->m_EmKind == OBJ_ID_EM26 || em->m_EmKind == OBJ_ID_EM0F)) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && pEm->checkDeadFlag() != true && (pEm->m_EmKind == OBJ_ID_EM26 || pEm->m_EmKind == OBJ_ID_EM0F)) {
             num++;
         }
     }
@@ -770,9 +770,9 @@ static void taskEnterPyramid() {
     Getplayer()->m_MutekiTime = 90.0f;
     g_EmManage.m_IsNoAttack = 1;
     *Getplayer()->m_pPos = pos;
-    cObjBase *jacket = GetJacket();
-    if (jacket) {
-        jacket->m_ObjFlag |= cObj::CLOTH_FOLLOW;
+    cObjBase *pJacket = GetJacket();
+    if (pJacket) {
+        pJacket->m_ObjFlag |= cObj::CLOTH_FOLLOW;
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Snd.SeCall(SE_BLK_ROOM, SE_PYRAMID, -1, -1, 0, 0);

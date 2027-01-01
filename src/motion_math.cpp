@@ -113,22 +113,22 @@ cVec GetDirPointToLine(const cVec &a, const cVec &b, const cVec &c) {
     return ab.cross(ab.cross(ac));
 }
 
-f32 LengthPositionToGivenLine(const cVec &pos, const cVec &a, const cVec &b, LenPosLineReslt *result) {
-    f32 lengthA = (a - pos).magnitude();
-    f32 lengthB = (b - pos).magnitude();
+f32 LengthPositionToGivenLine(const cVec &pos, const cVec &start, const cVec &end, LenPosLineReslt *pResult) {
+    f32 lengthA = (start - pos).magnitude();
+    f32 lengthB = (end - pos).magnitude();
     f32 length = min(lengthA, lengthB);
-    f32 reach = sqrtf(capVu0LengthSq(b - a) + length * length);
-    cVec dir = GetDirPointToLine(a, b, pos);
+    f32 reach = sqrtf(capVu0LengthSq(end - start) + length * length);
+    cVec dir = GetDirPointToLine(start, end, pos);
     dir = dir.normalize();
-    f32 height = dir.dot(a - pos);
+    f32 height = dir.dot(start - pos);
     if (reach <= lengthA || reach <= lengthB) {
-        if (result != 0) {
-            *result = lengthA < lengthB ? LEN_POS_LINE_START : LEN_POS_LINE_END;
+        if (pResult != 0) {
+            *pResult = lengthA < lengthB ? LEN_POS_LINE_START : LEN_POS_LINE_END;
         }
         return length;
     }
-    if (result != 0) {
-        *result = LEN_POS_LINE_BETWEEN;
+    if (pResult != 0) {
+        *pResult = LEN_POS_LINE_BETWEEN;
     }
     return height;
 }
@@ -144,12 +144,12 @@ int chack_point_line(const cVec &a, const cVec &b, const cVec &pos) {
     return side > 0.0f ? 1 : (side < 0.0f ? -1 : 0);
 }
 
-cVec getLineNormal(const cVec &a, const cVec &b, const cVec &c) {
-    cVec ab;
-    cVec ac;
-    ab = b - a;
-    ac = c - a;
-    return ab.cross(ab.cross(ac));
+cVec getLineNormal(const cVec &start, const cVec &end, const cVec &pos) {
+    cVec line;
+    cVec toPos;
+    line = end - start;
+    toPos = pos - start;
+    return line.cross(line.cross(toPos));
 }
 
 f32 GetDistPointToLine(const cVec &a, const cVec &b, const cVec &c) {
@@ -158,10 +158,10 @@ f32 GetDistPointToLine(const cVec &a, const cVec &b, const cVec &c) {
     return dir.dot(a - c);
 }
 
-cVec getFootOnLine(const cVec &a, const cVec &b, const cVec &pos, const cVec &to) {
+cVec getFootOnLine(const cVec &start, const cVec &end, const cVec &pos, const cVec &target) {
     cVec dir;
-    f32 length = GetDistPointToLine(a, b, pos);
-    dir = to - pos;
+    f32 length = GetDistPointToLine(start, end, pos);
+    dir = target - pos;
     dir = dir.normalize() * length;
     return dir + pos;
 }

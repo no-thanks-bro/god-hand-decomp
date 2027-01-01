@@ -156,9 +156,9 @@ static void taskPartBomb(void *arg) {
     memset(name, 0, sizeof(name));
     for (int i = 15; i < 29; i++) {
         sprintf(name, "box_%02d", i);
-        cOmBase *box = objbaseArray.SearchOM(name);
-        if (box) {
-            box->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        cOmBase *pBox = objbaseArray.SearchOM(name);
+        if (pBox) {
+            pBox->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
     }
     displayScrollLayer(LAYER_BOX, false);
@@ -214,9 +214,9 @@ static void taskPartBox(void *arg) {
     memset(name, 0, sizeof(name));
     for (int i = 15; i < 29; i++) {
         sprintf(name, "box_%02d", i);
-        cOmBase *box = objbaseArray.SearchOM(name);
-        if (box) {
-            box->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+        cOmBase *pBox = objbaseArray.SearchOM(name);
+        if (pBox) {
+            pBox->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         }
     }
     displayScrollLayer(LAYER_BOX, true);
@@ -252,8 +252,8 @@ static void taskBattle() {
     cEmWrap em4(5);
     cEmWrap em5(6);
     cEmWrap em6(7);
-    cEmWrap *first[] = {&em0, &em1, &em2};
-    cEmWrap *second[] = {&em4, &em5, &em6};
+    cEmWrap *pFirst[] = {&em0, &em1, &em2};
+    cEmWrap *pSecond[] = {&em4, &em5, &em6};
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BATTLE;
     while (1) {
         if (Room()->m_Part != PART_BOMB || ckWorkFlag(BIT_BATTLE_END)) {
@@ -276,14 +276,14 @@ static void taskBattle() {
         case BATTLE_START:
             if (ckWorkFlag(BIT_BATTLE_START)) {
                 for (u32 i = 0; i < 3; i++) {
-                    g_EmSet.setEm(first[i]->m_No);
-                    first[i]->SetRaderType(4);
+                    g_EmSet.setEm(pFirst[i]->m_No);
+                    pFirst[i]->SetRaderType(4);
                     if (i == g_RoomSave.getFree(FREE_FIRST_NUM)) {
-                        first[i]->StartAction();
+                        pFirst[i]->StartAction();
                     }
                 }
                 for (u32 i = 0; i < 3; i++) {
-                    g_EmSet.setEm(second[i]->m_No);
+                    g_EmSet.setEm(pSecond[i]->m_No);
                 }
                 g_RoomSave.getFree(FREE_FIRST_NUM)++;
                 Room()->m_pBomb[0]->setFire();
@@ -295,12 +295,12 @@ static void taskBattle() {
             if (timer > 0) {
                 timer--;
             }
-            if (first[g_RoomSave.getFree(FREE_FIRST_NUM)]->CkActive()) {
+            if (pFirst[g_RoomSave.getFree(FREE_FIRST_NUM)]->CkActive()) {
                 timer = 0;
             }
             if (timer == 0) {
-                if (!first[g_RoomSave.getFree(FREE_FIRST_NUM)]->CkActive()) {
-                    first[g_RoomSave.getFree(FREE_FIRST_NUM)]->StartAction();
+                if (!pFirst[g_RoomSave.getFree(FREE_FIRST_NUM)]->CkActive()) {
+                    pFirst[g_RoomSave.getFree(FREE_FIRST_NUM)]->StartAction();
                 }
                 g_RoomSave.getFree(FREE_FIRST_NUM)++;
                 state = BATTLE_MAIN;
@@ -317,7 +317,7 @@ static void taskBattle() {
                 state++;
             } else {
                 if ((u32)g_RoomSave.getFree(FREE_FIRST_NUM) < 3 && getFirstEmNum() < 2) {
-                    first[g_RoomSave.getFree(FREE_FIRST_NUM)++]->StartAction();
+                    pFirst[g_RoomSave.getFree(FREE_FIRST_NUM)++]->StartAction();
                 }
                 if (num >= 4 && !isGoto) {
                     if (!em3.CkActive()) {
@@ -405,22 +405,22 @@ static void taskWonEvent() {
     Event.playStartWait(45);
     em.release();
     startAllEm();
-    cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
-    if (item) {
-        item->Initialize();
+    cOmItem *pItem = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
+    if (pItem) {
+        pItem->Initialize();
         itemPos.y = -3.0f;
-        item->setFixPos(itemPos);
-        item->setScrCheck(false);
-        item->setGetRangeLong(true);
-        item->m_DropItem = 0x904;
+        pItem->setFixPos(itemPos);
+        pItem->setScrCheck(false);
+        pItem->setGetRangeLong(true);
+        pItem->m_DropItem = 0x904;
     }
     bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE_END);
     cVec keyPos;
     g_SceAt.getCenterPos(AT_KEY, keyPos);
-    cOmItem *key = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
-    if (key) {
-        key->Initialize();
-        key->setPos(keyPos);
+    cOmItem *pKey = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
+    if (pKey) {
+        pKey->Initialize();
+        pKey->setPos(keyPos);
     }
     Sce()->exit();
 }
@@ -437,10 +437,10 @@ static void taskLostEvent() {
     cOmBase *pole = objbaseArray.SearchOM("poll_31");
     body->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     pole->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
-    cR204 *room = Room();
+    cR204 *pRoom = Room();
     for (int i = 0; i < cR204::BOMB_NUM; i++) {
-        if (room->m_pBomb[i]) {
-            setRno(room->m_pBomb[i], 3, 0, 0, 0);
+        if (pRoom->m_pBomb[i]) {
+            setRno(pRoom->m_pBomb[i], 3, 0, 0, 0);
         }
     }
     Event.playStartWait(46);
@@ -449,10 +449,10 @@ static void taskLostEvent() {
     startAllEm();
     cVec keyPos;
     g_SceAt.getCenterPos(AT_KEY, keyPos);
-    cOmItem *key = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
-    if (key) {
-        key->Initialize();
-        key->setPos(keyPos);
+    cOmItem *pKey = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
+    if (pKey) {
+        pKey->Initialize();
+        pKey->setPos(keyPos);
     }
     Sce()->exit();
 }
@@ -518,15 +518,15 @@ static int getDeadEmNum() {
     cEmWrap em4(5);
     cEmWrap em5(6);
     cEmWrap em6(7);
-    cEmWrap *first[] = {&em0, &em1, &em2};
-    cEmWrap *second[] = {&em3, &em4, &em5, &em6};
+    cEmWrap *pFirst[] = {&em0, &em1, &em2};
+    cEmWrap *pSecond[] = {&em3, &em4, &em5, &em6};
     for (u32 i = 0; i < 3; i++) {
-        if (first[i]->isDead()) {
+        if (pFirst[i]->isDead()) {
             firstNum++;
         }
     }
     for (u32 i = 0; i < 4; i++) {
-        if (second[i]->isDead()) {
+        if (pSecond[i]->isDead()) {
             secondNum++;
         }
     }

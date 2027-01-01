@@ -123,8 +123,8 @@ public:
         m_pModel->setMeshDisplay("ufo3", false);
         m_pModel->setMeshDisplay("ufo4", false);
     }
-    UFO(cOmBase *model) {
-        m_pModel = model;
+    UFO(cOmBase *pModel) {
+        m_pModel = pModel;
         resetMesh();
         bitOff(m_pModel->m_OmFlag, cOmBase::OM_FLAG_CALC_ALWAYS);
         m_RotZ = 0.0f;
@@ -771,18 +771,18 @@ public:
 
     cR501();
     /* the ones that are static are tasks */
-    static void EnemyShipTask(cR501 *room);
-    static void UFOTask(cR501 *room);
-    static void CannonTask(cR501 *room);
+    static void EnemyShipTask(cR501 *pRoom);
+    static void UFOTask(cR501 *pRoom);
+    static void CannonTask(cR501 *pRoom);
     void Move();
-    static void EventTask(cR501 *room);
+    static void EventTask(cR501 *pRoom);
     void MakeBoss1();
     void MakeBoss2();
-    static void EmControlTask(cR501 *room);
+    static void EmControlTask(cR501 *pRoom);
     static void BossControlTask();
     static int NumberEm();  /* the enemies that live */
     static int NumberNpc(); /* the others that live */
-    static void VillagerTask(cR501 *room);
+    static void VillagerTask(cR501 *pRoom);
     void MoveScroll();
     static bool isEventRunning() { return Event.isPlaying(); } /* GUESS: the name */
     /* the scenery follows the ship of the scene. GUESS: the name */
@@ -837,8 +837,8 @@ public:
 
     /* GUESS: the name */
     struct Shell {
-        Shell(const cVec &pos, const cVec &speed, cOmBase *obj) {
-            m_pObj = obj;
+        Shell(const cVec &pos, const cVec &speed, cOmBase *pObj) {
+            m_pObj = pObj;
             if (m_pObj) {
                 m_pObj->setPos(pos);
             }
@@ -854,10 +854,10 @@ public:
                 *m_pObj->m_pPos += m_Speed;
                 if (m_Delay <= 0) {
                     cVec hit;
-                    AK_HIT_INFO *info;
-                    if (ChkLine(m_pObj->m_PosOld, *m_pObj->m_pPos, &hit, 0, 7, 0, &info, 1, 0, 0, 0, 0, true)) {
+                    AK_HIT_INFO *pInfo;
+                    if (ChkLine(m_pObj->m_PosOld, *m_pObj->m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
                         m_IsDead = 1;
-                        if (info->m_Flag & AK_HIT_INFO::FLAG_WATER) {
+                        if (pInfo->m_Flag & AK_HIT_INFO::FLAG_WATER) {
                             SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
                             Snd.SeCall(SE_BLK_ROOM, SE_SPLASH, -1, -1, 0, 0);
                         } else {
@@ -1454,11 +1454,11 @@ cR501::cR501() {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
             if ((*p)->m_Layer == i + LAYER_SEA) {
-                cObj *piece = *p;
-                piece->m_FadeFar = 3500;
-                piece->m_FadeWidth = 250;
-                m_pLayer[i][num++] = piece;
-                m_LayerZ[i] = ((objScroll *)piece)->m_pInfo->m_Pos[2];
+                cObj *pPiece = *p;
+                pPiece->m_FadeFar = 3500;
+                pPiece->m_FadeWidth = 250;
+                m_pLayer[i][num++] = pPiece;
+                m_LayerZ[i] = ((objScroll *)pPiece)->m_pInfo->m_Pos[2];
                 if (num == LAYER_PIECE_NUM) {
                     break;
                 }
@@ -1517,10 +1517,10 @@ cR501::cR501() {
     m_IsFadeOut = 0;
 }
 
-void cR501::EnemyShipTask(cR501 *room) {
-    EnemyShip ship(room->m_pUFO);
+void cR501::EnemyShipTask(cR501 *pRoom) {
+    EnemyShip ship(pRoom->m_pUFO);
     ship.m_Ship.m_State = EnemyShip::STATE_START_WAIT;
-    room->m_pShip = &ship;
+    pRoom->m_pShip = &ship;
     EnemyShip *p = &ship;
     while (1) {
         p->move();
@@ -1532,8 +1532,8 @@ void cR501::EnemyShipTask(cR501 *room) {
     Sce()->exit();
 }
 
-void cR501::UFOTask(cR501 *room) {
-    UFO ufo(room->m_pUFOModel);
+void cR501::UFOTask(cR501 *pRoom) {
+    UFO ufo(pRoom->m_pUFOModel);
     Room()->m_pUFO = &ufo;
     UFO *p = &ufo;
     while (1) {
@@ -1542,10 +1542,10 @@ void cR501::UFOTask(cR501 *room) {
     }
 }
 
-void cR501::CannonTask(cR501 *room) {
+void cR501::CannonTask(cR501 *pRoom) {
     cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("Lever");
     if (!lever) {
-        room->m_IsCannonEnd = 1;
+        pRoom->m_IsCannonEnd = 1;
         return;
     }
     lever->setOpenCloseRot(0.17453292f, -PI / 2.0f);
@@ -1554,27 +1554,27 @@ void cR501::CannonTask(cR501 *room) {
             Sce()->sleep(1);
         }
         lever->setLock(true);
-        if (!room->m_IsCannonEnd) {
+        if (!pRoom->m_IsCannonEnd) {
             Sce()->startSoftEvent(SOFT_EVENT_0);
-            CannonGame game(room->m_pShip, room->m_pUFO, &room->m_Id);
+            CannonGame game(pRoom->m_pShip, pRoom->m_pUFO, &pRoom->m_Id);
             game.exec();
             if (!game.m_IsFadeOut) {
                 Sce()->endSoftEvent();
             }
-            room->m_IsCannonEnd = 1;
-            room->m_IsFadeOut = game.m_IsFadeOut;
+            pRoom->m_IsCannonEnd = 1;
+            pRoom->m_IsFadeOut = game.m_IsFadeOut;
         }
     } else {
         lever->setOpenFix();
         lever->setLock(true);
-        room->m_IsCannonEnd = 1;
+        pRoom->m_IsCannonEnd = 1;
     }
     Sce()->exit();
 }
 
 INCLUDE_ASM(Move__5cR501);
 
-void cR501::EventTask(cR501 *room) {
+void cR501::EventTask(cR501 *pRoom) {
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Sce()->startSoftEvent(SOFT_EVENT_PLAY);
         bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SAIL);
@@ -1582,7 +1582,7 @@ void cR501::EventTask(cR501 *room) {
         Event.playStart(90);
         while (Event.isPlay()) {
             if (isEventRunning()) {
-                room->moveScrollEvent();
+                pRoom->moveScrollEvent();
             }
             Sce()->sleep(1);
         }
@@ -1618,14 +1618,14 @@ void cR501::MakeBoss2() {
     displayScrollLayer(LAYER_ENEMY_SHIP, false);
 }
 
-void cR501::EmControlTask(cR501 *room) {
+void cR501::EmControlTask(cR501 *pRoom) {
     /* the enemies that come one group after the other; the better the hits, the later it begins */
     static const int EmNo[] = {1, 2, 0, NO_GROUP_END, 4, 5, 3, NO_GROUP_END, 7, 8, 6, NO_GROUP_END,
                                10, 11, 9, NO_GROUP_END, 13, 14, 12, NO_GROUP_END, NO_END};
 
     while (1) {
-        if (room->m_pShip && room->m_IsCannonEnd == 1) {
-            EnemyShip::Ship &ship = room->m_pShip->m_Ship;
+        if (pRoom->m_pShip && pRoom->m_IsCannonEnd == 1) {
+            EnemyShip::Ship &ship = pRoom->m_pShip->m_Ship;
             if (ship.m_IsLeaving) {
                 break;
             }
@@ -1635,14 +1635,14 @@ void cR501::EmControlTask(cR501 *room) {
         }
         Sce()->sleep(1);
     }
-    room->m_IsVillager = 0;
-    if (!room->m_pShip->m_Ship.m_IsLost) {
+    pRoom->m_IsVillager = 0;
+    if (!pRoom->m_pShip->m_Ship.m_IsLost) {
         Snd.SetBgmState(BGM_STATE_2);
         Sce()->startSoftEvent(SOFT_EVENT_0);
         Sce()->setCam("A01");
-        if (room->m_pShip) {
-            SetEffectParts(eEffDataType_Room, eEffId_1, room->m_pShip->m_pParts[0], -2, -room->m_pShip->m_Ship.m_Start.x,
-                           -room->m_pShip->m_Ship.m_Start.y, -room->m_pShip->m_Ship.m_Start.z, 1.0f, -1);
+        if (pRoom->m_pShip) {
+            SetEffectParts(eEffDataType_Room, eEffId_1, pRoom->m_pShip->m_pParts[0], -2, -pRoom->m_pShip->m_Ship.m_Start.x,
+                           -pRoom->m_pShip->m_Ship.m_Start.y, -pRoom->m_pShip->m_Ship.m_Start.z, 1.0f, -1);
         }
         Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
         Sce()->sleep(30);
@@ -1651,7 +1651,7 @@ void cR501::EmControlTask(cR501 *room) {
         int no = 0;
         int group = 0;
         int rest = 0;
-        int damage = room->m_pShip->m_Ship.m_Damage;
+        int damage = pRoom->m_pShip->m_Ship.m_Damage;
         if (damage >= 15) {
             group = 5;
             rest = damage - 15;
@@ -1678,7 +1678,7 @@ void cR501::EmControlTask(cR501 *room) {
             no++;
         }
         no += rest;
-        room->m_pShip->arrive();
+        pRoom->m_pShip->arrive();
         Sce()->startSoftEvent(SOFT_EVENT_0);
         cVec pos[3];
         for (int i = 0; !isSame(EmNo[no + i], NO_GROUP_END); i++) {
@@ -1687,7 +1687,7 @@ void cR501::EmControlTask(cR501 *room) {
             pos[i] = em.getPos();
         }
         Sce()->setCam("A02");
-        if (room->m_pShip) {
+        if (pRoom->m_pShip) {
             KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
         }
         while (!Sce()->isCamEnd()) {
@@ -1695,7 +1695,7 @@ void cR501::EmControlTask(cR501 *room) {
                 cEmWrap wrap(EmNo[no + i]);
                 cEmBase *em = g_EmManage.GetEm(wrap.m_No);
                 cVec place(pos[i]);
-                place.z += room->m_pShip->m_Ship.m_Pos.z;
+                place.z += pRoom->m_pShip->m_Ship.m_Pos.z;
                 if (em) {
                     *em->m_pPos = place;
                 }
@@ -1708,8 +1708,8 @@ void cR501::EmControlTask(cR501 *room) {
             g_EmSet.setEm(em.m_No);
             em.release();
         }
-        if (room->m_pShip) {
-            room->m_pShip->stop();
+        if (pRoom->m_pShip) {
+            pRoom->m_pShip->stop();
         }
         while (EmNo[no] != NO_END) {
             Sce()->waitEventStartOk();
@@ -1742,7 +1742,7 @@ void cR501::EmControlTask(cR501 *room) {
     } else {
         CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_R501_NO_NPC;
     }
-    room->m_State = STATE_JUMP;
+    pRoom->m_State = STATE_JUMP;
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BOSS;
     SaveManager()->setCheckPoint(true, &BossRoomPos, &BossRoomAng);
     Sce()->exit();
@@ -1785,8 +1785,8 @@ int cR501::NumberEm() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_EMA0, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM) && pEm->checkDeadFlag() != true) {
             num++;
         }
     }
@@ -1797,15 +1797,15 @@ int cR501::NumberNpc() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
-        cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && isIdInRange(em->m_Id, OBJ_ID_EMA0, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+        cEmBase *pEm = p->m_pEm;
+        if (pEm && isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM) && isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM) && pEm->checkDeadFlag() != true) {
             num++;
         }
     }
     return num;
 }
 
-void cR501::VillagerTask(cR501 *room) {
+void cR501::VillagerTask(cR501 *pRoom) {
     cEmWrap em(15);
     cSceAtUnit unit;
     {
@@ -1815,7 +1815,7 @@ void cR501::VillagerTask(cR501 *room) {
     }
     unit.m_Mess.m_MessNo = MESS_MEDICINE;
     g_SceAt.addUnitData(&unit, SCE_PRIORITY_1, 0, -1);
-    while (!em.isDead() && room->m_IsVillager) {
+    while (!em.isDead() && pRoom->m_IsVillager) {
         cVec pos(em.getPos());
         unit.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         Sce()->sleep(1);

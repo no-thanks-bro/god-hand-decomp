@@ -420,12 +420,12 @@ void CasinoWork::SetWarmUpRoom(int vital, f32 heatGage, s16 levelPoint, u16 godI
 }
 
 void CasinoWork::ResetWarmUpRoom() {
-    cPlBase *pl = Getplayer();
+    cPlBase *pPl = Getplayer();
     int vital = m_Vital;
-    if (vital >= pl->m_HpMax) {
-        pl->m_Hp = pl->m_HpMax;
+    if (vital >= pPl->m_HpMax) {
+        pPl->m_Hp = pPl->m_HpMax;
     } else {
-        pl->m_Hp = vital;
+        pPl->m_Hp = vital;
     }
     CoreSave.setVital(m_Vital);
     g_HeatSys.SetHeatGage(m_HeatGage);

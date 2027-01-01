@@ -406,9 +406,9 @@ void cMcSys::ReleseIdData() {
     if (m_pIdData) {
         m_Id.release();
         IDManager->releaseIDData(ID_DATA_SAVE);
-        cHeap *heap = &SubScrHeap;
+        cHeap *pHeap = &SubScrHeap;
         if (m_pIdData) {
-            heap->free(m_pIdData);
+            pHeap->free(m_pIdData);
         }
         m_pIdData = 0;
         m_Flag &= ~FLAG_DISP;

@@ -89,9 +89,9 @@ void objScroll::Move() {
         m_Alpha = 0xFF;
         setMeshRefTag(PRG_CENTI);
         u16 dist = Sys.m_ScrNearDist;
-        cPlBase *player = Getplayer();
+        cPlBase *pPlayer = Getplayer();
         if (!bitCkTop(m_ScrollFlag, FLAG_FAR)) {
-            if (isNearBox(m_Box, m_Mtx, CamWork()->m_Pos, dist, dist, dist) || isNearBox(m_Box, m_Mtx, *player->m_pPos, dist, dist, dist)) {
+            if (isNearBox(m_Box, m_Mtx, CamWork()->m_Pos, dist, dist, dist) || isNearBox(m_Box, m_Mtx, *pPlayer->m_pPos, dist, dist, dist)) {
                 setMeshRefTag(PRG_CLIP_CENTI);
             }
         }
@@ -123,11 +123,11 @@ void objScroll::Move() {
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_ENV_MAP)) {
         f32 rotX;
         f32 rotY;
-        MESH *mesh = getMeshPtr(0);
+        MESH *pMesh = getMeshPtr(0);
         Turn_dest_Y(CamWork()->m_Pos, CamWork()->m_Rot.x, CamWork()->m_Rot.y, *m_pPos, PI, PI, &rotX, &rotY);
-        mesh->m_ScrollV = -rotY / PI;
-        mesh->m_ScrollU = rotX / PI;
-        mesh->m_ScrollV += ((u32)Sys.m_FrameNo & 0xFF) / 256.0f;
+        pMesh->m_ScrollV = -rotY / PI;
+        pMesh->m_ScrollU = rotX / PI;
+        pMesh->m_ScrollV += ((u32)Sys.m_FrameNo & 0xFF) / 256.0f;
     }
     if (bitCkTop(m_ScrollFlag, FLAG_ROT)) {
         m_Rot += m_RotSpeed * speed;
@@ -159,9 +159,9 @@ void objScroll::Move() {
     }
     m_PrgNo = PRG_CENTI;
     u16 dist = Sys.m_ScrNearDist;
-    cPlBase *player = Getplayer();
+    cPlBase *pPlayer = Getplayer();
     if (!bitCkTop(m_ScrollFlag, FLAG_FAR)) {
-        if (isNearBox(m_Box, m_Mtx, CamWork()->m_Pos, dist, dist, dist) || isNearBox(m_Box, m_Mtx, *player->m_pPos, dist, dist, dist)) {
+        if (isNearBox(m_Box, m_Mtx, CamWork()->m_Pos, dist, dist, dist) || isNearBox(m_Box, m_Mtx, *pPlayer->m_pPos, dist, dist, dist)) {
             m_PrgNo = PRG_CLIP_CENTI;
         }
     }
@@ -172,20 +172,20 @@ void objScroll::Move() {
         cMatrix mtx;
         cMatrix rot;
         cMatrix trans;
-        MESH *mesh = getMeshPtr(0);
-        mesh->m_Flag |= MESH::NO_TEX_SCROLL;
+        MESH *pMesh = getMeshPtr(0);
+        pMesh->m_Flag |= MESH::NO_TEX_SCROLL;
         MtxInitTrans2D(mtx, -0.5f, 0.5f);
-        MtxInitRot2D(rot, mesh->m_ScrollU);
-        mesh->m_ScrollU = Adjust_theta(mesh->m_ScrollU);
+        MtxInitRot2D(rot, pMesh->m_ScrollU);
+        pMesh->m_ScrollU = Adjust_theta(pMesh->m_ScrollU);
         MtxInitTrans2D(trans, 0.5f, -0.5f);
         MtxMultiply(trans, trans, rot);
         MtxMultiply(mtx, trans, mtx);
-        mesh->setTexMtx(mtx);
+        pMesh->setTexMtx(mtx);
         m_PrgNo = PRG_CLIP_CENTI_TEX_MTX;
     }
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_EFFECT) && Sys.m_pEnv) {
-        MESH *mesh = getMeshPtr(0);
-        mesh->m_ScrollU = (int)(speed * (u32)Sys.m_FrameNo) & 0xFF;
+        MESH *pMesh = getMeshPtr(0);
+        pMesh->m_ScrollU = (int)(speed * (u32)Sys.m_FrameNo) & 0xFF;
         m_PrgNo = PRG_CLIP_CENTI_ENV_MAP;
         m_OtOffset = -10;
     }
@@ -289,24 +289,24 @@ void objScroll::scrollTexture() {
         if (!bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_ROT_TEX)) {
             int num = getMeshNum();
             for (int i = 0; i < num; i++) {
-                MESH *mesh = getMeshPtr(i);
+                MESH *pMesh = getMeshPtr(i);
                 if (!bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_SWING_U)) {
-                    stepScroll(mesh->m_ScrollU, m_ScrollU, speed);
+                    stepScroll(pMesh->m_ScrollU, m_ScrollU, speed);
                 } else {
-                    mesh->m_ScrollU = swingScroll((u32)Sys.m_FrameNo % 3600, m_ScrollU * speed);
+                    pMesh->m_ScrollU = swingScroll((u32)Sys.m_FrameNo % 3600, m_ScrollU * speed);
                 }
                 if (!bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_SWING_V)) {
-                    stepScroll(mesh->m_ScrollV, m_ScrollV, speed);
+                    stepScroll(pMesh->m_ScrollV, m_ScrollV, speed);
                 } else {
-                    mesh->m_ScrollV = swingScroll((u32)(Sys.m_FrameNo + 180) % 3600, m_ScrollV * speed);
+                    pMesh->m_ScrollV = swingScroll((u32)(Sys.m_FrameNo + 180) % 3600, m_ScrollV * speed);
                 }
             }
         } else {
             int num = getMeshNum();
             for (int i = 0; i < num; i++) {
-                MESH *mesh = getMeshPtr(i);
-                mesh->m_ScrollU += m_ScrollU * speed;
-                mesh->m_ScrollV += m_ScrollV * speed;
+                MESH *pMesh = getMeshPtr(i);
+                pMesh->m_ScrollU += m_ScrollU * speed;
+                pMesh->m_ScrollV += m_ScrollV * speed;
             }
         }
     }
@@ -323,9 +323,9 @@ void objScroll::setMeshRefTag(int no) {
 void objScroll::Set_test(u64 test) {
     int num = getMeshNum();
     for (int i = 0; i < num; i++) {
-        MESH *mesh = getMeshPtr(i);
-        setMeshTestReg(mesh, test, 0);
-        setMeshTestReg(mesh, test, 1);
+        MESH *pMesh = getMeshPtr(i);
+        setMeshTestReg(pMesh, test, 0);
+        setMeshTestReg(pMesh, test, 1);
     }
 }
 

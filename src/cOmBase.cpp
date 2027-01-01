@@ -69,13 +69,13 @@ int cOmBase::Initialize() {
     return 1;
 }
 
-int cOmBase::setOmData(const OM_SET_DATA *data) {
-    m_pOmData = data;
-    if (data->m_DropItem) {
-        if (data->m_DropItem < 0x200) {
-            m_DropItem = data->m_DropItem + 0x300;
+int cOmBase::setOmData(const OM_SET_DATA *pData) {
+    m_pOmData = pData;
+    if (pData->m_DropItem) {
+        if (pData->m_DropItem < 0x200) {
+            m_DropItem = pData->m_DropItem + 0x300;
         } else {
-            m_DropItem = data->m_DropItem + 0x700;
+            m_DropItem = pData->m_DropItem + 0x700;
         }
     }
     Initialize();
@@ -89,58 +89,58 @@ void cOmBase::Move() {
 }
 
 void cOmBase::setMeshColorFromLayer(u32 layer, f32 r, f32 g, f32 b) {
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (mesh->m_Layer == layer) {
-            mesh->m_Color.set(r, g, b);
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        if (pMesh->m_Layer == layer) {
+            pMesh->m_Color.set(r, g, b);
         }
     }
 }
 
 void cOmBase::setMeshAlphaFromLayer(u32 layer, f32 alpha) {
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (mesh->m_Layer == layer) {
-            mesh->m_Color.a = alpha;
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        if (pMesh->m_Layer == layer) {
+            pMesh->m_Color.a = alpha;
         }
     }
 }
 
 void cOmBase::setMeshDispFromLayer(u32 layer, bool disp) {
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (mesh->m_Layer == layer) {
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        if (pMesh->m_Layer == layer) {
             if (disp == true) {
-                mesh->m_Flag &= ~MESH::NO_DISP;
+                pMesh->m_Flag &= ~MESH::NO_DISP;
             } else {
-                mesh->m_Flag |= MESH::NO_DISP;
+                pMesh->m_Flag |= MESH::NO_DISP;
             }
         }
     }
 }
 
 void cOmBase::setMeshTransFromLayer(u32 layer, bool trans) {
-    for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (mesh->m_Layer == layer) {
+    for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
+        if (pMesh->m_Layer == layer) {
             if (trans == true) {
-                mesh->m_Flag &= ~MESH::NO_TRANS;
+                pMesh->m_Flag &= ~MESH::NO_TRANS;
             } else {
-                mesh->m_Flag |= MESH::NO_TRANS;
+                pMesh->m_Flag |= MESH::NO_TRANS;
             }
         }
     }
 }
 
-int cOmBase::checkDamage(cDamageTake *take) {
+int cOmBase::checkDamage(cDamageTake *pTake) {
     if (bitTest(m_OmFlag, OM_FLAG_NO_DAMAGE) == true) {
         return 0;
     }
-    if (!take) {
+    if (!pTake) {
         return 0;
     }
-    if (bitTest(take->m_TakeFlag, 0)) {
-        setDamageFlag(take);
+    if (bitTest(pTake->m_TakeFlag, 0)) {
+        setDamageFlag(pTake);
         if (bitTest(m_OmFlag, OM_FLAG_HARD) == true && !bitTest(m_DamageFlag, 1) && !bitTest(m_DamageFlag, 0)) {
             return 0;
         }
-        int damage = take->m_Damage;
+        int damage = pTake->m_Damage;
         int hp = m_Hp;
         if (g_HeatSys.m_HeatMode) {
             damage *= 2;
@@ -148,7 +148,7 @@ int cOmBase::checkDamage(cDamageTake *take) {
         hp -= damage;
         setHp(hp);
         m_MutekiTime = 3.0f;
-        cVec dir = take->m_HitVec;
+        cVec dir = pTake->m_HitVec;
         dir = dir.normalize();
         if (damage > 60) {
             damage = 60;
@@ -159,8 +159,8 @@ int cOmBase::checkDamage(cDamageTake *take) {
     return 0;
 }
 
-void cOmBase::setDamageFlag(cDamageTake *take) {
-    s16 type = take->m_DamageNo;
+void cOmBase::setDamageFlag(cDamageTake *pTake) {
+    s16 type = pTake->m_DamageNo;
     switch (type) {
     case 0x2E:
     case 0x2F:
@@ -169,7 +169,7 @@ void cOmBase::setDamageFlag(cDamageTake *take) {
     }
     if (type != 7 && type != 8 && type != 0x15 && type != 0x13 && type != 0x18 && type != 0x1C && type != 0x21 && type != 0x22 && type != 0x29 && type != 0x2A &&
         type != 0x2B && type != 0x31) {
-        if (take->m_pHitObj && isIdInRange(take->m_pHitObj->m_Id, OBJ_ID_PL, 0x1FF) == true && take->m_Damage > 10) {
+        if (pTake->m_pHitObj && isIdInRange(pTake->m_pHitObj->m_Id, OBJ_ID_PL, 0x1FF) == true && pTake->m_Damage > 10) {
             bitOn(m_DamageFlag, 1);
         }
     }

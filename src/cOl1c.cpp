@@ -43,9 +43,9 @@ int cOl1c::Initialize() {
             int restX = x - x / STEP_X * STEP_X;
             int restY = y - y / STEP_Y * STEP_Y;
             if (restX == 0 && restY == 0) {
-                cParts *parts = getParts(ColumnParts[x / STEP_X] + y / STEP_Y - 1);
-                bitOn(parts->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
-                bitOn(parts->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+                cParts *pParts = getParts(ColumnParts[x / STEP_X] + y / STEP_Y - 1);
+                bitOn(pParts->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+                bitOn(pParts->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
             }
         }
     }
@@ -64,10 +64,10 @@ void cOl1c::R0_wait() {
     calcNullPart();
     for (int x = 0; x < GRID_X; x++) {
         if (x == x / STEP_X * STEP_X) {
-            cParts *parts = getParts(ColumnParts[x / STEP_X]);
-            parts->calcLocalMtx();
-            parts->calcWorldMtx(m_ModelFlag);
-            m_Cloth.getPoint(x, 0).m_Pos = parts->getWorldTranslation();
+            cParts *pParts = getParts(ColumnParts[x / STEP_X]);
+            pParts->calcLocalMtx();
+            pParts->calcWorldMtx(m_ModelFlag);
+            m_Cloth.getPoint(x, 0).m_Pos = pParts->getWorldTranslation();
         }
     }
     m_Cloth.move(1.0f / 30.0f);
@@ -82,24 +82,24 @@ void cOl1c::R0_wait() {
             int restX = x - x / STEP_X * STEP_X;
             int restY = y - y / STEP_Y * STEP_Y;
             if (restX == 0 && restY == 0) {
-                cParts *parts = getParts(ColumnParts[x / STEP_X] + y / STEP_Y);
+                cParts *pParts = getParts(ColumnParts[x / STEP_X] + y / STEP_Y);
                 cVec dir = m_Cloth.getPoint(x, y + STEP_Y).m_Pos - m_Cloth.getPoint(x, y).m_Pos;
                 Quaternion parentRot;
-                parentRot.SetRotationMatrix(parts->m_pParentParts->m_Mtx);
+                parentRot.SetRotationMatrix(pParts->m_pParentParts->m_Mtx);
                 Quaternion rot;
                 rot.SetVectorRotation(cVec(0.0f, -1.0f, 0.0f), dir.normalize());
                 rot = parentRot.Inverse() * rot;
-                MtxInitTransVec(parts->m_LocalMtx, *parts->m_pLocalPos);
-                MtxMulRotQuaternion(parts->m_LocalMtx, parts->m_LocalMtx, rot);
-                parts->calcWorldMtx(m_ModelFlag);
+                MtxInitTransVec(pParts->m_LocalMtx, *pParts->m_pLocalPos);
+                MtxMulRotQuaternion(pParts->m_LocalMtx, pParts->m_LocalMtx, rot);
+                pParts->calcWorldMtx(m_ModelFlag);
             }
         }
     }
     for (int x = 0; x < GRID_X; x++) {
         if (x == x / STEP_X * STEP_X) {
-            cParts *parts = getParts(ColumnParts[x / STEP_X] + (GRID_Y - 1) / STEP_Y);
-            MtxInitTransVec(parts->m_LocalMtx, *parts->m_pLocalPos);
-            parts->calcWorldMtx(m_ModelFlag);
+            cParts *pParts = getParts(ColumnParts[x / STEP_X] + (GRID_Y - 1) / STEP_Y);
+            MtxInitTransVec(pParts->m_LocalMtx, *pParts->m_pLocalPos);
+            pParts->calcWorldMtx(m_ModelFlag);
         }
     }
 }
@@ -115,10 +115,10 @@ void cOl1c::SetInitialPosition(const cVec &pos, const cVec &rot) {
     for (int y = 0; y < GRID_Y; y++) {
         for (int x = 0; x < GRID_X; x++) {
             if (x == x / STEP_X * STEP_X && y == y / STEP_Y * STEP_Y) {
-                cParts *parts = getParts(ColumnParts[x / STEP_X] + y / STEP_Y);
-                parts->calcLocalMtx();
-                parts->calcWorldMtx(m_ModelFlag);
-                m_Cloth.getPoint(x, y).m_Pos = parts->getWorldTranslation();
+                cParts *pParts = getParts(ColumnParts[x / STEP_X] + y / STEP_Y);
+                pParts->calcLocalMtx();
+                pParts->calcWorldMtx(m_ModelFlag);
+                m_Cloth.getPoint(x, y).m_Pos = pParts->getWorldTranslation();
             }
         }
     }
