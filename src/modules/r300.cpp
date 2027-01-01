@@ -249,7 +249,7 @@ static void taskMachines() {
     Sce()->sleep(1);
     while (1) {
         for (cObj **p = objArray.begin(); p != objArray.end(); p++) {
-            if (isSameId((*p)->m_Id, OBJ_ID_OMB3)) {
+            if (isSame((*p)->m_Id, OBJ_ID_OMB3)) {
                 cOmb3 *machine = (cOmb3 *)*p;
                 if (machine->m_ModelFlag & cObj::MODEL_RELEASED) {
                     if (Room()->m_pMachineA == machine) {

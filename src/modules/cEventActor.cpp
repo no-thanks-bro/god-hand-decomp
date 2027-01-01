@@ -437,7 +437,7 @@ void cEventActor::suspendUnneededObj() {
         }
         if (id == OBJ_ID_OM76) {
             (*p)->m_ModelFlag |= cObj::MODEL_SUSPEND;
-        } else if (!isIdFrom(id, OBJ_ID_OM) || id >= OBJ_ID_EF) {
+        } else if (!isFrom(id, OBJ_ID_OM) || id >= OBJ_ID_EF) {
             (*p)->m_ModelFlag |= cObj::MODEL_SUSPEND;
         }
     }
@@ -455,7 +455,7 @@ void cEventActor::unsuspendAllObj() {
         }
         if (id == OBJ_ID_OM76) {
             (*p)->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
-        } else if (!isIdFrom(id, OBJ_ID_OM) || id >= OBJ_ID_EF) {
+        } else if (!isFrom(id, OBJ_ID_OM) || id >= OBJ_ID_EF) {
             (*p)->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
         }
     }

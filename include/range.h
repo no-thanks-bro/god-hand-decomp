@@ -2,11 +2,12 @@
 #ifndef RANGE_H
 #define RANGE_H
 
-/* GUESS: the name */
-/* min is in the range, max is not */
+/* GUESS: the names of the next three. min is in the range, max is not */
+inline bool isFrom(const int &no, const int &min) { return no >= min; }
 inline bool isInRange(const int &no, const int &min, const int &max) { return no >= min && no < max; }
+/* one side by reference: the game has it in a register and not in the instruction that compares */
+inline bool isSame(int a, const int &b) { return a == b; }
 
-/* GUESS: the name */
 /* GUESS: the names of the next four */
 inline f32 minF(const f32 &a, const f32 &b) { return b < a ? b : a; }
 inline f32 maxF(const f32 &a, const f32 &b) { return a < b ? b : a; }

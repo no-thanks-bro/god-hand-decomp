@@ -28,7 +28,7 @@
 #define ABS(x) ((x) > 0.0f ? (x) : -(x))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 /* GUESS: the names of the inline functions of this file */
-static inline bool isIdIn(int id, int min, int max) { return isIdFrom(id, min) && id < max; }
+static inline bool isIdIn(int id, int min, int max) { return isFrom(id, min) && id < max; }
 
 static inline f32 absV(const f32 &x) {
     if (x < 0.0f) {

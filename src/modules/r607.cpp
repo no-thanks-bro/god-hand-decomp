@@ -500,7 +500,7 @@ static int getEmNum() {
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
         cEmBase *em = p->m_pEm;
         if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) &&
-            isSameId(em->m_EmKind, OBJ_ID_EM01)) {
+            isSame(em->m_EmKind, OBJ_ID_EM01)) {
             num++;
         }
     }

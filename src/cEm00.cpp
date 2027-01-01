@@ -53826,15 +53826,12 @@ void cEm00::moveEm51Texture() {
     }
 }
 
-/* FAKE: a function for one comparison, with a reference; written out, the code of the game is not the same */
-inline bool isNoHand(const int &hand) { return hand >= 2; }
-
 void cEm00::createBomb(int hand) {
     cVec pos;
     cVec rot;
     int parts;
 
-    if (isNoHand(hand)) {
+    if (isFrom(hand, 2)) {
         return;
     }
     if (m_pBomb[hand]) {

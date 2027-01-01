@@ -11294,8 +11294,6 @@ bool pl00::isDownEm(cGameObj *obj) {
     return false;
 }
 
-/* FAKE: a function for one comparison, with a reference; written out, the code of the game is not the same */
-inline bool isCommand(const int &no, int command) { return no == command; }
 inline int &langR() { return Sys.m_Language; }
 
 cActionButtonUnit *pl00::moveGodReel() {
@@ -11316,7 +11314,7 @@ cActionButtonUnit *pl00::moveGodReel() {
         if (langR() != 0 && no == COMMAND_DEAD_PAN) {
             continue;
         }
-        if (isCommand(no, COMMAND_DEAD_PAN) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
+        if (isSame(COMMAND_DEAD_PAN, no) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
             flagTest(Sys.m_Flag58c, cSys::FLAG58C_ALL_GOD_REEL)) {
             list1[num1].m_Skill = skill;
             num1++;
@@ -11334,7 +11332,7 @@ cActionButtonUnit *pl00::moveGodReel() {
         if (langR() != 0 && no == COMMAND_DEAD_PAN) {
             continue;
         }
-        if (isCommand(no, COMMAND_DEAD_PAN) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
+        if (isSame(COMMAND_DEAD_PAN, no) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
             flagTest(Sys.m_Flag58c, cSys::FLAG58C_ALL_GOD_REEL)) {
             list2[num2].m_Skill = skill;
             num2++;
@@ -11363,7 +11361,7 @@ cActionButtonUnit *pl00::moveGodReel() {
         default:
             break;
         }
-        if (isCommand(no, COMMAND_DEAD_PAN) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
+        if (isSame(COMMAND_DEAD_PAN, no) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
             flagTest(Sys.m_Flag58c, cSys::FLAG58C_ALL_GOD_REEL)) {
             list3[num3].m_Skill = skill;
             num3++;

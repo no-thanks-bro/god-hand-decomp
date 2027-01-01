@@ -1618,9 +1618,6 @@ void cR501::MakeBoss2() {
     displayScrollLayer(LAYER_ENEMY_SHIP, false);
 }
 
-/* GUESS: the name */
-inline bool isNotSame(const int &a, const int &b) { return a != b; }
-
 void cR501::EmControlTask(cR501 *room) {
     /* the enemies that come one group after the other; the better the hits, the later it begins */
     static const int EmNo[] = {1, 2, 0, NO_GROUP_END, 4, 5, 3, NO_GROUP_END, 7, 8, 6, NO_GROUP_END,
@@ -1675,7 +1672,7 @@ void cR501::EmControlTask(cR501 *room) {
             rest = damage;
         }
         for (int i = 0; i < group; i++) {
-            while (isNotSame(EmNo[no], NO_GROUP_END)) {
+            while (!isSame(EmNo[no], NO_GROUP_END)) {
                 no++;
             }
             no++;
@@ -1684,7 +1681,7 @@ void cR501::EmControlTask(cR501 *room) {
         room->m_pShip->arrive();
         Sce()->startSoftEvent(SOFT_EVENT_0);
         cVec pos[3];
-        for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {
+        for (int i = 0; !isSame(EmNo[no + i], NO_GROUP_END); i++) {
             cEmWrap em(EmNo[no + i]);
             g_EmSet.setEm(em.m_No);
             pos[i] = em.getPos();
@@ -1694,7 +1691,7 @@ void cR501::EmControlTask(cR501 *room) {
             KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
         }
         while (!Sce()->isCamEnd()) {
-            for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {
+            for (int i = 0; !isSame(EmNo[no + i], NO_GROUP_END); i++) {
                 cEmWrap wrap(EmNo[no + i]);
                 cEmBase *em = g_EmManage.GetEm(wrap.m_No);
                 cVec place(pos[i]);
@@ -1706,7 +1703,7 @@ void cR501::EmControlTask(cR501 *room) {
             Sce()->sleep(1);
         }
         Sce()->endSoftEvent();
-        for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {
+        for (int i = 0; !isSame(EmNo[no + i], NO_GROUP_END); i++) {
             cEmWrap em(EmNo[no + i]);
             g_EmSet.setEm(em.m_No);
             em.release();
@@ -1718,7 +1715,7 @@ void cR501::EmControlTask(cR501 *room) {
             Sce()->waitEventStartOk();
             g_CollScr.SetCollEnable("EmShWAL2", false);
             Sce()->startSoftEvent(SOFT_EVENT_0);
-            for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {
+            for (int i = 0; !isSame(EmNo[no + i], NO_GROUP_END); i++) {
                 cEmWrap em(EmNo[no + i]);
                 g_EmSet.setEm(em.m_No);
                 em.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
@@ -1726,7 +1723,7 @@ void cR501::EmControlTask(cR501 *room) {
             Sce()->setCam("A00");
             Sce()->waitCam();
             Sce()->endSoftEvent();
-            for (; isNotSame(EmNo[no], NO_GROUP_END); no++) {
+            for (; !isSame(EmNo[no], NO_GROUP_END); no++) {
                 cEmWrap em(EmNo[no]);
                 em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
             }
