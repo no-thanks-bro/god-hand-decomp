@@ -13,34 +13,20 @@
 class cCamera;
 class objScroll;
 
-class Slot2 : public SlotParts {
+class Slot2 : public SlotMachine {
 public:
     enum {
-        REEL_NUM = 3,
-        PAYOUT_NUM = 14,
         LAYER_NUM = 12,
-        BET_MAX = 3,  /* one coin: the line in the middle, two: the three rows, three: all lines */
-        LINE_NUM = 5, /* the middle row, the upper one, the lower one, the two diagonals */
         HIT_NUM = 9   /* two more than there are pictures: the last two are those of PATT_777 again */
     };
 
-    /* m_Step */
+    /* m_Line. The rows have the names of SlotReelBase, a diagonal that of its left and its right end */
     enum {
-        STEP_BET,
-        STEP_START,
-        STEP_ROT, /* the reels turn and stop one after the other */
-        STEP_PRIZE,
-        STEP_END,
-        STEP_NUM
-    };
-
-    /* m_SubStep of STEP_BET */
-    enum {
-        BET_INIT,
-        BET_WAIT,
-        BET_HELP_OPEN,
-        BET_HELP,
-        BET_HELP_CLOSE
+        LINE_NOW,
+        LINE_NEXT,
+        LINE_LAST,
+        LINE_NEXT_LAST,
+        LINE_LAST_NEXT
     };
 
     /* m_SubStep of STEP_ROT */
@@ -69,38 +55,17 @@ public:
         FLAG_END = 0
     };
 
-    /* m_Payout: the price of a coin, what the pictures bring, how seldom they are drawn */
-    enum {
-        PAYOUT_PRICE = 0,
-        PAYOUT_777 = 1,
-        PAYOUT_BAR = 2,
-        PAYOUT_BELZE = 3,
-        PAYOUT_SHANNON = 4,
-        PAYOUT_ELVIS = 5,
-        PAYOUT_ZAKO = 6,
-        PAYOUT_RATE_777 = 7,
-        PAYOUT_RATE_TREASURE = 8,
-        PAYOUT_RATE_BAR = 9,
-        PAYOUT_RATE_OTHER = 10
-    };
-
     /* m_Layer. GUESS: what the pieces show, from when they are switched on */
     enum {
         LAYER_ON = 0, /* also the three behind LAYER_OFF */
         LAYER_OFF = 1,
-        LAYER_LINE = 5, /* the middle row, the upper one, a diagonal, the lower row, the other diagonal */
+        LAYER_LINE_NOW = 5,
+        LAYER_LINE_NEXT = 6,
+        LAYER_LINE_NEXT_LAST = 7,
+        LAYER_LINE_LAST = 8,
+        LAYER_LINE_LAST_NEXT = 9,
         LAYER_PRIZE = 10,
         LAYER_777 = 11
-    };
-
-    /* the lights that blink: a counter with these bits */
-    enum {
-        BLINK_MOVE = 0x8000,
-        BLINK_DISP = 0x4000,
-        BLINK_COUNT = 0x3FFF,
-        BLINK_NO_SHIFT = 11, /* that of the lines: the number of the line */
-        BLINK_NO = 7,
-        BLINK_NO_COUNT = 0x3FF
     };
 
     Slot2();

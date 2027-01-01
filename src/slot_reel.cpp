@@ -25,11 +25,11 @@ void SlotReel1::move() {
         m_Flag = 0;
         setSpeed(0.0f);
         m_StopAngle = 0.0f;
-        for (int i = 0; i < LINE_NUM; i++) {
+        for (int i = 0; i < ROW_NUM; i++) {
             m_StopPatt[i] = PATT_ANY;
-            m_NgPatt[0][i] = PATT_ANY;
-            m_NgPatt[1][i] = PATT_ANY;
-            m_NgPatt[2][i] = PATT_ANY;
+            m_NgPatt[ROW_NEXT][i] = PATT_ANY;
+            m_NgPatt[ROW_NOW][i] = PATT_ANY;
+            m_NgPatt[ROW_LAST][i] = PATT_ANY;
             m_ResultPatt[i] = PATT_ANY;
         }
         m_Timer = 30;
@@ -54,7 +54,7 @@ void SlotReel1::move() {
         if (no >= PATT_MAX) {
             no -= PATT_MAX;
         }
-        if (isStopPatt(1)) {
+        if (isStopPatt(ROW_NOW)) {
             bool isFound = false;
             int n = no;
             for (int i = 0; i <= m_SlipNum; i++) {
@@ -62,7 +62,7 @@ void SlotReel1::move() {
                 while (next >= PATT_MAX) {
                     next -= PATT_MAX;
                 }
-                if (m_Patt[next] == m_StopPatt[1]) {
+                if (m_Patt[next] == m_StopPatt[ROW_NOW]) {
                     n = next;
                     m_StopAngle = n * (360.0f / PATT_MAX);
                     isFound = true;
@@ -73,7 +73,7 @@ void SlotReel1::move() {
                 m_StopAngle = no * (360.0f / PATT_MAX);
             }
             setResult(n);
-        } else if (isStopPatt(2)) {
+        } else if (isStopPatt(ROW_LAST)) {
             bool isFound = false;
             int n = no;
             for (int i = 0; i <= m_SlipNum; i++) {
@@ -83,7 +83,7 @@ void SlotReel1::move() {
                 } else if (last >= PATT_MAX) {
                     last -= PATT_MAX;
                 }
-                if (m_Patt[last] == m_StopPatt[2]) {
+                if (m_Patt[last] == m_StopPatt[ROW_LAST]) {
                     m_StopAngle = n * (360.0f / PATT_MAX);
                     isFound = true;
                     break;
@@ -99,11 +99,11 @@ void SlotReel1::move() {
             } else {
                 setResult(n);
             }
-        } else if (isStopPatt(0)) {
+        } else if (isStopPatt(ROW_NEXT)) {
             bool isFound = false;
             int n = no;
             for (int i = 0; i <= m_SlipNum; i++) {
-                if (m_Patt[addNo(n, 1)] == m_StopPatt[0]) {
+                if (m_Patt[addNo(n, 1)] == m_StopPatt[ROW_NEXT]) {
                     m_StopAngle = n * (360.0f / PATT_MAX);
                     isFound = true;
                     break;
@@ -127,8 +127,8 @@ void SlotReel1::move() {
                 if (line >= PATT_MAX) {
                     line -= PATT_MAX;
                 }
-                for (int i = 0; i < LINE_NUM; i++) {
-                    if (m_Patt[line] == m_NgPatt[0][i]) {
+                for (int i = 0; i < ROW_NUM; i++) {
+                    if (m_Patt[line] == m_NgPatt[ROW_NEXT][i]) {
                         isNg = true;
                         break;
                     }
@@ -140,8 +140,8 @@ void SlotReel1::move() {
                     }
                     continue;
                 }
-                for (int i = 0; i < LINE_NUM; i++) {
-                    if (m_Patt[n] == m_NgPatt[1][i]) {
+                for (int i = 0; i < ROW_NUM; i++) {
+                    if (m_Patt[n] == m_NgPatt[ROW_NOW][i]) {
                         isNg = true;
                         break;
                     }
@@ -157,8 +157,8 @@ void SlotReel1::move() {
                 if (line < 0) {
                     line += PATT_MAX;
                 }
-                for (int i = 0; i < LINE_NUM; i++) {
-                    if (m_Patt[line] == m_NgPatt[2][i]) {
+                for (int i = 0; i < ROW_NUM; i++) {
+                    if (m_Patt[line] == m_NgPatt[ROW_LAST][i]) {
                         isNg = true;
                         break;
                     }
@@ -182,8 +182,8 @@ void SlotReel1::move() {
                 if (line >= PATT_MAX) {
                     line -= PATT_MAX;
                 }
-                for (int i = 0; i < LINE_NUM; i++) {
-                    if (m_Patt[line] == m_NgPatt[0][i]) {
+                for (int i = 0; i < ROW_NUM; i++) {
+                    if (m_Patt[line] == m_NgPatt[ROW_NEXT][i]) {
                         isNg = true;
                         break;
                     }
@@ -195,8 +195,8 @@ void SlotReel1::move() {
                     }
                     continue;
                 }
-                for (int i = 0; i < LINE_NUM; i++) {
-                    if (m_Patt[n] == m_NgPatt[1][i]) {
+                for (int i = 0; i < ROW_NUM; i++) {
+                    if (m_Patt[n] == m_NgPatt[ROW_NOW][i]) {
                         isNg = true;
                         break;
                     }
@@ -212,8 +212,8 @@ void SlotReel1::move() {
                 if (line < 0) {
                     line += PATT_MAX;
                 }
-                for (int i = 0; i < LINE_NUM; i++) {
-                    if (m_Patt[line] == m_NgPatt[2][i]) {
+                for (int i = 0; i < ROW_NUM; i++) {
+                    if (m_Patt[line] == m_NgPatt[ROW_LAST][i]) {
                         isNg = true;
                         break;
                     }
@@ -269,13 +269,13 @@ void SlotReel2::move() {
         m_Flag = 0;
         setSpeed(0.0f);
         m_StopPatt = PATT_ANY;
-        m_StopLine = 0;
+        m_StopRow = 0;
         m_NgPatt[0] = PATT_ANY;
         m_NgPatt[1] = PATT_ANY;
         m_NgPatt[2] = PATT_ANY;
-        m_ResultPatt[0] = PATT_ANY;
-        m_ResultPatt[1] = PATT_ANY;
-        m_ResultPatt[2] = PATT_ANY;
+        m_ResultPatt[ROW_NEXT] = PATT_ANY;
+        m_ResultPatt[ROW_NOW] = PATT_ANY;
+        m_ResultPatt[ROW_LAST] = PATT_ANY;
         bitOn(m_Flag, FLAG_READY);
         m_Timer = 30;
         setStep(STEP_WAIT);
@@ -296,8 +296,8 @@ void SlotReel2::move() {
         bitOff(m_Flag, FLAG_ROT);
         int no = addNo((int)(getAngle() / (360.0f / PATT_MAX)), 1);
         if (m_StopPatt != PATT_ANY) {
-            switch (m_StopLine) {
-            case 0:
+            switch (m_StopRow) {
+            case ROW_NEXT:
                 while (m_Patt[addNo(no, 1)] != m_StopPatt) {
                     no++;
                     if (no >= PATT_MAX) {
@@ -305,7 +305,7 @@ void SlotReel2::move() {
                     }
                 }
                 break;
-            case 1:
+            case ROW_NOW:
                 while (!isStopPatt(no)) {
                     no++;
                     if (no >= PATT_MAX) {
@@ -313,7 +313,7 @@ void SlotReel2::move() {
                     }
                 }
                 break;
-            case 2:
+            case ROW_LAST:
                 while (m_Patt[subNo(no, 1)] != m_StopPatt) {
                     no++;
                     if (no >= PATT_MAX) {
@@ -332,9 +332,9 @@ void SlotReel2::move() {
             }
             m_StopAngle = no * (360.0f / PATT_MAX);
         }
-        m_ResultPatt[0] = m_Patt[addNo(no, 1)];
-        m_ResultPatt[1] = m_Patt[no];
-        m_ResultPatt[2] = m_Patt[subNo(no, 1)];
+        m_ResultPatt[ROW_NEXT] = m_Patt[addNo(no, 1)];
+        m_ResultPatt[ROW_NOW] = m_Patt[no];
+        m_ResultPatt[ROW_LAST] = m_Patt[subNo(no, 1)];
     }
     case STEP_STOP_WAIT:
         if (getAngleTo(m_StopAngle) <= m_Speed * (180.0f / PI)) {

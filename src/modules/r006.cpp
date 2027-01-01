@@ -108,20 +108,20 @@ static void initSlot1() {
     slot->m_pZfiverL = zfiverL;
     slot->m_pWfiver = wfiver;
     slot->m_pWfiverL = wfiverL;
-    Room()->m_Slot1.m_Payout[0] = 300;
-    Room()->m_Slot1.m_Payout[1] = 50000;
-    Room()->m_Slot1.m_Payout[2] = 10000;
-    Room()->m_Slot1.m_Payout[3] = 3000;
-    Room()->m_Slot1.m_Payout[4] = 3000;
-    Room()->m_Slot1.m_Payout[5] = 3000;
-    Room()->m_Slot1.m_Payout[6] = 3000;
-    Room()->m_Slot1.m_Payout[7] = 370;
-    Room()->m_Slot1.m_Payout[8] = 120;
-    Room()->m_Slot1.m_Payout[9] = 200;
-    Room()->m_Slot1.m_Payout[10] = 8;
-    Room()->m_Slot1.m_Payout[11] = 8;
-    Room()->m_Slot1.m_Payout[12] = 8;
-    Room()->m_Slot1.m_Payout[13] = 8;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_PRICE] = 300;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_777] = 50000;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_BAR] = 10000;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_BELZE] = 3000;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_SHANNON] = 3000;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_ELVIS] = 3000;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_ZAKO] = 3000;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_RATE_777] = 370;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_RATE_TREASURE] = 120;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_RATE_BAR] = 200;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_RATE_OTHER] = 8;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 1] = 8;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 2] = 8;
+    Room()->m_Slot1.m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 3] = 8;
 }
 
 static void initSlot2() {
@@ -148,20 +148,20 @@ static void initSlot2() {
     objScroll *reelR = (objScroll *)scrArray.SearchScroll("drum2_r");
     objScroll *stick = (objScroll *)scrArray.SearchScroll("stick2");
     Room()->m_Slot2.Initialize(0, reelL, pattL, reelS, pattS, reelR, pattR, sizeof(pattL) / sizeof(pattL[0]), stick);
-    Room()->m_Slot2.m_Payout[0] = 300;
-    Room()->m_Slot2.m_Payout[1] = 30000;
-    Room()->m_Slot2.m_Payout[2] = 15000;
-    Room()->m_Slot2.m_Payout[3] = 2100;
-    Room()->m_Slot2.m_Payout[4] = 2100;
-    Room()->m_Slot2.m_Payout[5] = 2100;
-    Room()->m_Slot2.m_Payout[6] = 2100;
-    Room()->m_Slot2.m_Payout[7] = 60;
-    Room()->m_Slot2.m_Payout[8] = 80;
-    Room()->m_Slot2.m_Payout[9] = 80;
-    Room()->m_Slot2.m_Payout[10] = 4;
-    Room()->m_Slot2.m_Payout[11] = 4;
-    Room()->m_Slot2.m_Payout[12] = 4;
-    Room()->m_Slot2.m_Payout[13] = 4;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_PRICE] = 300;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_777] = 30000;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_BAR] = 15000;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_BELZE] = 2100;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_SHANNON] = 2100;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_ELVIS] = 2100;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_ZAKO] = 2100;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_RATE_777] = 60;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_RATE_TREASURE] = 80;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_RATE_BAR] = 80;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_RATE_OTHER] = 4;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 1] = 4;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 2] = 4;
+    Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 3] = 4;
 }
 
 static void hideLayers() {

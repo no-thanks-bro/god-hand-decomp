@@ -32,9 +32,9 @@ Slot1::Slot1() : m_Flag(0) {
 void Slot1::Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pattL, objScroll *reelS, SlotReelBase::ePattId *pattS, objScroll *reelR,
                        SlotReelBase::ePattId *pattR, u16 pattNum, objScroll *stick) {
     if (reelL && reelS && reelR && pattL && pattS && pattR && stick && pattNum <= SlotReelBase::PATT_MAX) {
-        m_Reel[0].initialize(reelL, pattL, pattNum);
-        m_Reel[1].initialize(reelS, pattS, pattNum);
-        m_Reel[2].initialize(reelR, pattR, pattNum);
+        m_Reel[REEL_L].initialize(reelL, pattL, pattNum);
+        m_Reel[REEL_S].initialize(reelS, pattS, pattNum);
+        m_Reel[REEL_R].initialize(reelR, pattR, pattNum);
         m_Stick.initialize(stick);
         m_AtNo = atNo;
         setDisp(false);
@@ -42,7 +42,7 @@ void Slot1::Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pattL,
 }
 
 void Slot1::SetActBtn() {
-    g_ActBtn.set(SCE_PRIORITY_4, (eActType)21, ACT_BTN_TYPE_0, (void *)startTask, this, ACT_FUNC_CALL);
+    g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_SLOT_MACHINE, ACT_BTN_TYPE_0, (void *)startTask, this, ACT_FUNC_CALL);
 }
 
 int Slot1::startTask(Slot1 *pSlot) {
@@ -54,30 +54,30 @@ void Slot1::mainTask(Slot1 *pSlot) {
     g_Sce->startSoftEvent(SOFT_EVENT_0);
     bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_KEY);
     Snd.BattleBgmAllPause(20.0f);
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
         g_Sce->sleep(1);
     }
-    Snd.BgmEventStart((eBgmReqNo)49, 0, 0);
+    Snd.BgmEventStart((eBgmReqNo)BGM_PLAY, 0, 0);
     Sys.m_FrameRate = 1;
     pSlot->m_Flag = 0;
     pSlot->setStep(STEP_BET);
     pSlot->m_BetNum = 0;
     pSlot->m_NextPatt = SlotReelBase::PATT_ANY;
-    pSlot->setButton(0, false, false);
-    pSlot->setButton(1, false, false);
-    pSlot->setButton(2, false, false);
+    pSlot->setButton(REEL_L, false, false);
+    pSlot->setButton(REEL_S, false, false);
+    pSlot->setButton(REEL_R, false, false);
     pSlot->set777(false, false);
     pSlot->setBar(false, false);
     pSlot->setTreasure(false, false);
     pSlot->setPrize(false, false);
-    pSlot->m_Id.initialize((eIdNo)0);
+    pSlot->m_Id.initialize((eIdNo)SlotId::ID_SLOT1);
     pSlot->m_Id.setGold(CoreSave.getGold());
     pSlot->m_Id.move();
     pSlot->m_Id.trans();
     pSlot->setDisp(true);
     pSlot->setCamera(cVec(1.5f, 133.4301f, 505.6223f), cVec(1.5f, 133.4301f, 90.8088f));
-    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     while (1) {
         if (Fade.isEnd()) {
             Fade.kill();
@@ -91,8 +91,8 @@ void Slot1::mainTask(Slot1 *pSlot) {
         pSlot->move();
         g_Sce->sleep(1);
     }
-    Snd.BgmEventFade((eBgmReqNo)49, 15.0f, 0.0f, -1.0f);
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Snd.BgmEventFade((eBgmReqNo)BGM_PLAY, 15.0f, 0.0f, -1.0f);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
         pSlot->m_Id.move();
         pSlot->m_Id.trans();
@@ -104,7 +104,7 @@ void Slot1::mainTask(Slot1 *pSlot) {
     CoreSave.initAddGold();
     pSlot->setDisp(false);
     pSlot->resetCamera();
-    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     g_Sce->sleep(15);
     Fade.kill();
     g_SceAt.SetEnable(pSlot->m_AtNo);
@@ -132,9 +132,9 @@ void Slot1::move() {
     moveChance();
     moveZfiver();
     m_Stick.move();
-    m_Reel[0].move();
-    m_Reel[1].move();
-    m_Reel[2].move();
+    m_Reel[REEL_L].move();
+    m_Reel[REEL_S].move();
+    m_Reel[REEL_R].move();
     m_Id.setGold(CoreSave.getGold());
     m_Id.move();
     m_Id.trans();
@@ -146,42 +146,42 @@ void Slot1::move() {
 void Slot1::moveBet() {
     switch (m_SubStep) {
     case BET_INIT:
-        m_Id.setNumber3(m_Payout[PAYOUT_777]);
-        m_Id.setNumber4(m_Payout[PAYOUT_BAR]);
-        m_Id.setNumber5(m_Payout[PAYOUT_BELZE]);
-        m_Id.setNumber6(m_Payout[PAYOUT_SHANNON]);
-        m_Id.setNumber7(m_Payout[PAYOUT_ELVIS]);
-        m_Id.setNumber8(m_Payout[PAYOUT_ZAKO]);
+        m_Id.setPayout777(m_Payout[PAYOUT_777]);
+        m_Id.setPayoutBar(m_Payout[PAYOUT_BAR]);
+        m_Id.setPayoutBelze(m_Payout[PAYOUT_BELZE]);
+        m_Id.setPayoutShannon(m_Payout[PAYOUT_SHANNON]);
+        m_Id.setPayoutElvis(m_Payout[PAYOUT_ELVIS]);
+        m_Id.setPayoutZako(m_Payout[PAYOUT_ZAKO]);
         m_BetNum = 0;
-        setButton(0, false, false);
-        setButton(1, false, false);
-        setButton(2, false, false);
-        setLine(0, false, false);
-        setLine(1, false, false);
-        setLine(2, false, false);
-        setLine(3, false, false);
-        setLine(4, false, false);
+        setButton(REEL_L, false, false);
+        setButton(REEL_S, false, false);
+        setButton(REEL_R, false, false);
+        setLine(LINE_NEXT, false, false);
+        setLine(LINE_NOW, false, false);
+        setLine(LINE_LAST, false, false);
+        setLine(LINE_NEXT_LAST, false, false);
+        setLine(LINE_LAST_NEXT, false, false);
         dispBet();
         setPrize(false, false);
-        setWindow(0, false, false);
-        setWindow(1, false, false);
-        setWindow(2, false, false);
-        setWindow(3, false, false);
-        setWindow(4, false, false);
+        setWindow(LINE_NEXT, false, false);
+        setWindow(LINE_NOW, false, false);
+        setWindow(LINE_LAST, false, false);
+        setWindow(LINE_NEXT_LAST, false, false);
+        setWindow(LINE_LAST_NEXT, false, false);
         setChance(0, false);
         setChance(1, false);
-        m_Reel[0].setStep(SlotReelBase::STEP_INIT);
-        m_Reel[1].setStep(SlotReelBase::STEP_INIT);
-        m_Reel[2].setStep(SlotReelBase::STEP_INIT);
+        m_Reel[REEL_L].setStep(SlotReelBase::STEP_INIT);
+        m_Reel[REEL_S].setStep(SlotReelBase::STEP_INIT);
+        m_Reel[REEL_R].setStep(SlotReelBase::STEP_INIT);
         m_SubStep++;
     case BET_WAIT:
-        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & 0x0000033000000000UL)) {
-            CoreSave.addGold(1000, false);
+        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & KEY_TEST_GOLD)) {
+            CoreSave.addGold(TEST_GOLD, false);
         }
-        if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_READY) && bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_READY) &&
-            bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_READY)) {
+        if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_READY) && bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_READY) &&
+            bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_READY)) {
             if (m_BetNum == 0 && (Sys.m_Key.m_Push & KEY_SLOT_CANCEL)) {
-                Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
                 setStep(STEP_END);
             } else if (Sys.m_Key.m_Push & KEY_SLOT_BET) {
                 if (m_BetNum < BET_MAX) {
@@ -189,7 +189,7 @@ void Slot1::moveBet() {
                         m_BetNum++;
                         CoreSave.subGold(m_Payout[PAYOUT_PRICE]);
                         dispBet();
-                        Snd.SeCall(SE_BLK_0, 0x15F, -1, -1, 0, 0);
+                        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
                     }
                 }
             } else if (Sys.m_Key.m_Push & KEY_SLOT_CANCEL) {
@@ -197,14 +197,14 @@ void Slot1::moveBet() {
                     m_BetNum--;
                     CoreSave.addGold(m_Payout[PAYOUT_PRICE], false);
                     dispBet();
-                    Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
                 }
             } else if (m_BetNum != 0 && (Sys.m_Key.m_Push & KEY_SLOT_START)) {
                 setStep(STEP_START);
             } else if (Sys.m_Key.m_Push & KEY_SLOT_HELP) {
                 m_Id.setLight(SlotId::LIGHT_ON);
                 m_Timer = 15;
-                Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_SubStep++;
             }
         }
@@ -234,7 +234,7 @@ void Slot1::moveBet() {
 
 void Slot1::moveStart() {
     switch (m_SubStep) {
-    case 0: {
+    case START_INIT: {
         int rates[] = {m_Payout[PAYOUT_RATE_777], m_Payout[PAYOUT_RATE_TREASURE], m_Payout[PAYOUT_RATE_BAR], m_Payout[PAYOUT_RATE_OTHER]};
         SlotReelBase::ePattId patts[] = {SlotReelBase::PATT_777,     SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_BAR, SlotReelBase::PATT_BELZE,
                                          SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_ELVIS,    SlotReelBase::PATT_ZAKO};
@@ -256,19 +256,19 @@ void Slot1::moveStart() {
             }
             switch (m_NextPatt) {
             case SlotReelBase::PATT_777:
-                m_Reel[2].m_SlipNum = m_Reel[1].m_SlipNum = m_Reel[0].m_SlipNum = 2;
+                m_Reel[REEL_R].m_SlipNum = m_Reel[REEL_S].m_SlipNum = m_Reel[REEL_L].m_SlipNum = 2;
                 displayScrollLayer(m_Layer[LAYER_777], true);
                 displayScrollLayer(m_Layer[LAYER_BAR], false);
                 displayScrollLayer(m_Layer[LAYER_TREASURE], false);
                 break;
             case SlotReelBase::PATT_BAR:
-                m_Reel[2].m_SlipNum = m_Reel[1].m_SlipNum = m_Reel[0].m_SlipNum = 2;
+                m_Reel[REEL_R].m_SlipNum = m_Reel[REEL_S].m_SlipNum = m_Reel[REEL_L].m_SlipNum = 2;
                 displayScrollLayer(m_Layer[LAYER_BAR], true);
                 displayScrollLayer(m_Layer[LAYER_777], false);
                 displayScrollLayer(m_Layer[LAYER_TREASURE], false);
                 break;
             case SlotReelBase::PATT_TREASURE:
-                m_Reel[2].m_SlipNum = m_Reel[1].m_SlipNum = m_Reel[0].m_SlipNum = 2;
+                m_Reel[REEL_R].m_SlipNum = m_Reel[REEL_S].m_SlipNum = m_Reel[REEL_L].m_SlipNum = 2;
                 displayScrollLayer(m_Layer[LAYER_TREASURE], true);
                 displayScrollLayer(m_Layer[LAYER_777], false);
                 displayScrollLayer(m_Layer[LAYER_BAR], false);
@@ -276,47 +276,47 @@ void Slot1::moveStart() {
             case SlotReelBase::PATT_ANY:
                 break;
             default:
-                m_Reel[2].m_SlipNum = m_Reel[1].m_SlipNum = m_Reel[0].m_SlipNum = SlotReelBase::PATT_MAX;
+                m_Reel[REEL_R].m_SlipNum = m_Reel[REEL_S].m_SlipNum = m_Reel[REEL_L].m_SlipNum = SlotReelBase::PATT_MAX;
                 break;
             }
         }
         m_Stick.setStep(SlotStick::STEP_DOWN);
         m_SubStep++;
     }
-    case 1:
+    case START_REEL_L:
         if (bitTest(m_Stick.m_Flag, SlotStick::FLAG_DOWN)) {
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_RotSe = Snd.SeCall(SE_BLK_2, 1, pos.v, 0, 0);
-            if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_READY)) {
-                m_Reel[0].setStep(SlotReelBase::STEP_START);
+            m_Reel[REEL_L].getPos(pos);
+            m_RotSe = Snd.SeCall(SE_BLK_2, SE_ROT, pos.v, 0, 0);
+            if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_READY)) {
+                m_Reel[REEL_L].setStep(SlotReelBase::STEP_START);
             }
             m_Timer = 5;
             m_SubStep++;
         }
         break;
-    case 2:
+    case START_REEL_S:
         if (countDown()) {
-            SlotReelBase *reel = &m_Reel[1];
-            if (bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_READY)) {
+            SlotReelBase *reel = &m_Reel[REEL_S];
+            if (bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_READY)) {
                 reel->setStep(SlotReelBase::STEP_START);
             }
             m_Timer = 5;
             m_SubStep++;
         }
         break;
-    case 3:
+    case START_REEL_R:
         if (countDown()) {
-            SlotReelBase *reel = &m_Reel[2];
-            if (bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_READY)) {
+            SlotReelBase *reel = &m_Reel[REEL_R];
+            if (bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_READY)) {
                 reel->setStep(SlotReelBase::STEP_START);
             }
             m_SubStep++;
         }
         break;
-    case 4:
-        if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_ROT) && bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_ROT) &&
-            bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_ROT)) {
+    case START_WAIT:
+        if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_ROT) && bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_ROT) &&
+            bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_ROT)) {
             setStep(STEP_ROT);
         }
         break;
@@ -325,309 +325,309 @@ void Slot1::moveStart() {
 
 void Slot1::moveRot() {
     switch (m_SubStep) {
-    case 0:
+    case ROT_INIT:
         bitOff(m_Flag, FLAG_STOP_L);
         bitOff(m_Flag, FLAG_STOP_S);
         bitOff(m_Flag, FLAG_STOP_R);
-        setButton(0, true, true);
-        setButton(1, true, true);
-        setButton(2, true, true);
+        setButton(REEL_L, true, true);
+        setButton(REEL_S, true, true);
+        setButton(REEL_R, true, true);
         m_SubStep++;
-    case 1:
-        if ((Sys.m_Key.m_Push & KEY_SLOT_STOP_L) && bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_ROT)) {
+    case ROT_STOP:
+        if ((Sys.m_Key.m_Push & KEY_SLOT_STOP_L) && bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_ROT)) {
             if (!bitTest(m_Flag, FLAG_STOP_S) && !bitTest(m_Flag, FLAG_STOP_R)) {
                 switch (irand() % 3) {
                 case 0:
                 default:
-                    m_Reel[0].m_StopPatt[0] = m_NextPatt;
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                     break;
                 case 1:
-                    m_Reel[0].m_StopPatt[2] = m_Reel[0].m_StopPatt[0] = m_NextPatt;
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                     break;
                 case 2:
-                    m_Reel[0].m_StopPatt[0] = m_NextPatt;
-                    m_Reel[0].m_StopPatt[1] = m_NextPatt;
-                    m_Reel[0].m_StopPatt[2] = m_NextPatt;
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
                     break;
                 }
             } else if (bitTest(m_Flag, FLAG_STOP_S) && !bitTest(m_Flag, FLAG_STOP_R)) {
-                if (m_Reel[1].m_ResultPatt[0] == m_NextPatt) {
-                    m_Reel[0].m_StopPatt[0] = m_NextPatt;
-                } else if (m_Reel[1].m_ResultPatt[1] == m_NextPatt) {
-                    m_Reel[0].m_StopPatt[0] = m_NextPatt;
-                    m_Reel[0].m_StopPatt[1] = m_NextPatt;
-                    m_Reel[0].m_StopPatt[2] = m_NextPatt;
-                } else if (m_Reel[1].m_ResultPatt[2] == m_NextPatt) {
-                    m_Reel[0].m_StopPatt[2] = m_NextPatt;
+                if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                } else if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
+                } else if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
                 }
             } else if (!bitTest(m_Flag, FLAG_STOP_S) && bitTest(m_Flag, FLAG_STOP_R)) {
-                if (m_Reel[2].m_ResultPatt[0] == m_NextPatt) {
-                    m_Reel[0].m_StopPatt[2] = m_Reel[0].m_StopPatt[0] = m_NextPatt;
-                } else if (m_Reel[2].m_ResultPatt[1] == m_NextPatt) {
-                    m_Reel[0].m_StopPatt[1] = m_NextPatt;
-                } else if (m_Reel[2].m_ResultPatt[2] == m_NextPatt) {
-                    m_Reel[0].m_StopPatt[2] = m_Reel[0].m_StopPatt[0] = m_NextPatt;
+                if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                } else if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                } else if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                    m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                 }
             } else if (bitTest(m_Flag, FLAG_STOP_S) && bitTest(m_Flag, FLAG_STOP_R)) {
                 if (m_NextPatt == SlotReelBase::PATT_ANY) {
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[0], m_Reel[2].m_ResultPatt[0])) {
-                        m_Reel[0].m_NgPatt[0][0] = m_Reel[1].m_ResultPatt[0];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                        m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_NEXT][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT];
                     }
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[1], m_Reel[2].m_ResultPatt[2])) {
-                        m_Reel[0].m_NgPatt[0][1] = m_Reel[1].m_ResultPatt[1];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                        m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_NEXT][1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                     }
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[1], m_Reel[2].m_ResultPatt[1])) {
-                        m_Reel[0].m_NgPatt[1][0] = m_Reel[1].m_ResultPatt[1];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                        m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_NOW][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                     }
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[2], m_Reel[2].m_ResultPatt[2])) {
-                        m_Reel[0].m_NgPatt[2][0] = m_Reel[1].m_ResultPatt[2];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                        m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_LAST][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST];
                     }
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[1], m_Reel[2].m_ResultPatt[0])) {
-                        m_Reel[0].m_NgPatt[2][1] = m_Reel[1].m_ResultPatt[1];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                        m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_LAST][1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                     }
                 } else {
-                    if (m_Reel[1].m_ResultPatt[0] == m_NextPatt && m_Reel[2].m_ResultPatt[0] == m_NextPatt) {
-                        m_Reel[0].m_StopPatt[0] = m_NextPatt;
-                    } else if (m_Reel[1].m_ResultPatt[1] == m_NextPatt) {
-                        if (m_Reel[2].m_ResultPatt[0] == m_NextPatt) {
-                            m_Reel[0].m_StopPatt[2] = m_NextPatt;
-                        } else if (m_Reel[2].m_ResultPatt[1] == m_NextPatt) {
-                            m_Reel[0].m_StopPatt[1] = m_NextPatt;
-                        } else if (m_Reel[2].m_ResultPatt[2] == m_NextPatt) {
-                            m_Reel[0].m_StopPatt[0] = m_NextPatt;
+                    if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt && m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                        m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                    } else if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                        if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                            m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
+                        } else if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                            m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                        } else if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                            m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                         } else {
-                            if (isPrizePatt(m_Reel[1].m_ResultPatt[0])) {
-                                m_Reel[0].m_NgPatt[0][0] = m_Reel[1].m_ResultPatt[0];
+                            if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                                m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_NEXT][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT];
                             }
-                            if (isPrizePatt(m_Reel[1].m_ResultPatt[2])) {
-                                m_Reel[0].m_NgPatt[2][0] = m_Reel[1].m_ResultPatt[2];
+                            if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                                m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_LAST][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST];
                             }
                         }
-                    } else if (m_Reel[1].m_ResultPatt[2] == m_NextPatt && m_Reel[2].m_ResultPatt[2] == m_NextPatt) {
-                        m_Reel[0].m_StopPatt[2] = m_NextPatt;
+                    } else if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt && m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                        m_Reel[REEL_L].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
                     } else {
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[0])) {
-                            m_Reel[0].m_NgPatt[0][0] = m_Reel[1].m_ResultPatt[0];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                            m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_NEXT][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT];
                         }
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[1])) {
-                            m_Reel[0].m_NgPatt[0][1] = m_Reel[1].m_ResultPatt[1];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                            m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_NEXT][1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                         }
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[1])) {
-                            m_Reel[0].m_NgPatt[1][0] = m_Reel[1].m_ResultPatt[1];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                            m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_NOW][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                         }
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[1])) {
-                            m_Reel[0].m_NgPatt[2][0] = m_Reel[1].m_ResultPatt[1];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                            m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_LAST][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                         }
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[2])) {
-                            m_Reel[0].m_NgPatt[2][1] = m_Reel[1].m_ResultPatt[2];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                            m_Reel[REEL_L].m_NgPatt[SlotReelBase::ROW_LAST][1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST];
                         }
                     }
                 }
             }
-            SlotReelBase *reel = &m_Reel[0];
-            if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_ROT)) {
+            SlotReelBase *reel = &m_Reel[REEL_L];
+            if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_ROT)) {
                 reel->setStep(SlotReelBase::STEP_STOP);
             }
-            setButton(0, true, false);
-            Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+            setButton(REEL_L, true, false);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
             bitOn(m_Flag, FLAG_STOP_L);
-        } else if ((Sys.m_Key.m_Push & KEY_SLOT_STOP_S) && bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_ROT)) {
+        } else if ((Sys.m_Key.m_Push & KEY_SLOT_STOP_S) && bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_ROT)) {
             if (!bitTest(m_Flag, FLAG_STOP_L) && !bitTest(m_Flag, FLAG_STOP_R)) {
                 switch (irand() % 3) {
                 case 0:
                 default:
-                    m_Reel[1].m_StopPatt[0] = m_NextPatt;
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                     break;
                 case 1:
-                    m_Reel[1].m_StopPatt[2] = m_Reel[1].m_StopPatt[0] = m_NextPatt;
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                     break;
                 case 2:
-                    m_Reel[1].m_StopPatt[0] = m_NextPatt;
-                    m_Reel[1].m_StopPatt[1] = m_NextPatt;
-                    m_Reel[1].m_StopPatt[2] = m_NextPatt;
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
                     break;
                 }
             } else if (bitTest(m_Flag, FLAG_STOP_L) && !bitTest(m_Flag, FLAG_STOP_R)) {
-                if (m_Reel[0].m_ResultPatt[0] == m_NextPatt) {
-                    m_Reel[1].m_StopPatt[1] = m_Reel[1].m_StopPatt[0] = m_NextPatt;
-                } else if (m_Reel[0].m_ResultPatt[1] == m_NextPatt) {
-                    m_Reel[1].m_StopPatt[1] = m_NextPatt;
-                } else if (m_Reel[0].m_ResultPatt[2] == m_NextPatt) {
-                    m_Reel[1].m_StopPatt[2] = m_Reel[1].m_StopPatt[1] = m_NextPatt;
+                if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                } else if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                } else if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
                 }
             } else if (!bitTest(m_Flag, FLAG_STOP_L) && bitTest(m_Flag, FLAG_STOP_R)) {
-                if (m_Reel[2].m_ResultPatt[0] == m_NextPatt) {
-                    m_Reel[1].m_StopPatt[1] = m_Reel[1].m_StopPatt[0] = m_NextPatt;
-                } else if (m_Reel[2].m_ResultPatt[1] == m_NextPatt) {
-                    m_Reel[1].m_StopPatt[1] = m_NextPatt;
-                } else if (m_Reel[2].m_ResultPatt[2] == m_NextPatt) {
-                    m_Reel[1].m_StopPatt[2] = m_Reel[1].m_StopPatt[1] = m_NextPatt;
+                if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                } else if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                } else if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                    m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
                 }
             } else if (bitTest(m_Flag, FLAG_STOP_L) && bitTest(m_Flag, FLAG_STOP_R)) {
                 if (m_NextPatt == SlotReelBase::PATT_ANY) {
-                    if (isSamePatt(m_Reel[0].m_ResultPatt[0], m_Reel[2].m_ResultPatt[0])) {
-                        m_Reel[1].m_NgPatt[0][0] = m_Reel[0].m_ResultPatt[0];
+                    if (isSamePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                        m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_NEXT][0] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT];
                     }
-                    if (isSamePatt(m_Reel[0].m_ResultPatt[0], m_Reel[2].m_ResultPatt[2])) {
-                        m_Reel[1].m_NgPatt[1][0] = m_Reel[0].m_ResultPatt[0];
+                    if (isSamePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                        m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_NOW][0] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT];
                     }
-                    if (isSamePatt(m_Reel[0].m_ResultPatt[1], m_Reel[2].m_ResultPatt[1])) {
-                        m_Reel[1].m_NgPatt[1][1] = m_Reel[0].m_ResultPatt[1];
+                    if (isSamePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                        m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_NOW][1] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW];
                     }
-                    if (isSamePatt(m_Reel[0].m_ResultPatt[2], m_Reel[2].m_ResultPatt[0])) {
-                        m_Reel[1].m_NgPatt[1][2] = m_Reel[0].m_ResultPatt[2];
+                    if (isSamePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                        m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_NOW][2] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST];
                     }
-                    if (isSamePatt(m_Reel[0].m_ResultPatt[2], m_Reel[2].m_ResultPatt[2])) {
-                        m_Reel[1].m_NgPatt[2][0] = m_Reel[0].m_ResultPatt[2];
+                    if (isSamePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST], m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                        m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_LAST][0] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST];
                     }
                 } else {
-                    if (m_Reel[0].m_ResultPatt[0] == m_NextPatt) {
-                        if (m_Reel[2].m_ResultPatt[0] == m_NextPatt) {
-                            m_Reel[1].m_StopPatt[0] = m_NextPatt;
-                        } else if (m_Reel[2].m_ResultPatt[2] == m_NextPatt) {
-                            m_Reel[1].m_StopPatt[1] = m_NextPatt;
+                    if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                        if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                            m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                        } else if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                            m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
                         }
-                    } else if (m_Reel[0].m_ResultPatt[1] == m_NextPatt && m_Reel[2].m_ResultPatt[1] == m_NextPatt) {
-                        m_Reel[1].m_StopPatt[1] = m_NextPatt;
-                    } else if (m_Reel[0].m_ResultPatt[2] == m_NextPatt) {
-                        if (m_Reel[2].m_ResultPatt[0] == m_NextPatt) {
-                            m_Reel[1].m_StopPatt[1] = m_NextPatt;
-                        } else if (m_Reel[2].m_ResultPatt[2] == m_NextPatt) {
-                            m_Reel[1].m_StopPatt[2] = m_NextPatt;
+                    } else if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt && m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                        m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                    } else if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                        if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                            m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                        } else if (m_Reel[REEL_R].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                            m_Reel[REEL_S].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
                         }
                     } else {
-                        if (isPrizePatt(m_Reel[0].m_ResultPatt[0])) {
-                            m_Reel[1].m_NgPatt[0][0] = m_Reel[0].m_ResultPatt[0];
+                        if (isPrizePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                            m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_NEXT][0] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT];
                         }
-                        if (isPrizePatt(m_Reel[0].m_ResultPatt[0])) {
-                            m_Reel[1].m_NgPatt[1][0] = m_Reel[0].m_ResultPatt[0];
+                        if (isPrizePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                            m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_NOW][0] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT];
                         }
-                        if (isPrizePatt(m_Reel[0].m_ResultPatt[1])) {
-                            m_Reel[1].m_NgPatt[1][1] = m_Reel[0].m_ResultPatt[1];
+                        if (isPrizePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                            m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_NOW][1] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW];
                         }
-                        if (isPrizePatt(m_Reel[0].m_ResultPatt[2])) {
-                            m_Reel[1].m_NgPatt[1][2] = m_Reel[0].m_ResultPatt[2];
+                        if (isPrizePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                            m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_NOW][2] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST];
                         }
-                        if (isPrizePatt(m_Reel[0].m_ResultPatt[2])) {
-                            m_Reel[1].m_NgPatt[2][0] = m_Reel[0].m_ResultPatt[2];
+                        if (isPrizePatt(m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                            m_Reel[REEL_S].m_NgPatt[SlotReelBase::ROW_LAST][0] = m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST];
                         }
                     }
                 }
             }
-            SlotReelBase *reel = &m_Reel[1];
-            if (bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_ROT)) {
+            SlotReelBase *reel = &m_Reel[REEL_S];
+            if (bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_ROT)) {
                 reel->setStep(SlotReelBase::STEP_STOP);
             }
-            setButton(1, true, false);
-            Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+            setButton(REEL_S, true, false);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
             bitOn(m_Flag, FLAG_STOP_S);
-        } else if ((Sys.m_Key.m_Push & KEY_SLOT_STOP_R) && bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_ROT)) {
+        } else if ((Sys.m_Key.m_Push & KEY_SLOT_STOP_R) && bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_ROT)) {
             if (!bitTest(m_Flag, FLAG_STOP_L) && !bitTest(m_Flag, FLAG_STOP_S)) {
                 switch (irand() % 3) {
                 case 0:
                 default:
-                    m_Reel[2].m_StopPatt[0] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                     break;
                 case 1:
-                    m_Reel[2].m_StopPatt[2] = m_Reel[2].m_StopPatt[0] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                     break;
                 case 2:
-                    m_Reel[2].m_StopPatt[0] = m_NextPatt;
-                    m_Reel[2].m_StopPatt[1] = m_NextPatt;
-                    m_Reel[2].m_StopPatt[2] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
                     break;
                 }
             } else if (!bitTest(m_Flag, FLAG_STOP_L) && bitTest(m_Flag, FLAG_STOP_S)) {
-                if (m_Reel[1].m_ResultPatt[0] == m_NextPatt) {
-                    m_Reel[2].m_StopPatt[0] = m_NextPatt;
-                } else if (m_Reel[1].m_ResultPatt[1] == m_NextPatt) {
-                    m_Reel[2].m_StopPatt[0] = m_NextPatt;
-                    m_Reel[2].m_StopPatt[1] = m_NextPatt;
-                    m_Reel[2].m_StopPatt[2] = m_NextPatt;
-                } else if (m_Reel[1].m_ResultPatt[2] == m_NextPatt) {
-                    m_Reel[2].m_StopPatt[2] = m_NextPatt;
+                if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                } else if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
+                } else if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
                 }
             } else if (bitTest(m_Flag, FLAG_STOP_L) && !bitTest(m_Flag, FLAG_STOP_S)) {
-                if (m_Reel[0].m_ResultPatt[0] == m_NextPatt) {
-                    m_Reel[2].m_StopPatt[2] = m_Reel[2].m_StopPatt[0] = m_NextPatt;
-                } else if (m_Reel[0].m_ResultPatt[1] == m_NextPatt) {
-                    m_Reel[2].m_StopPatt[0] = m_NextPatt;
-                    m_Reel[2].m_StopPatt[1] = m_NextPatt;
-                    m_Reel[2].m_StopPatt[2] = m_NextPatt;
-                } else if (m_Reel[0].m_ResultPatt[2] == m_NextPatt) {
-                    m_Reel[2].m_StopPatt[2] = m_Reel[2].m_StopPatt[0] = m_NextPatt;
+                if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                } else if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
+                } else if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                    m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                 }
             } else if (bitTest(m_Flag, FLAG_STOP_L) && bitTest(m_Flag, FLAG_STOP_S)) {
                 if (m_NextPatt == SlotReelBase::PATT_ANY) {
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[0], m_Reel[0].m_ResultPatt[0])) {
-                        m_Reel[2].m_NgPatt[0][0] = m_Reel[1].m_ResultPatt[0];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT], m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                        m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_NEXT][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT];
                     }
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[1], m_Reel[0].m_ResultPatt[2])) {
-                        m_Reel[2].m_NgPatt[0][1] = m_Reel[1].m_ResultPatt[1];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW], m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                        m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_NEXT][1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                     }
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[1], m_Reel[0].m_ResultPatt[1])) {
-                        m_Reel[2].m_NgPatt[1][0] = m_Reel[1].m_ResultPatt[1];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW], m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                        m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_NOW][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                     }
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[2], m_Reel[0].m_ResultPatt[2])) {
-                        m_Reel[2].m_NgPatt[2][0] = m_Reel[1].m_ResultPatt[2];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST], m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                        m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_LAST][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST];
                     }
-                    if (isSamePatt(m_Reel[1].m_ResultPatt[1], m_Reel[0].m_ResultPatt[0])) {
-                        m_Reel[2].m_NgPatt[2][1] = m_Reel[1].m_ResultPatt[1];
+                    if (isSamePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW], m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                        m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_LAST][1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                     }
                 } else {
-                    if (m_Reel[1].m_ResultPatt[0] == m_NextPatt && m_Reel[0].m_ResultPatt[0] == m_NextPatt) {
-                        m_Reel[2].m_StopPatt[0] = m_NextPatt;
-                    } else if (m_Reel[1].m_ResultPatt[1] == m_NextPatt) {
-                        if (m_Reel[0].m_ResultPatt[0] == m_NextPatt) {
-                            m_Reel[2].m_StopPatt[2] = m_NextPatt;
-                        } else if (m_Reel[0].m_ResultPatt[1] == m_NextPatt) {
-                            m_Reel[2].m_StopPatt[1] = m_NextPatt;
-                        } else if (m_Reel[0].m_ResultPatt[2] == m_NextPatt) {
-                            m_Reel[2].m_StopPatt[0] = m_NextPatt;
+                    if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt && m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                        m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
+                    } else if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                        if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NEXT] == m_NextPatt) {
+                            m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
+                        } else if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_NOW] == m_NextPatt) {
+                            m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NOW] = m_NextPatt;
+                        } else if (m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                            m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_NEXT] = m_NextPatt;
                         } else {
-                            if (isPrizePatt(m_Reel[1].m_ResultPatt[0])) {
-                                m_Reel[2].m_NgPatt[0][0] = m_Reel[1].m_ResultPatt[0];
+                            if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                                m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_NEXT][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT];
                             }
-                            if (isPrizePatt(m_Reel[1].m_ResultPatt[2])) {
-                                m_Reel[2].m_NgPatt[2][0] = m_Reel[1].m_ResultPatt[2];
+                            if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                                m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_LAST][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST];
                             }
                         }
-                    } else if (m_Reel[1].m_ResultPatt[2] == m_NextPatt && m_Reel[0].m_ResultPatt[2] == m_NextPatt) {
-                        m_Reel[2].m_StopPatt[2] = m_NextPatt;
+                    } else if (m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt && m_Reel[REEL_L].m_ResultPatt[SlotReelBase::ROW_LAST] == m_NextPatt) {
+                        m_Reel[REEL_R].m_StopPatt[SlotReelBase::ROW_LAST] = m_NextPatt;
                     } else {
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[0])) {
-                            m_Reel[2].m_NgPatt[0][0] = m_Reel[1].m_ResultPatt[0];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT])) {
+                            m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_NEXT][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT];
                         }
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[1])) {
-                            m_Reel[2].m_NgPatt[0][1] = m_Reel[1].m_ResultPatt[1];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                            m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_NEXT][1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                         }
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[1])) {
-                            m_Reel[2].m_NgPatt[1][0] = m_Reel[1].m_ResultPatt[1];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                            m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_NOW][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                         }
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[1])) {
-                            m_Reel[2].m_NgPatt[2][0] = m_Reel[1].m_ResultPatt[1];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW])) {
+                            m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_LAST][0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
                         }
-                        if (isPrizePatt(m_Reel[1].m_ResultPatt[2])) {
-                            m_Reel[2].m_NgPatt[2][1] = m_Reel[1].m_ResultPatt[2];
+                        if (isPrizePatt(m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST])) {
+                            m_Reel[REEL_R].m_NgPatt[SlotReelBase::ROW_LAST][1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST];
                         }
                     }
                 }
             }
-            SlotReelBase *reel = &m_Reel[2];
-            if (bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_ROT)) {
+            SlotReelBase *reel = &m_Reel[REEL_R];
+            if (bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_ROT)) {
                 reel->setStep(SlotReelBase::STEP_STOP);
             }
-            setButton(2, true, false);
-            Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+            setButton(REEL_R, true, false);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
             bitOn(m_Flag, FLAG_STOP_R);
         }
-        if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_STOP) && bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_STOP) &&
-            bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_STOP)) {
+        if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_STOP) && bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_STOP) &&
+            bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_STOP)) {
             Snd.SeStop((eSndId)m_RotSe);
             m_SubStep++;
         }
         break;
-    case 2:
+    case ROT_END:
         setStep(STEP_PRIZE);
         break;
     }
@@ -667,38 +667,38 @@ void Slot1::movePrizeCheck() {
     switch (m_BetNum) {
     case 3:
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_NextPatt == hit[i][0] && m_Reel[1].m_NowPatt == hit[i][1] && m_Reel[2].m_LastPatt == hit[i][2]) {
-                m_HitLine = 3;
+            if (m_Reel[REEL_L].m_NextPatt == hit[i][0] && m_Reel[REEL_S].m_NowPatt == hit[i][1] && m_Reel[REEL_R].m_LastPatt == hit[i][2]) {
+                m_HitLine = LINE_NEXT_LAST;
                 setStep(STEP_PRIZE, PRIZE_HIT + i);
                 return;
             }
         }
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_LastPatt == hit[i][0] && m_Reel[1].m_NowPatt == hit[i][1] && m_Reel[2].m_NextPatt == hit[i][2]) {
-                m_HitLine = 4;
+            if (m_Reel[REEL_L].m_LastPatt == hit[i][0] && m_Reel[REEL_S].m_NowPatt == hit[i][1] && m_Reel[REEL_R].m_NextPatt == hit[i][2]) {
+                m_HitLine = LINE_LAST_NEXT;
                 setStep(STEP_PRIZE, PRIZE_HIT + i);
                 return;
             }
         }
     case 2:
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_NextPatt == hit[i][0] && m_Reel[1].m_NextPatt == hit[i][1] && m_Reel[2].m_NextPatt == hit[i][2]) {
-                m_HitLine = 0;
+            if (m_Reel[REEL_L].m_NextPatt == hit[i][0] && m_Reel[REEL_S].m_NextPatt == hit[i][1] && m_Reel[REEL_R].m_NextPatt == hit[i][2]) {
+                m_HitLine = LINE_NEXT;
                 setStep(STEP_PRIZE, PRIZE_HIT + i);
                 return;
             }
         }
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_LastPatt == hit[i][0] && m_Reel[1].m_LastPatt == hit[i][1] && m_Reel[2].m_LastPatt == hit[i][2]) {
-                m_HitLine = 2;
+            if (m_Reel[REEL_L].m_LastPatt == hit[i][0] && m_Reel[REEL_S].m_LastPatt == hit[i][1] && m_Reel[REEL_R].m_LastPatt == hit[i][2]) {
+                m_HitLine = LINE_LAST;
                 setStep(STEP_PRIZE, PRIZE_HIT + i);
                 return;
             }
         }
     case 1:
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_NowPatt == hit[i][0] && m_Reel[1].m_NowPatt == hit[i][1] && m_Reel[2].m_NowPatt == hit[i][2]) {
-                m_HitLine = 1;
+            if (m_Reel[REEL_L].m_NowPatt == hit[i][0] && m_Reel[REEL_S].m_NowPatt == hit[i][1] && m_Reel[REEL_R].m_NowPatt == hit[i][2]) {
+                m_HitLine = LINE_NOW;
                 setStep(STEP_PRIZE, PRIZE_HIT + i);
                 return;
             }
@@ -710,26 +710,26 @@ void Slot1::movePrizeCheck() {
 
 void Slot1::movePrize777() {
     switch (m_SubStep2) {
-    case 0:
+    case PAY_INIT:
         m_NextPatt = SlotReelBase::PATT_ANY;
-        SetEffect((eEffDataType)1, (eEffId)1, NULL, NULL, -1, (cObj *)-1);
+        SetEffect(eEffDataType_1, eEffId_1, NULL, NULL, -1, (cObj *)-1);
         setLine(m_HitLine, true, true);
         set777(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
-            Snd.BgmEventStart((eBgmReqNo)50, 0, 0);
-            m_AddGold = 100;
-            m_AddNum = m_Payout[PAYOUT_777] / 100;
+            Snd.BgmEventStart((eBgmReqNo)BGM_BIG_PRIZE, 0, 0);
+            m_AddGold = PAY_GOLD_LARGE;
+            m_AddNum = m_Payout[PAYOUT_777] / PAY_GOLD_LARGE;
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -741,7 +741,7 @@ void Slot1::movePrize777() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -749,26 +749,26 @@ void Slot1::movePrize777() {
 
 void Slot1::movePrizeTreasure() {
     switch (m_SubStep2) {
-    case 0:
+    case TICKET_INIT:
         m_NextPatt = SlotReelBase::PATT_ANY;
         m_Timer = 120;
         m_SubStep2++;
         break;
-    case 1:
-        SetEffect((eEffDataType)1, (eEffId)2, NULL, NULL, -1, (cObj *)-1);
+    case TICKET_START:
+        SetEffect(eEffDataType_1, eEffId_2, NULL, NULL, -1, (cObj *)-1);
         setLine(m_HitLine, true, true);
         setTreasure(true, true);
-        Snd.BgmEventStart((eBgmReqNo)50, 0, 0);
+        Snd.BgmEventStart((eBgmReqNo)BGM_BIG_PRIZE, 0, 0);
         m_SubStep2++;
         break;
-    case 2:
+    case TICKET_ADD:
         if (countDown()) {
             if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_CASINO_TICKET)) {
                 CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_CASINO_TICKET;
-                m_Id.setMess(0x1001, true);
+                m_Id.setMess(SlotId::MESS_TICKET, true);
                 m_SubStep2++;
             } else {
-                m_SubStep2 = 4;
+                m_SubStep2 = TICKET_CHECK_MAX;
             }
             CoreSave.addCasinoTicket(1);
             Cockpit->m_Item.setTicketNum(CoreSave.getCasinoTicketNum());
@@ -776,30 +776,30 @@ void Slot1::movePrizeTreasure() {
             setTreasure(false, false);
         }
         break;
-    case 3:
+    case TICKET_MESS:
         if (Sys.m_Key.m_Push & KEY_SLOT_ANY) {
             m_Timer = 30;
-            m_Id.setMess(0x1001, false);
+            m_Id.setMess(SlotId::MESS_TICKET, false);
             m_SubStep2++;
         }
         break;
-    case 4:
-        if (CoreSave.getCasinoTicketNum() >= 9) {
+    case TICKET_CHECK_MAX:
+        if (CoreSave.getCasinoTicketNum() >= TICKET_MAX) {
             if (countDown()) {
-                m_Id.setMess(0x1003, true);
+                m_Id.setMess(SlotId::MESS_TICKET_MAX, true);
                 m_SubStep2++;
             }
         } else {
-            m_SubStep2 = 6;
+            m_SubStep2 = TICKET_END;
         }
         break;
-    case 5:
+    case TICKET_MAX_MESS:
         if (Sys.m_Key.m_Push & KEY_SLOT_ANY) {
-            m_Id.setMess(0x1003, false);
+            m_Id.setMess(SlotId::MESS_TICKET_MAX, false);
             m_SubStep2++;
         }
         break;
-    case 6:
+    case TICKET_END:
         setStep(STEP_BET);
         break;
     }
@@ -807,26 +807,26 @@ void Slot1::movePrizeTreasure() {
 
 void Slot1::movePrizeBar() {
     switch (m_SubStep2) {
-    case 0:
+    case PAY_INIT:
         m_NextPatt = SlotReelBase::PATT_ANY;
-        SetEffect((eEffDataType)1, (eEffId)2, NULL, NULL, -1, (cObj *)-1);
+        SetEffect(eEffDataType_1, eEffId_2, NULL, NULL, -1, (cObj *)-1);
         setLine(m_HitLine, true, true);
         setBar(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
-            Snd.BgmEventStart((eBgmReqNo)51, 0, 0);
-            m_AddGold = 100;
-            m_AddNum = m_Payout[PAYOUT_BAR] / 100;
+            Snd.BgmEventStart((eBgmReqNo)BGM_PRIZE, 0, 0);
+            m_AddGold = PAY_GOLD_LARGE;
+            m_AddNum = m_Payout[PAYOUT_BAR] / PAY_GOLD_LARGE;
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -838,7 +838,7 @@ void Slot1::movePrizeBar() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -846,24 +846,24 @@ void Slot1::movePrizeBar() {
 
 void Slot1::movePrizeBelze() {
     switch (m_SubStep2) {
-    case 0:
+    case PAY_INIT:
         m_NextPatt = SlotReelBase::PATT_ANY;
         setLine(m_HitLine, true, true);
         setPrize(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
-            m_AddGold = 10;
-            m_AddNum = m_Payout[PAYOUT_BELZE] / 10;
+            m_AddGold = PAY_GOLD_SMALL;
+            m_AddNum = m_Payout[PAYOUT_BELZE] / PAY_GOLD_SMALL;
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -875,7 +875,7 @@ void Slot1::movePrizeBelze() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -883,24 +883,24 @@ void Slot1::movePrizeBelze() {
 
 void Slot1::movePrizeShannon() {
     switch (m_SubStep2) {
-    case 0:
+    case PAY_INIT:
         m_NextPatt = SlotReelBase::PATT_ANY;
         setLine(m_HitLine, true, true);
         setPrize(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
-            m_AddGold = 10;
-            m_AddNum = m_Payout[PAYOUT_SHANNON] / 10;
+            m_AddGold = PAY_GOLD_SMALL;
+            m_AddNum = m_Payout[PAYOUT_SHANNON] / PAY_GOLD_SMALL;
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -912,7 +912,7 @@ void Slot1::movePrizeShannon() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -920,24 +920,24 @@ void Slot1::movePrizeShannon() {
 
 void Slot1::movePrizeElvis() {
     switch (m_SubStep2) {
-    case 0:
+    case PAY_INIT:
         m_NextPatt = SlotReelBase::PATT_ANY;
         setLine(m_HitLine, true, true);
         setPrize(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
-            m_AddGold = 10;
-            m_AddNum = m_Payout[PAYOUT_ELVIS] / 10;
+            m_AddGold = PAY_GOLD_SMALL;
+            m_AddNum = m_Payout[PAYOUT_ELVIS] / PAY_GOLD_SMALL;
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -949,7 +949,7 @@ void Slot1::movePrizeElvis() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -957,24 +957,24 @@ void Slot1::movePrizeElvis() {
 
 void Slot1::movePrizeZako() {
     switch (m_SubStep2) {
-    case 0:
+    case PAY_INIT:
         m_NextPatt = SlotReelBase::PATT_ANY;
         setLine(m_HitLine, true, true);
         setPrize(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
-            m_AddGold = 10;
-            m_AddNum = m_Payout[PAYOUT_ZAKO] / 10;
+            m_AddGold = PAY_GOLD_SMALL;
+            m_AddNum = m_Payout[PAYOUT_ZAKO] / PAY_GOLD_SMALL;
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -986,7 +986,7 @@ void Slot1::movePrizeZako() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -994,7 +994,7 @@ void Slot1::movePrizeZako() {
 
 void Slot1::movePrizeChance() {
     switch (m_SubStep2) {
-    case 0:
+    case CHANCE_INIT:
         m_ChanceNum = CHANCE_NUM;
         if (!bitTest(m_Flag, FLAG_CHANCE)) {
             setZfiver(ZFIVER_ON);
@@ -1002,19 +1002,19 @@ void Slot1::movePrizeChance() {
         }
         m_SubStep2++;
         break;
-    case 1:
+    case CHANCE_START:
         setLine(m_HitLine, true, true);
         setChance(0, true);
         m_Timer = 120;
         m_SubStep2++;
         break;
-    case 2:
+    case CHANCE_WAIT:
         if (countDown()) {
             setLine(m_HitLine, false, false);
             m_SubStep2++;
         }
         break;
-    case 3:
+    case CHANCE_END:
         setStep(STEP_BET);
         break;
     }
@@ -1022,20 +1022,20 @@ void Slot1::movePrizeChance() {
 
 void Slot1::movePrizeChanceEnd() {
     switch (m_SubStep2) {
-    case 0:
+    case CHANCE_INIT:
         m_NextPatt = SlotReelBase::PATT_ANY;
         m_ChanceNum = 0;
         bitOff(m_Flag, FLAG_CHANCE);
         setZfiver(ZFIVER_OFF);
         m_SubStep2++;
         break;
-    case 1:
+    case CHANCE_START:
         setLine(m_HitLine, true, true);
         setWindow(m_HitLine, true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 2:
+    case CHANCE_WAIT:
         if (countDown()) {
             set777(false, false);
             setBar(false, false);
@@ -1045,7 +1045,7 @@ void Slot1::movePrizeChanceEnd() {
             m_SubStep2++;
         }
         break;
-    case 3:
+    case CHANCE_END:
         setStep(STEP_BET);
         break;
     }
@@ -1071,10 +1071,10 @@ void Slot1::movePrizeNone() {
 
 void Slot1::moveEnd() {
     switch (m_SubStep) {
-    case 0:
+    case END_INIT:
         Cockpit->m_PrintData.resetGold();
         m_SubStep++;
-    case 1:
+    case END_WAIT:
         bitOn(m_Flag, FLAG_END);
         break;
     }
@@ -1115,15 +1115,15 @@ void Slot1::resetCamera() {
 void Slot1::moveTestMenu() {
     if (Sys.m_Key.m_Onon & KEY_LIST_UP) {
         if (--m_TestLine < 0) {
-            m_TestLine = 1;
+            m_TestLine = TEST_LINE_NUM - 1;
         }
     } else if (Sys.m_Key.m_Onon & KEY_LIST_DOWN) {
-        if (++m_TestLine >= 2) {
+        if (++m_TestLine >= TEST_LINE_NUM) {
             m_TestLine = 0;
         }
     }
     switch (m_TestLine) {
-    case 0:
+    case TEST_LINE_SLOW:
         if (Sys.m_Key.m_Onon & (KEY_LIST_LEFT | KEY_LIST_RIGHT)) {
             if (bitTest(m_Flag, FLAG_SLOW)) {
                 bitOff(m_Flag, FLAG_SLOW);
@@ -1132,20 +1132,20 @@ void Slot1::moveTestMenu() {
             }
         }
         break;
-    case 1:
+    case TEST_LINE_PATT:
         if (Sys.m_Key.m_Onon & KEY_LIST_LEFT) {
             if (--m_TestPatt < 0) {
-                m_TestPatt = 7;
+                m_TestPatt = TEST_PATT_NUM - 1;
             }
         } else if (Sys.m_Key.m_Onon & KEY_LIST_RIGHT) {
-            if (++m_TestPatt >= 8) {
+            if (++m_TestPatt >= TEST_PATT_NUM) {
                 m_TestPatt = 0;
             }
         }
         break;
     }
     int h = 16; /* of a line */
-    char *names[] = {"OFF", "777", "TREASURE_BOX", "BAR", "BELZE", "SHANNON", "ELVIS", "LITTLE_ZAKO"};
+    char *names[TEST_PATT_NUM] = {"OFF", "777", "TREASURE_BOX", "BAR", "BELZE", "SHANNON", "ELVIS", "LITTLE_ZAKO"};
     printf(8, 16, 32, 32, 0, 0, "SLOW_MODE:%s", bitTest(m_Flag, FLAG_SLOW) ? "ON" : "OFF");
     printf(8, 16, 32, 48, 0, 0, "ATARI    :%s", names[m_TestPatt]);
     printf(8, 16, 21, m_TestLine * h + 32, 0, 0, ">");
@@ -1154,70 +1154,70 @@ void Slot1::moveTestMenu() {
 void Slot1::dispBet() {
     switch (m_BetNum) {
     case 0:
-        displayScrollLayer(m_Layer[LAYER_LINE], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 1], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 2], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 3], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 4], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NOW], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST_NEXT], false);
         break;
     case 1:
-        displayScrollLayer(m_Layer[LAYER_LINE], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 1], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 2], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 3], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 4], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NOW], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST_NEXT], false);
         break;
     case 2:
-        displayScrollLayer(m_Layer[LAYER_LINE], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 1], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 2], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 3], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 4], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NOW], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST_NEXT], false);
         break;
     case 3:
-        displayScrollLayer(m_Layer[LAYER_LINE], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 1], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 2], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 3], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 4], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NOW], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT_LAST], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST_NEXT], true);
         break;
     }
 }
 
 void Slot1::setButton(u16 no, bool isDisp, bool isBlink) {
     switch (no) {
-    case 0:
-        m_ButtonBlink[0] = 0;
+    case REEL_L:
+        m_ButtonBlink[REEL_L] = 0;
         if (isBlink) {
-            m_ButtonBlink[0] = BLINK_MOVE;
+            m_ButtonBlink[REEL_L] = BLINK_MOVE;
         }
         if (isDisp) {
             displayScrollLayer(m_Layer[LAYER_BUTTON_L], true);
-            m_ButtonBlink[0] |= BLINK_DISP;
+            m_ButtonBlink[REEL_L] |= BLINK_DISP;
         } else {
             displayScrollLayer(m_Layer[LAYER_BUTTON_L], false);
         }
         break;
-    case 1:
-        m_ButtonBlink[1] = 0;
+    case REEL_S:
+        m_ButtonBlink[REEL_S] = 0;
         if (isBlink) {
-            m_ButtonBlink[1] = BLINK_MOVE;
+            m_ButtonBlink[REEL_S] = BLINK_MOVE;
         }
         if (isDisp) {
             displayScrollLayer(m_Layer[LAYER_BUTTON_S], true);
-            m_ButtonBlink[1] |= BLINK_DISP;
+            m_ButtonBlink[REEL_S] |= BLINK_DISP;
         } else {
             displayScrollLayer(m_Layer[LAYER_BUTTON_S], false);
         }
         break;
-    case 2:
-        m_ButtonBlink[2] = 0;
+    case REEL_R:
+        m_ButtonBlink[REEL_R] = 0;
         if (isBlink) {
-            m_ButtonBlink[2] = BLINK_MOVE;
+            m_ButtonBlink[REEL_R] = BLINK_MOVE;
         }
         if (isDisp) {
             displayScrollLayer(m_Layer[LAYER_BUTTON_R], true);
-            m_ButtonBlink[2] |= BLINK_DISP;
+            m_ButtonBlink[REEL_R] |= BLINK_DISP;
         } else {
             displayScrollLayer(m_Layer[LAYER_BUTTON_R], false);
         }
@@ -1230,7 +1230,7 @@ void Slot1::moveButton() {
     for (int i = 0; i < REEL_NUM; i++) {
         if (m_ButtonBlink[i] & BLINK_MOVE) {
             m_ButtonBlink[i]++;
-            if ((m_ButtonBlink[i] & BLINK_COUNT) > 10) {
+            if ((m_ButtonBlink[i] & BLINK_COUNT) > BLINK_TIME_BUTTON) {
                 u16 blink = ~m_ButtonBlink[i] & BLINK_DISP;
                 blink |= BLINK_MOVE;
                 m_ButtonBlink[i] = blink;
@@ -1266,7 +1266,7 @@ void Slot1::set777(bool isDisp, bool isBlink) {
 void Slot1::move777() {
     if (m_777Blink & BLINK_MOVE) {
         m_777Blink++;
-        if ((m_777Blink & BLINK_COUNT) >= 8) {
+        if ((m_777Blink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_777Blink & BLINK_DISP;
             blink |= BLINK_MOVE;
             m_777Blink = blink;
@@ -1307,7 +1307,7 @@ void Slot1::setBar(bool isDisp, bool isBlink) {
 void Slot1::moveBar() {
     if (m_BarBlink & BLINK_MOVE) {
         m_BarBlink++;
-        if ((m_BarBlink & BLINK_COUNT) >= 8) {
+        if ((m_BarBlink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_BarBlink & BLINK_DISP;
             blink |= BLINK_MOVE;
             m_BarBlink = blink;
@@ -1348,7 +1348,7 @@ void Slot1::setTreasure(bool isDisp, bool isBlink) {
 void Slot1::moveTreasure() {
     if (m_TreasureBlink & BLINK_MOVE) {
         m_TreasureBlink++;
-        if ((m_TreasureBlink & BLINK_COUNT) >= 8) {
+        if ((m_TreasureBlink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_TreasureBlink & BLINK_DISP;
             blink |= BLINK_MOVE;
             m_TreasureBlink = blink;
@@ -1383,7 +1383,7 @@ void Slot1::setPrize(bool isDisp, bool isBlink) {
 void Slot1::movePrizeLight() {
     if (m_PrizeBlink & BLINK_MOVE) {
         m_PrizeBlink++;
-        if ((m_PrizeBlink & BLINK_COUNT) >= 8) {
+        if ((m_PrizeBlink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_PrizeBlink & BLINK_DISP;
             blink |= BLINK_MOVE;
             m_PrizeBlink = blink;
@@ -1397,7 +1397,13 @@ void Slot1::movePrizeLight() {
 }
 
 void Slot1::setWindow(u16 line, bool isDisp, bool isBlink) {
-    int windows[LINE_NUM][REEL_NUM] = {{2, 3, 4}, {5, 6, 7}, {8, 9, 10}, {2, 6, 10}, {8, 6, 4}};
+    int windows[LINE_NUM][REEL_NUM] = {
+        {LAYER_WINDOW, LAYER_WINDOW + 1, LAYER_WINDOW + 2},
+        {LAYER_WINDOW + 3, LAYER_WINDOW + 4, LAYER_WINDOW + 5},
+        {LAYER_WINDOW + 6, LAYER_WINDOW + 7, LAYER_WINDOW + 8},
+        {LAYER_WINDOW, LAYER_WINDOW + 4, LAYER_WINDOW + 8},
+        {LAYER_WINDOW + 6, LAYER_WINDOW + 4, LAYER_WINDOW + 2}
+    };
     if (line < LINE_NUM) {
         m_WindowBlink = line << BLINK_NO_SHIFT;
         if (isBlink) {
@@ -1421,8 +1427,14 @@ void Slot1::setWindow(u16 line, bool isDisp, bool isBlink) {
 void Slot1::moveWindow() {
     if (m_WindowBlink & BLINK_MOVE) {
         m_WindowBlink++;
-        if ((m_WindowBlink & BLINK_NO_COUNT) > 20) {
-            int windows[LINE_NUM][REEL_NUM] = {{2, 3, 4}, {5, 6, 7}, {8, 9, 10}, {2, 6, 10}, {8, 6, 4}};
+        if ((m_WindowBlink & BLINK_NO_COUNT) > BLINK_TIME_WINDOW) {
+            int windows[LINE_NUM][REEL_NUM] = {
+                {LAYER_WINDOW, LAYER_WINDOW + 1, LAYER_WINDOW + 2},
+                {LAYER_WINDOW + 3, LAYER_WINDOW + 4, LAYER_WINDOW + 5},
+                {LAYER_WINDOW + 6, LAYER_WINDOW + 7, LAYER_WINDOW + 8},
+                {LAYER_WINDOW, LAYER_WINDOW + 4, LAYER_WINDOW + 8},
+                {LAYER_WINDOW + 6, LAYER_WINDOW + 4, LAYER_WINDOW + 2}
+            };
             u16 blink = ~m_WindowBlink & BLINK_DISP;
             blink |= m_WindowBlink & (BLINK_NO << BLINK_NO_SHIFT);
             blink |= BLINK_MOVE;
@@ -1444,7 +1456,7 @@ void Slot1::moveWindow() {
 }
 
 void Slot1::setLine(u16 line, bool isDisp, bool isBlink) {
-    int layers[LINE_NUM] = {LAYER_LINE + 1, LAYER_LINE, LAYER_LINE + 2, LAYER_LINE + 3, LAYER_LINE + 4};
+    int layers[LINE_NUM] = {LAYER_LINE_NEXT, LAYER_LINE_NOW, LAYER_LINE_LAST, LAYER_LINE_NEXT_LAST, LAYER_LINE_LAST_NEXT};
     if (line < LINE_NUM) {
         m_LineBlink = line << BLINK_NO_SHIFT;
         if (isBlink) {
@@ -1466,8 +1478,8 @@ void Slot1::setLine(u16 line, bool isDisp, bool isBlink) {
 void Slot1::moveLine() {
     if (m_LineBlink & BLINK_MOVE) {
         m_LineBlink++;
-        if ((m_LineBlink & BLINK_NO_COUNT) >= 8) {
-            int layers[LINE_NUM] = {LAYER_LINE + 1, LAYER_LINE, LAYER_LINE + 2, LAYER_LINE + 3, LAYER_LINE + 4};
+        if ((m_LineBlink & BLINK_NO_COUNT) >= BLINK_TIME) {
+            int layers[LINE_NUM] = {LAYER_LINE_NEXT, LAYER_LINE_NOW, LAYER_LINE_LAST, LAYER_LINE_NEXT_LAST, LAYER_LINE_LAST_NEXT};
             u16 blink = ~m_LineBlink & BLINK_DISP;
             blink |= m_LineBlink & (BLINK_NO << BLINK_NO_SHIFT);
             blink |= BLINK_MOVE;
@@ -1507,7 +1519,7 @@ void Slot1::setChance(u16 no, bool isDisp) {
 void Slot1::moveChance() {
     if (m_ChanceBlink & BLINK_MOVE) {
         m_ChanceBlink++;
-        if ((m_ChanceBlink & BLINK_COUNT) >= 8) {
+        if ((m_ChanceBlink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_ChanceBlink & BLINK_DISP;
             blink |= m_ChanceBlink & (1 << BLINK_NO_SHIFT);
             blink |= BLINK_MOVE;

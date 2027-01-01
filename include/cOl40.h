@@ -37,6 +37,23 @@ public:
         LOOK_BROKEN = 4
     };
 
+    /* the layers of its meshes: the first one of each part, LOOK_WHOLE; the others follow in the order of eLook. What is broken shows the last one */
+    enum {
+        LAYER_BODY = 0,
+        LAYER_FRONT = 1,
+        LAYER_FRONT_2 = 6, /* changes with LAYER_FRONT, until LOOK_DAMAGE_2 */
+        LAYER_LEFT = 11,
+        LAYER_RIGHT = 16,
+        LAYER_BACK = 21,
+        LAYER_BACK_2 = 26, /* as LAYER_FRONT_2 */
+        LAYER_BACK_GLASS = 30, /* the glasses and the top go until LOOK_DAMAGE_1, then nothing is left */
+        LAYER_LEFT_GLASS = 36,
+        LAYER_RIGHT_GLASS = 40,
+        LAYER_TOP_BACK = 46,
+        LAYER_TOP_FRONT = 50,
+        LAYER_BODY_BROKEN = 128
+    };
+
     /* m_PartStep: what was shown last. PART_FRONT: a eLook; the sides with a glass and the two at the top: */
     enum {
         STEP_GLASS_WHOLE = 0,

@@ -24,15 +24,15 @@ void SlotId::initialize(eIdNo no) {
     for (i = 0; i < WORK_NUM; i++) {
         m_Work[i].Initialize(m_Id.getIDWork(i));
     }
-    m_MessId.initialize((eIdData)ID_DATA_NO, (eIdNo)2);
+    m_MessId.initialize((eIdData)ID_DATA_NO, (eIdNo)ID_MESS);
     m_MessId.restartAnim();
     for (i = 0; i < MESS_WORK_NUM; i++) {
         m_MessWork[i].Initialize(m_MessId.getIDWork(i));
     }
     if (Sys.m_RoomNo == 5) { /* both branches do the same */
-        m_MessWork[1].SetMessNo(0x1001);
+        m_MessWork[MESS_WORK_TEXT].SetMessNo(MESS_TICKET);
     } else {
-        m_MessWork[1].SetMessNo(0x1001);
+        m_MessWork[MESS_WORK_TEXT].SetMessNo(MESS_TICKET);
     }
     m_Work[WORK_CHIP].SetNumber(0);
     reset();
@@ -140,43 +140,43 @@ void SlotId::setLight(u8 type) {
 }
 
 void SlotId::setBonusDisp(bool isDisp) {
-    setDisp(2, isDisp);
-    setDisp(3, isDisp);
-    setDisp(4, isDisp);
-    setDisp(5, isDisp);
-    setDisp(6, isDisp);
-    setDisp(7, isDisp);
-    setDisp(8, isDisp);
+    setDisp(WORK_BONUS, isDisp);
+    setDisp(WORK_PAYOUT_777, isDisp);
+    setDisp(WORK_PAYOUT_BAR, isDisp);
+    setDisp(WORK_PAYOUT_BELZE, isDisp);
+    setDisp(WORK_PAYOUT_SHANNON, isDisp);
+    setDisp(WORK_PAYOUT_ELVIS, isDisp);
+    setDisp(WORK_PAYOUT_ZAKO, isDisp);
 }
 
-void SlotId::setNumber3(int number) {
-    m_Work[3].SetNumber(number);
+void SlotId::setPayout777(int number) {
+    m_Work[WORK_PAYOUT_777].SetNumber(number);
 }
 
-void SlotId::setNumber4(int number) {
-    m_Work[4].SetNumber(number);
+void SlotId::setPayoutBar(int number) {
+    m_Work[WORK_PAYOUT_BAR].SetNumber(number);
 }
 
-void SlotId::setNumber5(int number) {
-    m_Work[5].SetNumber(number);
+void SlotId::setPayoutBelze(int number) {
+    m_Work[WORK_PAYOUT_BELZE].SetNumber(number);
 }
 
-void SlotId::setNumber6(int number) {
-    m_Work[6].SetNumber(number);
+void SlotId::setPayoutShannon(int number) {
+    m_Work[WORK_PAYOUT_SHANNON].SetNumber(number);
 }
 
-void SlotId::setNumber7(int number) {
-    m_Work[7].SetNumber(number);
+void SlotId::setPayoutElvis(int number) {
+    m_Work[WORK_PAYOUT_ELVIS].SetNumber(number);
 }
 
-void SlotId::setNumber8(int number) {
-    m_Work[8].SetNumber(number);
+void SlotId::setPayoutZako(int number) {
+    m_Work[WORK_PAYOUT_ZAKO].SetNumber(number);
 }
 
 void SlotId::setMess(int no, bool isDisp) {
-    m_MessWork[1].SetMessNo(no);
-    setMessDisp(0, isDisp);
-    setMessDisp(1, isDisp);
+    m_MessWork[MESS_WORK_TEXT].SetMessNo(no);
+    setMessDisp(MESS_WORK_BACK, isDisp);
+    setMessDisp(MESS_WORK_TEXT, isDisp);
 }
 
 SlotStick::SlotStick() {
@@ -204,7 +204,7 @@ void SlotStick::move() {
         m_pObj->setRotSpeed(cVec(0.08726645f, 0.0f, 0.0f));
         m_Timer = FRAMES;
         setStep(STEP_DOWN_MOVE);
-        Snd.SeCall((eSeBlk)2, 0, (f32 *)m_pObj->m_pPos, 0, 0);
+        Snd.SeCall(SE_BLK_2, SE_DOWN, (f32 *)m_pObj->m_pPos, 0, 0);
     case STEP_DOWN_MOVE:
         if (countDown()) {
             m_pObj->setRotSpeed(cVec(0.0f, 0.0f, 0.0f));

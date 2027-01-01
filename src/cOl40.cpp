@@ -500,18 +500,18 @@ void cOl40::breakAll() {
 }
 
 void cOl40::setBodyLook(int look) {
-    setMeshDispFromLayer(0, false);
-    setMeshDispFromLayer(128, false);
+    setMeshDispFromLayer(LAYER_BODY, false);
+    setMeshDispFromLayer(LAYER_BODY_BROKEN, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(0, true);
+        setMeshDispFromLayer(LAYER_BODY, true);
         break;
     case LOOK_BROKEN:
         startPiece(16);
         startPiece(17);
         startPiece(18);
         startPiece(19);
-        setMeshDispFromLayer(128, true);
+        setMeshDispFromLayer(LAYER_BODY_BROKEN, true);
         SetEffect(eEffDataType_Ol40, eEffId_1, this, 0, -1, (cObj *)-1);
         Snd.SeCall(SE_BLK_2, SE_BODY_BREAK, *this, 0, 0, 0, 0);
         Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
@@ -520,33 +520,33 @@ void cOl40::setBodyLook(int look) {
 }
 
 void cOl40::setFrontLook(int look) {
-    setMeshDispFromLayer(1, false);
-    setMeshDispFromLayer(2, false);
-    setMeshDispFromLayer(3, false);
-    setMeshDispFromLayer(4, false);
-    setMeshDispFromLayer(6, false);
-    setMeshDispFromLayer(7, false);
-    setMeshDispFromLayer(8, false);
+    setMeshDispFromLayer(LAYER_FRONT, false);
+    setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_1, false);
+    setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_2, false);
+    setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_3, false);
+    setMeshDispFromLayer(LAYER_FRONT_2, false);
+    setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_1, false);
+    setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_2, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(1, true);
-        setMeshDispFromLayer(6, true);
+        setMeshDispFromLayer(LAYER_FRONT, true);
+        setMeshDispFromLayer(LAYER_FRONT_2, true);
         break;
     case LOOK_DAMAGE_1:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(2, true);
-        setMeshDispFromLayer(7, true);
+        setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_1, true);
+        setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_1, true);
         break;
     case LOOK_DAMAGE_2:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(3, true);
-        setMeshDispFromLayer(8, true);
+        setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_2, true);
+        setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_2, true);
         break;
     case LOOK_DAMAGE_3:
         SetEffect(eEffDataType_Ol40, eEffId_7, this, 0, -1, (cObj *)-1);
         Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(4, true);
-        setMeshDispFromLayer(8, true);
+        setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_3, true);
+        setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_2, true);
         startPiece(0);
         startPiece(1);
         startPiece(2);
@@ -555,8 +555,8 @@ void cOl40::setFrontLook(int look) {
         SetEffect(eEffDataType_Ol40, eEffId_8, this, 0, -1, (cObj *)-1);
         Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
         Snd.SeCall(SE_BLK_2, SE_FRONT_BREAK, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(4, true);
-        setMeshDispFromLayer(8, true);
+        setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_3, true);
+        setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_2, true);
         startPiece(3);
         startPiece(4);
         startPiece(5);
@@ -566,14 +566,14 @@ void cOl40::setFrontLook(int look) {
 }
 
 void cOl40::setBackGlassLook(int look) {
-    setMeshDispFromLayer(30, false);
-    setMeshDispFromLayer(31, false);
+    setMeshDispFromLayer(LAYER_BACK_GLASS, false);
+    setMeshDispFromLayer(LAYER_BACK_GLASS + LOOK_DAMAGE_1, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(30, true);
+        setMeshDispFromLayer(LAYER_BACK_GLASS, true);
         break;
     case LOOK_DAMAGE_1:
-        setMeshDispFromLayer(31, true);
+        setMeshDispFromLayer(LAYER_BACK_GLASS + LOOK_DAMAGE_1, true);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_3, this, 0, -1, (cObj *)-1);
@@ -583,40 +583,40 @@ void cOl40::setBackGlassLook(int look) {
 }
 
 void cOl40::setBackLook(int look) {
-    setMeshDispFromLayer(21, false);
-    setMeshDispFromLayer(22, false);
-    setMeshDispFromLayer(23, false);
-    setMeshDispFromLayer(24, false);
-    setMeshDispFromLayer(26, false);
-    setMeshDispFromLayer(27, false);
-    setMeshDispFromLayer(28, false);
+    setMeshDispFromLayer(LAYER_BACK, false);
+    setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_1, false);
+    setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_2, false);
+    setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_3, false);
+    setMeshDispFromLayer(LAYER_BACK_2, false);
+    setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_1, false);
+    setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_2, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(21, true);
-        setMeshDispFromLayer(26, true);
+        setMeshDispFromLayer(LAYER_BACK, true);
+        setMeshDispFromLayer(LAYER_BACK_2, true);
         break;
     case LOOK_DAMAGE_1:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(22, true);
-        setMeshDispFromLayer(27, true);
+        setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_1, true);
+        setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_1, true);
         break;
     case LOOK_DAMAGE_2:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(23, true);
-        setMeshDispFromLayer(28, true);
+        setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_2, true);
+        setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_2, true);
         break;
     case LOOK_DAMAGE_3:
         SetEffect(eEffDataType_Ol40, eEffId_9, this, 0, -1, (cObj *)-1);
         Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(24, true);
-        setMeshDispFromLayer(28, true);
+        setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_3, true);
+        setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_2, true);
         startPiece(7);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_10, this, 0, -1, (cObj *)-1);
         Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(24, true);
-        setMeshDispFromLayer(28, true);
+        setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_3, true);
+        setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_2, true);
         startPiece(8);
         startPiece(9);
         startPiece(10);
@@ -626,14 +626,14 @@ void cOl40::setBackLook(int look) {
 }
 
 void cOl40::setLeftGlassLook(int look) {
-    setMeshDispFromLayer(36, false);
-    setMeshDispFromLayer(37, false);
+    setMeshDispFromLayer(LAYER_LEFT_GLASS, false);
+    setMeshDispFromLayer(LAYER_LEFT_GLASS + LOOK_DAMAGE_1, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(36, true);
+        setMeshDispFromLayer(LAYER_LEFT_GLASS, true);
         break;
     case LOOK_DAMAGE_1:
-        setMeshDispFromLayer(37, true);
+        setMeshDispFromLayer(LAYER_LEFT_GLASS + LOOK_DAMAGE_1, true);
         break;
     case LOOK_BROKEN:
         Snd.SeCall(SE_BLK_2, SE_LEFT_GLASS_BREAK, *this, 0, 0, 0, 0);
@@ -644,30 +644,30 @@ void cOl40::setLeftGlassLook(int look) {
 }
 
 void cOl40::setLeftLook(int look) {
-    setMeshDispFromLayer(11, false);
-    setMeshDispFromLayer(12, false);
-    setMeshDispFromLayer(13, false);
-    setMeshDispFromLayer(14, false);
+    setMeshDispFromLayer(LAYER_LEFT, false);
+    setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_1, false);
+    setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_2, false);
+    setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_3, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(11, true);
+        setMeshDispFromLayer(LAYER_LEFT, true);
         break;
     case LOOK_DAMAGE_1:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(12, true);
+        setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_1, true);
         break;
     case LOOK_DAMAGE_2:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(13, true);
+        setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_2, true);
         break;
     case LOOK_DAMAGE_3:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(14, true);
+        setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_3, true);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_0C, this, 0, -1, (cObj *)-1);
         Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(14, true);
+        setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_3, true);
         startPiece(12);
         startPiece(13);
         break;
@@ -675,14 +675,14 @@ void cOl40::setLeftLook(int look) {
 }
 
 void cOl40::setRightGlassLook(int look) {
-    setMeshDispFromLayer(40, false);
-    setMeshDispFromLayer(41, false);
+    setMeshDispFromLayer(LAYER_RIGHT_GLASS, false);
+    setMeshDispFromLayer(LAYER_RIGHT_GLASS + LOOK_DAMAGE_1, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(40, true);
+        setMeshDispFromLayer(LAYER_RIGHT_GLASS, true);
         break;
     case LOOK_DAMAGE_1:
-        setMeshDispFromLayer(41, true);
+        setMeshDispFromLayer(LAYER_RIGHT_GLASS + LOOK_DAMAGE_1, true);
         break;
     case LOOK_BROKEN:
         Snd.SeCall(SE_BLK_2, SE_GLASS, *this, 0, 0, 0, 0);
@@ -692,30 +692,30 @@ void cOl40::setRightGlassLook(int look) {
 }
 
 void cOl40::setRightLook(int look) {
-    setMeshDispFromLayer(16, false);
-    setMeshDispFromLayer(17, false);
-    setMeshDispFromLayer(18, false);
-    setMeshDispFromLayer(19, false);
+    setMeshDispFromLayer(LAYER_RIGHT, false);
+    setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_1, false);
+    setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_2, false);
+    setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_3, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(16, true);
+        setMeshDispFromLayer(LAYER_RIGHT, true);
         break;
     case LOOK_DAMAGE_1:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(17, true);
+        setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_1, true);
         break;
     case LOOK_DAMAGE_2:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(18, true);
+        setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_2, true);
         break;
     case LOOK_DAMAGE_3:
         Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(19, true);
+        setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_3, true);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_0B, this, 0, -1, (cObj *)-1);
         Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
-        setMeshDispFromLayer(19, true);
+        setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_3, true);
         startPiece(14);
         startPiece(15);
         break;
@@ -723,14 +723,14 @@ void cOl40::setRightLook(int look) {
 }
 
 void cOl40::setTopFrontLook(int look) {
-    setMeshDispFromLayer(50, false);
-    setMeshDispFromLayer(51, false);
+    setMeshDispFromLayer(LAYER_TOP_FRONT, false);
+    setMeshDispFromLayer(LAYER_TOP_FRONT + LOOK_DAMAGE_1, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(50, true);
+        setMeshDispFromLayer(LAYER_TOP_FRONT, true);
         break;
     case LOOK_DAMAGE_1:
-        setMeshDispFromLayer(51, true);
+        setMeshDispFromLayer(LAYER_TOP_FRONT + LOOK_DAMAGE_1, true);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_2, this, 0, -1, (cObj *)-1);
@@ -740,14 +740,14 @@ void cOl40::setTopFrontLook(int look) {
 }
 
 void cOl40::setTopBackLook(int look) {
-    setMeshDispFromLayer(46, false);
-    setMeshDispFromLayer(47, false);
+    setMeshDispFromLayer(LAYER_TOP_BACK, false);
+    setMeshDispFromLayer(LAYER_TOP_BACK + LOOK_DAMAGE_1, false);
     switch (look) {
     case LOOK_WHOLE:
-        setMeshDispFromLayer(46, true);
+        setMeshDispFromLayer(LAYER_TOP_BACK, true);
         break;
     case LOOK_DAMAGE_1:
-        setMeshDispFromLayer(47, true);
+        setMeshDispFromLayer(LAYER_TOP_BACK + LOOK_DAMAGE_1, true);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_6, this, 0, -1, (cObj *)-1);

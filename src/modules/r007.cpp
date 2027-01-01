@@ -56,7 +56,7 @@ void R007Init() {
 }
 
 void R007Move() {
-    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & 0x33000000000)) { /* GUESS: gold for the developers */
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & KEY_TEST_GOLD)) {
         CoreSave.addGold(1000, false);
     }
     Game.m_NoSubScrTime = 15;

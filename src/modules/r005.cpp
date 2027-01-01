@@ -60,20 +60,20 @@ static void initSlot() {
     objScroll *reelR = (objScroll *)scrArray.SearchScroll("drum_r");
     objScroll *stick = (objScroll *)scrArray.SearchScroll("stick");
     Room()->Initialize(0, reelL, pattL, reelS, pattS, reelR, pattR, sizeof(pattL) / sizeof(pattL[0]), stick);
-    Room()->m_Payout[0] = 100;
-    Room()->m_Payout[1] = 10000;
-    Room()->m_Payout[2] = 5000;
-    Room()->m_Payout[3] = 700;
-    Room()->m_Payout[4] = 700;
-    Room()->m_Payout[5] = 700;
-    Room()->m_Payout[6] = 700;
-    Room()->m_Payout[7] = 60;
-    Room()->m_Payout[8] = 80;
-    Room()->m_Payout[9] = 80;
-    Room()->m_Payout[10] = 4;
-    Room()->m_Payout[11] = 4;
-    Room()->m_Payout[12] = 4;
-    Room()->m_Payout[13] = 4;
+    Room()->m_Payout[SlotMachine::PAYOUT_PRICE] = 100;
+    Room()->m_Payout[SlotMachine::PAYOUT_777] = 10000;
+    Room()->m_Payout[SlotMachine::PAYOUT_BAR] = 5000;
+    Room()->m_Payout[SlotMachine::PAYOUT_BELZE] = 700;
+    Room()->m_Payout[SlotMachine::PAYOUT_SHANNON] = 700;
+    Room()->m_Payout[SlotMachine::PAYOUT_ELVIS] = 700;
+    Room()->m_Payout[SlotMachine::PAYOUT_ZAKO] = 700;
+    Room()->m_Payout[SlotMachine::PAYOUT_RATE_777] = 60;
+    Room()->m_Payout[SlotMachine::PAYOUT_RATE_TREASURE] = 80;
+    Room()->m_Payout[SlotMachine::PAYOUT_RATE_BAR] = 80;
+    Room()->m_Payout[SlotMachine::PAYOUT_RATE_OTHER] = 4;
+    Room()->m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 1] = 4;
+    Room()->m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 2] = 4;
+    Room()->m_Payout[SlotMachine::PAYOUT_RATE_OTHER + 3] = 4;
 }
 
 static void hideLayers() {

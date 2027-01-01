@@ -25,9 +25,9 @@ Slot2::Slot2() : m_Flag(0) {
 void Slot2::Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pattL, objScroll *reelS, SlotReelBase::ePattId *pattS, objScroll *reelR,
                        SlotReelBase::ePattId *pattR, u16 pattNum, objScroll *stick) {
     if (reelL && reelS && reelR && pattL && pattS && pattR && stick && pattNum <= SlotReelBase::PATT_MAX) {
-        m_Reel[0].initialize(reelL, pattL, pattNum);
-        m_Reel[1].initialize(reelS, pattS, pattNum);
-        m_Reel[2].initialize(reelR, pattR, pattNum);
+        m_Reel[REEL_L].initialize(reelL, pattL, pattNum);
+        m_Reel[REEL_S].initialize(reelS, pattS, pattNum);
+        m_Reel[REEL_R].initialize(reelR, pattR, pattNum);
         m_Stick.initialize(stick);
         m_AtNo = atNo;
         setDisp(false);
@@ -41,7 +41,7 @@ void Slot2::Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pattL,
 }
 
 void Slot2::SetActBtn() {
-    g_ActBtn.set(SCE_PRIORITY_4, (eActType)21, ACT_BTN_TYPE_0, (void *)startTask, this, ACT_FUNC_CALL);
+    g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_SLOT_MACHINE, ACT_BTN_TYPE_0, (void *)startTask, this, ACT_FUNC_CALL);
 }
 
 int Slot2::startTask(Slot2 *pSlot) {
@@ -53,11 +53,11 @@ void Slot2::mainTask(Slot2 *pSlot) {
     g_Sce->startSoftEvent(SOFT_EVENT_0);
     bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_KEY);
     Snd.BattleBgmAllPause(20.0f);
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
         g_Sce->sleep(1);
     }
-    Snd.BgmEventStart((eBgmReqNo)49, 0, 0);
+    Snd.BgmEventStart((eBgmReqNo)BGM_PLAY, 0, 0);
     Sys.m_FrameRate = 1;
     pSlot->m_Flag = 0;
     pSlot->setStep(STEP_BET);
@@ -66,11 +66,11 @@ void Slot2::mainTask(Slot2 *pSlot) {
     pSlot->setBar(false, false);
     pSlot->setTreasure(false, false);
     pSlot->setPrize(false, false);
-    pSlot->m_Id.initialize((eIdNo)1);
+    pSlot->m_Id.initialize((eIdNo)SlotId::ID_SLOT2);
     pSlot->m_Id.setGold(CoreSave.getGold());
     pSlot->setDisp(true);
     pSlot->setCamera(cVec(1.5f, 113.59f, 505.7248f), cVec(1.5f, 113.59f, 94.0056f));
-    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     while (1) {
         if (Fade.isEnd()) {
             Fade.kill();
@@ -84,8 +84,8 @@ void Slot2::mainTask(Slot2 *pSlot) {
         pSlot->move();
         g_Sce->sleep(1);
     }
-    Snd.BgmEventFade((eBgmReqNo)49, 15.0f, 0.0f, -1.0f);
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Snd.BgmEventFade((eBgmReqNo)BGM_PLAY, 15.0f, 0.0f, -1.0f);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
         pSlot->m_Id.move();
         pSlot->m_Id.trans();
@@ -97,7 +97,7 @@ void Slot2::mainTask(Slot2 *pSlot) {
     CoreSave.initAddGold();
     pSlot->setDisp(false);
     pSlot->resetCamera();
-    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     g_Sce->sleep(15);
     Fade.kill();
     g_SceAt.SetEnable(pSlot->m_AtNo);
@@ -121,9 +121,9 @@ void Slot2::move() {
     movePrizeLight();
     moveLine();
     m_Stick.move();
-    m_Reel[0].move();
-    m_Reel[1].move();
-    m_Reel[2].move();
+    m_Reel[REEL_L].move();
+    m_Reel[REEL_S].move();
+    m_Reel[REEL_R].move();
     m_Id.setGold(CoreSave.getGold());
     m_Id.move();
     m_Id.trans();
@@ -135,12 +135,12 @@ void Slot2::move() {
 void Slot2::moveBet() {
     switch (m_SubStep) {
     case BET_INIT:
-        m_Id.setNumber3(m_Payout[PAYOUT_777]);
-        m_Id.setNumber4(m_Payout[PAYOUT_BAR]);
-        m_Id.setNumber5(m_Payout[PAYOUT_BELZE]);
-        m_Id.setNumber6(m_Payout[PAYOUT_SHANNON]);
-        m_Id.setNumber7(m_Payout[PAYOUT_ELVIS]);
-        m_Id.setNumber8(m_Payout[PAYOUT_ZAKO]);
+        m_Id.setPayout777(m_Payout[PAYOUT_777]);
+        m_Id.setPayoutBar(m_Payout[PAYOUT_BAR]);
+        m_Id.setPayoutBelze(m_Payout[PAYOUT_BELZE]);
+        m_Id.setPayoutShannon(m_Payout[PAYOUT_SHANNON]);
+        m_Id.setPayoutElvis(m_Payout[PAYOUT_ELVIS]);
+        m_Id.setPayoutZako(m_Payout[PAYOUT_ZAKO]);
         m_BetNum = 0;
         setLine(false, false);
         dispBet();
@@ -148,18 +148,18 @@ void Slot2::moveBet() {
         setBar(false, false);
         setTreasure(false, false);
         setPrize(false, false);
-        m_Reel[0].setStep(SlotReelBase::STEP_INIT);
-        m_Reel[1].setStep(SlotReelBase::STEP_INIT);
-        m_Reel[2].setStep(SlotReelBase::STEP_INIT);
+        m_Reel[REEL_L].setStep(SlotReelBase::STEP_INIT);
+        m_Reel[REEL_S].setStep(SlotReelBase::STEP_INIT);
+        m_Reel[REEL_R].setStep(SlotReelBase::STEP_INIT);
         m_SubStep++;
     case BET_WAIT:
-        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & 0x0000033000000000UL)) {
-            CoreSave.addGold(1000, false);
+        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & KEY_TEST_GOLD)) {
+            CoreSave.addGold(TEST_GOLD, false);
         }
-        if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_READY) && bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_READY) &&
-            bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_READY)) {
+        if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_READY) && bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_READY) &&
+            bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_READY)) {
             if (m_BetNum == 0 && (Sys.m_Key.m_Push & KEY_SLOT2_CANCEL)) {
-                Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
                 setStep(STEP_END);
             } else if (Sys.m_Key.m_Push & KEY_SLOT_BET) {
                 if (m_BetNum < BET_MAX) {
@@ -167,7 +167,7 @@ void Slot2::moveBet() {
                         m_BetNum++;
                         CoreSave.subGold(m_Payout[PAYOUT_PRICE]);
                         dispBet();
-                        Snd.SeCall(SE_BLK_0, 0x15F, -1, -1, 0, 0);
+                        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
                     }
                 }
             } else if (Sys.m_Key.m_Push & KEY_SLOT2_CANCEL) {
@@ -175,14 +175,14 @@ void Slot2::moveBet() {
                     m_BetNum--;
                     CoreSave.addGold(m_Payout[PAYOUT_PRICE], false);
                     dispBet();
-                    Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
                 }
             } else if (m_BetNum != 0 && (Sys.m_Key.m_Push & KEY_SLOT2_START)) {
                 setStep(STEP_START);
             } else if (Sys.m_Key.m_Push & KEY_SLOT_HELP) {
                 m_Id.setLight(SlotId::LIGHT_ON);
                 m_Timer = 15;
-                Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_SubStep++;
             }
         }
@@ -212,43 +212,43 @@ void Slot2::moveBet() {
 
 void Slot2::moveStart() {
     switch (m_SubStep) {
-    case 0:
+    case START_INIT:
         m_Stick.setStep(SlotStick::STEP_DOWN);
         m_SubStep++;
-    case 1:
+    case START_REEL_L:
         if (bitTest(m_Stick.m_Flag, SlotStick::FLAG_DOWN)) {
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_RotSe = Snd.SeCall(SE_BLK_2, 1, pos.v, 0, 0);
-            if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_READY)) {
-                m_Reel[0].setStep(SlotReelBase::STEP_START);
+            m_Reel[REEL_L].getPos(pos);
+            m_RotSe = Snd.SeCall(SE_BLK_2, SE_ROT, pos.v, 0, 0);
+            if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_READY)) {
+                m_Reel[REEL_L].setStep(SlotReelBase::STEP_START);
             }
             m_Timer = 5;
             m_SubStep++;
         }
         break;
-    case 2:
+    case START_REEL_S:
         if (countDown()) {
-            SlotReelBase *reel = &m_Reel[1];
-            if (bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_READY)) {
+            SlotReelBase *reel = &m_Reel[REEL_S];
+            if (bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_READY)) {
                 reel->setStep(SlotReelBase::STEP_START);
             }
             m_Timer = 5;
             m_SubStep++;
         }
         break;
-    case 3:
+    case START_REEL_R:
         if (countDown()) {
-            SlotReelBase *reel = &m_Reel[2];
-            if (bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_READY)) {
+            SlotReelBase *reel = &m_Reel[REEL_R];
+            if (bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_READY)) {
                 reel->setStep(SlotReelBase::STEP_START);
             }
             m_SubStep++;
         }
         break;
-    case 4:
-        if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_ROT) && bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_ROT) &&
-            bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_ROT)) {
+    case START_WAIT:
+        if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_ROT) && bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_ROT) &&
+            bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_ROT)) {
             setStep(STEP_ROT);
         }
         break;
@@ -280,25 +280,25 @@ void Slot2::moveRot() {
         if (countDown()) {
             if (isDrawn()) {
                 switch (m_Line) {
-                case 0:
-                    m_Reel[0].setStop(m_NextPatt, 1);
+                case LINE_NOW:
+                    m_Reel[REEL_L].setStop(m_NextPatt, SlotReelBase::ROW_NOW);
                     break;
-                case 1:
-                    m_Reel[0].setStop(m_NextPatt, 0);
+                case LINE_NEXT:
+                    m_Reel[REEL_L].setStop(m_NextPatt, SlotReelBase::ROW_NEXT);
                     break;
-                case 2:
-                    m_Reel[0].setStop(m_NextPatt, 2);
+                case LINE_LAST:
+                    m_Reel[REEL_L].setStop(m_NextPatt, SlotReelBase::ROW_LAST);
                     break;
-                case 3:
-                    m_Reel[0].setStop(m_NextPatt, 0);
+                case LINE_NEXT_LAST:
+                    m_Reel[REEL_L].setStop(m_NextPatt, SlotReelBase::ROW_NEXT);
                     break;
-                case 4:
-                    m_Reel[0].setStop(m_NextPatt, 2);
+                case LINE_LAST_NEXT:
+                    m_Reel[REEL_L].setStop(m_NextPatt, SlotReelBase::ROW_LAST);
                     break;
                 }
             }
-            SlotReelBase *reel = &m_Reel[0];
-            if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_ROT)) {
+            SlotReelBase *reel = &m_Reel[REEL_L];
+            if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_ROT)) {
                 reel->setStep(SlotReelBase::STEP_STOP);
             }
             m_Timer = 60;
@@ -309,25 +309,25 @@ void Slot2::moveRot() {
         if (countDown()) {
             if (isDrawn()) {
                 switch (m_Line) {
-                case 0:
-                    m_Reel[1].setStop(m_NextPatt, 1);
+                case LINE_NOW:
+                    m_Reel[REEL_S].setStop(m_NextPatt, SlotReelBase::ROW_NOW);
                     break;
-                case 1:
-                    m_Reel[1].setStop(m_NextPatt, 0);
+                case LINE_NEXT:
+                    m_Reel[REEL_S].setStop(m_NextPatt, SlotReelBase::ROW_NEXT);
                     break;
-                case 2:
-                    m_Reel[1].setStop(m_NextPatt, 2);
+                case LINE_LAST:
+                    m_Reel[REEL_S].setStop(m_NextPatt, SlotReelBase::ROW_LAST);
                     break;
-                case 3:
-                    m_Reel[1].setStop(m_NextPatt, 1);
+                case LINE_NEXT_LAST:
+                    m_Reel[REEL_S].setStop(m_NextPatt, SlotReelBase::ROW_NOW);
                     break;
-                case 4:
-                    m_Reel[1].setStop(m_NextPatt, 1);
+                case LINE_LAST_NEXT:
+                    m_Reel[REEL_S].setStop(m_NextPatt, SlotReelBase::ROW_NOW);
                     break;
                 }
             }
-            SlotReelBase *reel = &m_Reel[1];
-            if (bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_ROT)) {
+            SlotReelBase *reel = &m_Reel[REEL_S];
+            if (bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_ROT)) {
                 reel->setStep(SlotReelBase::STEP_STOP);
             }
             m_Timer = 60;
@@ -338,37 +338,37 @@ void Slot2::moveRot() {
         if (countDown()) {
             if (isDrawn()) {
                 switch (m_Line) {
-                case 0:
-                    m_Reel[2].setStop(m_NextPatt, 1);
+                case LINE_NOW:
+                    m_Reel[REEL_R].setStop(m_NextPatt, SlotReelBase::ROW_NOW);
                     break;
-                case 1:
-                    m_Reel[2].setStop(m_NextPatt, 0);
+                case LINE_NEXT:
+                    m_Reel[REEL_R].setStop(m_NextPatt, SlotReelBase::ROW_NEXT);
                     break;
-                case 2:
-                    m_Reel[2].setStop(m_NextPatt, 2);
+                case LINE_LAST:
+                    m_Reel[REEL_R].setStop(m_NextPatt, SlotReelBase::ROW_LAST);
                     break;
-                case 3:
-                    m_Reel[2].setStop(m_NextPatt, 2);
+                case LINE_NEXT_LAST:
+                    m_Reel[REEL_R].setStop(m_NextPatt, SlotReelBase::ROW_LAST);
                     break;
-                case 4:
-                    m_Reel[2].setStop(m_NextPatt, 0);
+                case LINE_LAST_NEXT:
+                    m_Reel[REEL_R].setStop(m_NextPatt, SlotReelBase::ROW_NEXT);
                     break;
                 }
             } else {
-                m_Reel[2].m_NgPatt[0] = m_Reel[1].m_ResultPatt[0];
-                m_Reel[2].m_NgPatt[1] = m_Reel[1].m_ResultPatt[1];
-                m_Reel[2].m_NgPatt[2] = m_Reel[1].m_ResultPatt[2];
+                m_Reel[REEL_R].m_NgPatt[0] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NEXT];
+                m_Reel[REEL_R].m_NgPatt[1] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_NOW];
+                m_Reel[REEL_R].m_NgPatt[2] = m_Reel[REEL_S].m_ResultPatt[SlotReelBase::ROW_LAST];
             }
-            SlotReelBase *reel = &m_Reel[2];
-            if (bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_ROT)) {
+            SlotReelBase *reel = &m_Reel[REEL_R];
+            if (bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_ROT)) {
                 reel->setStep(SlotReelBase::STEP_STOP);
             }
             m_SubStep++;
         }
         break;
     case ROT_WAIT:
-        if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_STOP) && bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_STOP) &&
-            bitTest(m_Reel[2].m_Flag, SlotReelBase::FLAG_STOP)) {
+        if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_STOP) && bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_STOP) &&
+            bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_STOP)) {
             Snd.SeStop((eSndId)m_RotSe);
             m_SubStep++;
         }
@@ -406,7 +406,7 @@ void Slot2::movePrizeCheck() {
     switch (m_BetNum) {
     case 3:
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_NextPatt == hit[i][0] && m_Reel[1].m_NowPatt == hit[i][1] && m_Reel[2].m_LastPatt == hit[i][2]) {
+            if (m_Reel[REEL_L].m_NextPatt == hit[i][0] && m_Reel[REEL_S].m_NowPatt == hit[i][1] && m_Reel[REEL_R].m_LastPatt == hit[i][2]) {
                 switch (i) {
                 case 0:
                     setStep(STEP_PRIZE, PRIZE_777);
@@ -425,7 +425,7 @@ void Slot2::movePrizeCheck() {
             }
         }
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_LastPatt == hit[i][0] && m_Reel[1].m_NowPatt == hit[i][1] && m_Reel[2].m_NextPatt == hit[i][2]) {
+            if (m_Reel[REEL_L].m_LastPatt == hit[i][0] && m_Reel[REEL_S].m_NowPatt == hit[i][1] && m_Reel[REEL_R].m_NextPatt == hit[i][2]) {
                 switch (i) {
                 case 0:
                     setStep(STEP_PRIZE, PRIZE_777);
@@ -445,7 +445,7 @@ void Slot2::movePrizeCheck() {
         }
     case 2:
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_NextPatt == hit[i][0] && m_Reel[1].m_NextPatt == hit[i][1] && m_Reel[2].m_NextPatt == hit[i][2]) {
+            if (m_Reel[REEL_L].m_NextPatt == hit[i][0] && m_Reel[REEL_S].m_NextPatt == hit[i][1] && m_Reel[REEL_R].m_NextPatt == hit[i][2]) {
                 switch (i) {
                 case 0:
                     setStep(STEP_PRIZE, PRIZE_777);
@@ -464,7 +464,7 @@ void Slot2::movePrizeCheck() {
             }
         }
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_LastPatt == hit[i][0] && m_Reel[1].m_LastPatt == hit[i][1] && m_Reel[2].m_LastPatt == hit[i][2]) {
+            if (m_Reel[REEL_L].m_LastPatt == hit[i][0] && m_Reel[REEL_S].m_LastPatt == hit[i][1] && m_Reel[REEL_R].m_LastPatt == hit[i][2]) {
                 switch (i) {
                 case 0:
                     setStep(STEP_PRIZE, PRIZE_777);
@@ -484,7 +484,7 @@ void Slot2::movePrizeCheck() {
         }
     case 1:
         for (i = 0; i < HIT_NUM; i++) {
-            if (m_Reel[0].m_NowPatt == hit[i][0] && m_Reel[1].m_NowPatt == hit[i][1] && m_Reel[2].m_NowPatt == hit[i][2]) {
+            if (m_Reel[REEL_L].m_NowPatt == hit[i][0] && m_Reel[REEL_S].m_NowPatt == hit[i][1] && m_Reel[REEL_R].m_NowPatt == hit[i][2]) {
                 switch (i) {
                 case 0:
                     setStep(STEP_PRIZE, PRIZE_777);
@@ -508,25 +508,25 @@ void Slot2::movePrizeCheck() {
 
 void Slot2::movePrize777() {
     switch (m_SubStep2) {
-    case 0:
-        SetEffect((eEffDataType)1, (eEffId)1, NULL, NULL, -1, (cObj *)-1);
+    case PAY_INIT:
+        SetEffect(eEffDataType_1, eEffId_1, NULL, NULL, -1, (cObj *)-1);
         setLine(true, true);
         set777(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
-            Snd.BgmEventStart((eBgmReqNo)50, 0, 0);
-            m_AddGold = 100;
-            m_AddNum = m_Payout[PAYOUT_777] / 100;
+            Snd.BgmEventStart((eBgmReqNo)BGM_BIG_PRIZE, 0, 0);
+            m_AddGold = PAY_GOLD_LARGE;
+            m_AddNum = m_Payout[PAYOUT_777] / PAY_GOLD_LARGE;
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -538,7 +538,7 @@ void Slot2::movePrize777() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -546,29 +546,29 @@ void Slot2::movePrize777() {
 
 void Slot2::movePrizeTreasure() {
     switch (m_SubStep2) {
-    case 0:
+    case TICKET_INIT:
         m_Timer = 120;
         m_SubStep2++;
         break;
-    case 1:
-        SetEffect((eEffDataType)1, (eEffId)2, NULL, NULL, -1, (cObj *)-1);
+    case TICKET_START:
+        SetEffect(eEffDataType_1, eEffId_2, NULL, NULL, -1, (cObj *)-1);
         setLine(true, true);
         setTreasure(true, true);
-        Snd.BgmEventStart((eBgmReqNo)50, 0, 0);
+        Snd.BgmEventStart((eBgmReqNo)BGM_BIG_PRIZE, 0, 0);
         m_SubStep2++;
         break;
-    case 2:
+    case TICKET_ADD:
         if (countDown()) {
             if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_CASINO_TICKET)) {
                 CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_CASINO_TICKET;
                 if (Sys.m_Language == cSys::LANGUAGE_JP || Sys.m_RoomNo == 5) {
-                    m_Id.setMess(0x1001, true);
+                    m_Id.setMess(SlotId::MESS_TICKET, true);
                 } else if (Sys.m_RoomNo == 6) {
-                    m_Id.setMess(0x1001, true);
+                    m_Id.setMess(SlotId::MESS_TICKET, true);
                 }
                 m_SubStep2++;
             } else {
-                m_SubStep2 = 4;
+                m_SubStep2 = TICKET_CHECK_MAX;
             }
             CoreSave.addCasinoTicket(1);
             Cockpit->m_Item.setTicketNum(CoreSave.getCasinoTicketNum());
@@ -576,42 +576,42 @@ void Slot2::movePrizeTreasure() {
             setTreasure(false, false);
         }
         break;
-    case 3:
+    case TICKET_MESS:
         if (Sys.m_Key.m_Push & KEY_SLOT_ANY) {
             m_Timer = 30;
             if (Sys.m_Language == cSys::LANGUAGE_JP || Sys.m_RoomNo == 5) {
-                m_Id.setMess(0x1001, false);
+                m_Id.setMess(SlotId::MESS_TICKET, false);
             } else if (Sys.m_RoomNo == 6) {
-                m_Id.setMess(0x1001, false);
+                m_Id.setMess(SlotId::MESS_TICKET, false);
             }
             m_SubStep2++;
         }
         break;
-    case 4:
-        if (CoreSave.getCasinoTicketNum() >= 9) {
+    case TICKET_CHECK_MAX:
+        if (CoreSave.getCasinoTicketNum() >= TICKET_MAX) {
             if (countDown()) {
                 if (Sys.m_Language == cSys::LANGUAGE_JP || Sys.m_RoomNo == 5) {
-                    m_Id.setMess(0x1002, true);
+                    m_Id.setMess(SlotId::MESS_TICKET_MAX_R005, true);
                 } else if (Sys.m_RoomNo == 6) {
-                    m_Id.setMess(0x1003, true);
+                    m_Id.setMess(SlotId::MESS_TICKET_MAX, true);
                 }
                 m_SubStep2++;
             }
         } else {
-            m_SubStep2 = 6;
+            m_SubStep2 = TICKET_END;
         }
         break;
-    case 5:
+    case TICKET_MAX_MESS:
         if (Sys.m_Key.m_Push & KEY_SLOT_ANY) {
             if (Sys.m_Language == cSys::LANGUAGE_JP || Sys.m_RoomNo == 5) {
-                m_Id.setMess(0x1002, false);
+                m_Id.setMess(SlotId::MESS_TICKET_MAX_R005, false);
             } else if (Sys.m_RoomNo == 6) {
-                m_Id.setMess(0x1003, false);
+                m_Id.setMess(SlotId::MESS_TICKET_MAX, false);
             }
             m_SubStep2++;
         }
         break;
-    case 6:
+    case TICKET_END:
         setStep(STEP_BET);
         break;
     }
@@ -619,25 +619,25 @@ void Slot2::movePrizeTreasure() {
 
 void Slot2::movePrizeBar() {
     switch (m_SubStep2) {
-    case 0:
-        SetEffect((eEffDataType)1, (eEffId)2, NULL, NULL, -1, (cObj *)-1);
+    case PAY_INIT:
+        SetEffect(eEffDataType_1, eEffId_2, NULL, NULL, -1, (cObj *)-1);
         setLine(true, true);
         setBar(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
-            Snd.BgmEventStart((eBgmReqNo)51, 0, 0);
-            m_AddGold = 100;
-            m_AddNum = m_Payout[PAYOUT_BAR] / 100;
+            Snd.BgmEventStart((eBgmReqNo)BGM_PRIZE, 0, 0);
+            m_AddGold = PAY_GOLD_LARGE;
+            m_AddNum = m_Payout[PAYOUT_BAR] / PAY_GOLD_LARGE;
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -649,7 +649,7 @@ void Slot2::movePrizeBar() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -657,34 +657,34 @@ void Slot2::movePrizeBar() {
 
 void Slot2::movePrizeSmall() {
     switch (m_SubStep2) {
-    case 0:
+    case PAY_INIT:
         setLine(true, true);
         setPrize(true, true);
         m_Timer = 60;
         m_SubStep2++;
         break;
-    case 1:
+    case PAY_START:
         if (countDown()) {
             if (m_NextPatt == SlotReelBase::PATT_BELZE) {
-                m_AddGold = 10;
-                m_AddNum = m_Payout[PAYOUT_BELZE] / 10;
+                m_AddGold = PAY_GOLD_SMALL;
+                m_AddNum = m_Payout[PAYOUT_BELZE] / PAY_GOLD_SMALL;
             } else if (m_NextPatt == SlotReelBase::PATT_SHANNON) {
-                m_AddGold = 10;
-                m_AddNum = m_Payout[PAYOUT_SHANNON] / 10;
+                m_AddGold = PAY_GOLD_SMALL;
+                m_AddNum = m_Payout[PAYOUT_SHANNON] / PAY_GOLD_SMALL;
             } else if (m_NextPatt == SlotReelBase::PATT_ELVIS) {
-                m_AddGold = 10;
-                m_AddNum = m_Payout[PAYOUT_ELVIS] / 10;
+                m_AddGold = PAY_GOLD_SMALL;
+                m_AddNum = m_Payout[PAYOUT_ELVIS] / PAY_GOLD_SMALL;
             } else if (m_NextPatt == SlotReelBase::PATT_ZAKO) {
-                m_AddGold = 10;
-                m_AddNum = m_Payout[PAYOUT_ZAKO] / 10;
+                m_AddGold = PAY_GOLD_SMALL;
+                m_AddNum = m_Payout[PAYOUT_ZAKO] / PAY_GOLD_SMALL;
             }
             cVec pos;
-            m_Reel[0].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, 2, pos.v, 0, 0);
+            m_Reel[REEL_L].getPos(pos);
+            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
-    case 2:
+    case PAY_MOVE:
         if (m_AddNum == 0 || CoreSave.isGoldMax() || (Sys.m_Key.m_Onon & KEY_SLOT_ANY)) {
             Snd.SeStop((eSndId)m_PrizeSe);
             CoreSave.addGold(m_AddGold * m_AddNum, false);
@@ -696,7 +696,7 @@ void Slot2::movePrizeSmall() {
             m_AddNum--;
         }
         break;
-    case 3:
+    case PAY_END:
         setStep(STEP_BET);
         break;
     }
@@ -718,10 +718,10 @@ void Slot2::movePrizeNone() {
 
 void Slot2::moveEnd() {
     switch (m_SubStep) {
-    case 0:
+    case END_INIT:
         Cockpit->m_PrintData.resetGold();
         m_SubStep++;
-    case 1:
+    case END_WAIT:
         bitOn(m_Flag, FLAG_END);
         break;
     }
@@ -765,46 +765,46 @@ void Slot2::resetCamera() {
 void Slot2::moveTestMenu() {
     if (Sys.m_Key.m_Onon & KEY_LIST_LEFT) {
         if (--m_TestPatt < 0) {
-            m_TestPatt = 7;
+            m_TestPatt = TEST_PATT_NUM - 1;
         }
     } else if (Sys.m_Key.m_Onon & KEY_LIST_RIGHT) {
-        if (++m_TestPatt >= 8) {
+        if (++m_TestPatt >= TEST_PATT_NUM) {
             m_TestPatt = 0;
         }
     }
-    char *names[] = {"OFF", "777", "TREASURE_BOX", "BAR", "BELZE", "SHANNON", "ELVIS", "LITTLE_ZAKO"};
+    char *names[TEST_PATT_NUM] = {"OFF", "777", "TREASURE_BOX", "BAR", "BELZE", "SHANNON", "ELVIS", "LITTLE_ZAKO"};
     printf(8, 16, 32, 32, 0, 0, "ATARI:%s", names[m_TestPatt]);
 }
 
 void Slot2::dispBet() {
     switch (m_BetNum) {
     case 0:
-        displayScrollLayer(m_Layer[LAYER_LINE], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 1], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 3], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 2], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 4], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NOW], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST_NEXT], false);
         break;
     case 1:
-        displayScrollLayer(m_Layer[LAYER_LINE], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 1], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 3], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 2], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 4], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NOW], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST_NEXT], false);
         break;
     case 2:
-        displayScrollLayer(m_Layer[LAYER_LINE], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 1], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 3], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 2], false);
-        displayScrollLayer(m_Layer[LAYER_LINE + 4], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_NOW], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT_LAST], false);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST_NEXT], false);
         break;
     case 3:
-        displayScrollLayer(m_Layer[LAYER_LINE], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 1], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 3], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 2], true);
-        displayScrollLayer(m_Layer[LAYER_LINE + 4], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NOW], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_NEXT_LAST], true);
+        displayScrollLayer(m_Layer[LAYER_LINE_LAST_NEXT], true);
         break;
     }
 }
@@ -827,7 +827,7 @@ void Slot2::set777(bool isDisp, bool isBlink) {
 void Slot2::move777() {
     if (m_777Blink & BLINK_MOVE) {
         m_777Blink++;
-        if ((m_777Blink & BLINK_COUNT) >= 8) {
+        if ((m_777Blink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_777Blink & BLINK_DISP;
             blink |= BLINK_MOVE;
             m_777Blink = blink;
@@ -858,7 +858,7 @@ void Slot2::setBar(bool isDisp, bool isBlink) {
 void Slot2::moveBar() {
     if (m_BarBlink & BLINK_MOVE) {
         m_BarBlink++;
-        if ((m_BarBlink & BLINK_COUNT) >= 8) {
+        if ((m_BarBlink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_BarBlink & BLINK_DISP;
             blink |= BLINK_MOVE;
             m_BarBlink = blink;
@@ -887,7 +887,7 @@ void Slot2::setTreasure(bool isDisp, bool isBlink) {
 void Slot2::moveTreasure() {
     if (m_TreasureBlink & BLINK_MOVE) {
         m_TreasureBlink++;
-        if ((m_TreasureBlink & BLINK_COUNT) >= 8) {
+        if ((m_TreasureBlink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_TreasureBlink & BLINK_DISP;
             blink |= BLINK_MOVE;
             m_TreasureBlink = blink;
@@ -916,7 +916,7 @@ void Slot2::setPrize(bool isDisp, bool isBlink) {
 void Slot2::movePrizeLight() {
     if (m_PrizeBlink & BLINK_MOVE) {
         m_PrizeBlink++;
-        if ((m_PrizeBlink & BLINK_COUNT) >= 8) {
+        if ((m_PrizeBlink & BLINK_COUNT) >= BLINK_TIME) {
             u16 blink = ~m_PrizeBlink & BLINK_DISP;
             blink |= BLINK_MOVE;
             m_PrizeBlink = blink;
@@ -930,7 +930,7 @@ void Slot2::movePrizeLight() {
 }
 
 void Slot2::setLine(bool isDisp, bool isBlink) {
-    int layers[LINE_NUM] = {LAYER_LINE, LAYER_LINE + 1, LAYER_LINE + 3, LAYER_LINE + 2, LAYER_LINE + 4};
+    int layers[LINE_NUM] = {LAYER_LINE_NOW, LAYER_LINE_NEXT, LAYER_LINE_LAST, LAYER_LINE_NEXT_LAST, LAYER_LINE_LAST_NEXT};
     m_LineBlink = m_Line << BLINK_NO_SHIFT;
     if (isBlink) {
         m_LineBlink |= BLINK_MOVE;
@@ -950,8 +950,8 @@ void Slot2::setLine(bool isDisp, bool isBlink) {
 void Slot2::moveLine() {
     if (m_LineBlink & BLINK_MOVE) {
         m_LineBlink++;
-        if ((m_LineBlink & BLINK_NO_COUNT) >= 8) {
-            int layers[LINE_NUM] = {LAYER_LINE, LAYER_LINE + 1, LAYER_LINE + 3, LAYER_LINE + 2, LAYER_LINE + 4};
+        if ((m_LineBlink & BLINK_NO_COUNT) >= BLINK_TIME) {
+            int layers[LINE_NUM] = {LAYER_LINE_NOW, LAYER_LINE_NEXT, LAYER_LINE_LAST, LAYER_LINE_NEXT_LAST, LAYER_LINE_LAST_NEXT};
             u16 blink = ~m_LineBlink & BLINK_DISP;
             blink |= m_LineBlink & (BLINK_NO << BLINK_NO_SHIFT);
             blink |= BLINK_MOVE;

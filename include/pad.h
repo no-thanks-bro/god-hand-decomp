@@ -110,6 +110,8 @@ enum {
 #define KEY_MENU_CANCEL 0x0000000020000000UL
 #define KEY_MENU_CLEAR 0x0000000040000000UL /* GUESS: the name; a blow goes out of the combination */
 
+#define KEY_TEST_GOLD 0x0000033000000000UL /* GUESS: the name; the games of the casino give gold in the test mode */
+
 /* the four buttons that a sign on the screen can ask for, and all that act */
 #define KEY_ACT_0 0x0000000800000000UL
 #define KEY_ACT_1 0x0000000100000000UL

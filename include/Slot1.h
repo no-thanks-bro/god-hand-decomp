@@ -9,36 +9,49 @@
 class cCamera;
 class objScroll;
 
-class Slot1 : public SlotParts {
+class Slot1 : public SlotMachine {
 public:
     enum {
-        REEL_NUM = 3,
-        PAYOUT_NUM = 14,
         LAYER_NUM = 35,
-        BET_MAX = 3,  /* one coin: the line in the middle, two: the three rows, three: all lines */
-        LINE_NUM = 5, /* the upper row, the middle one, the lower one, the two diagonals */
-        LINE_NONE = -1,
         HIT_NUM = 9,
         CHANCE_NUM = 10 /* so many games a chance lasts */
     };
 
-    /* m_Step */
+    /* m_HitLine; those of setLine and setWindow. The rows have the names of SlotReelBase, a diagonal that of its left and its right end */
     enum {
-        STEP_BET,
-        STEP_START,
-        STEP_ROT, /* the reels turn until they are stopped */
-        STEP_PRIZE,
-        STEP_END,
-        STEP_NUM
+        LINE_NONE = -1,
+        LINE_NEXT = 0,
+        LINE_NOW = 1,
+        LINE_LAST = 2,
+        LINE_NEXT_LAST = 3,
+        LINE_LAST_NEXT = 4
     };
 
-    /* m_SubStep of STEP_BET */
+    /* m_SubStep of STEP_ROT */
     enum {
-        BET_INIT,
-        BET_WAIT,
-        BET_HELP_OPEN,
-        BET_HELP,
-        BET_HELP_CLOSE
+        ROT_INIT,
+        ROT_STOP, /* the player stops each reel */
+        ROT_END
+    };
+
+    /* m_SubStep2 of STEP_PRIZE: the two pictures of the chance */
+    enum {
+        CHANCE_INIT,
+        CHANCE_START,
+        CHANCE_WAIT,
+        CHANCE_END
+    };
+
+    /* m_TestLine */
+    enum {
+        TEST_LINE_SLOW,
+        TEST_LINE_PATT,
+        TEST_LINE_NUM
+    };
+
+    enum {
+        BLINK_TIME_BUTTON = 10, /* as BLINK_TIME */
+        BLINK_TIME_WINDOW = 20
     };
 
     /* m_SubStep of STEP_PRIZE */
@@ -60,29 +73,18 @@ public:
         FLAG_ZFIVER = 9  /* the picture over the machine moves */
     };
 
-    /* m_Payout: the price of a coin, what the pictures bring, how seldom they are drawn */
-    enum {
-        PAYOUT_PRICE = 0,
-        PAYOUT_777 = 1,
-        PAYOUT_BAR = 2,
-        PAYOUT_BELZE = 3,
-        PAYOUT_SHANNON = 4,
-        PAYOUT_ELVIS = 5,
-        PAYOUT_ZAKO = 6,
-        PAYOUT_RATE_777 = 7,
-        PAYOUT_RATE_TREASURE = 8,
-        PAYOUT_RATE_BAR = 9,
-        PAYOUT_RATE_OTHER = 10
-    };
-
     /* m_Layer. GUESS: what the pieces show, from when they are switched on */
     enum {
         LAYER_ON = 0,
         LAYER_OFF = 1,
-        LAYER_WINDOW = 2, /* three rows of three */
+        LAYER_WINDOW = 2, /* three rows of three, a place for each picture that can be seen */
         LAYER_WINDOW_BACK = 11,
         LAYER_PRIZE = 12,
-        LAYER_LINE = 13, /* the lines in the order in which the coins switch them on: that in the middle first */
+        LAYER_LINE_NOW = 13, /* the lines in the order in which the coins switch them on */
+        LAYER_LINE_NEXT = 14,
+        LAYER_LINE_LAST = 15,
+        LAYER_LINE_NEXT_LAST = 16,
+        LAYER_LINE_LAST_NEXT = 17,
         LAYER_BUTTON_L = 18,
         LAYER_BUTTON_S = 19,
         LAYER_BUTTON_R = 20,
@@ -100,16 +102,6 @@ public:
         LAYER_CHANCE = 32,
         LAYER_ZFIVER_BACK = 33,
         LAYER_ZFIVER_L_BACK = 34
-    };
-
-    /* the lights that blink: a counter with these bits */
-    enum {
-        BLINK_MOVE = 0x8000,
-        BLINK_DISP = 0x4000,
-        BLINK_COUNT = 0x3FFF,
-        BLINK_NO_SHIFT = 11, /* those with several places: the number of the place */
-        BLINK_NO = 7,
-        BLINK_NO_COUNT = 0x3FF
     };
 
     /* setZfiver */

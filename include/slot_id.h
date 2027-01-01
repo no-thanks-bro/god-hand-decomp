@@ -58,6 +58,11 @@ public:
         STEP_UP_MOVE
     };
 
+    /* its sound, of SE_BLK_2 */
+    enum {
+        SE_DOWN = 0
+    };
+
     /* m_Flag */
     enum {
         FLAG_DOWN = 0 /* the number of a bit: it was pulled */
@@ -80,11 +85,37 @@ public:
         MESS_WORK_NUM = 2
     };
 
+    /* eIdNo in the file */
+    enum {
+        ID_SLOT1,
+        ID_SLOT2,
+        ID_MESS
+    };
+
+    /* the texts of the rooms 5 and 6 */
+    enum {
+        MESS_TICKET = 0x1001,          /* the first prize ticket: where it is exchanged */
+        MESS_TICKET_MAX_R005 = 0x1002, /* no more of them can be carried; the same text has another number in each room */
+        MESS_TICKET_MAX = 0x1003
+    };
+
+    /* m_MessWork */
+    enum {
+        MESS_WORK_BACK,
+        MESS_WORK_TEXT
+    };
+
     /* m_Work */
     enum {
         WORK_CHIP = 0, /* GUESS: this one and the back are always shown */
         WORK_LIGHT = 1,
-        WORK_BONUS = 2, /* GUESS: from here to 8 what is only shown in the large game */
+        WORK_BONUS = 2, /* what the pictures bring; the gold for each of them: */
+        WORK_PAYOUT_777 = 3,
+        WORK_PAYOUT_BAR = 4,
+        WORK_PAYOUT_BELZE = 5,
+        WORK_PAYOUT_SHANNON = 6,
+        WORK_PAYOUT_ELVIS = 7,
+        WORK_PAYOUT_ZAKO = 8,
         WORK_BACK = 9,
         WORK_ALL = WORK_NUM
     };
@@ -107,12 +138,12 @@ public:
     void setLight(u8 type);
     void setGold(int gold) { m_Work[WORK_CHIP].SetNumber(gold); }
     void setBonusDisp(bool isDisp);
-    void setNumber3(int number);
-    void setNumber4(int number);
-    void setNumber5(int number);
-    void setNumber6(int number);
-    void setNumber7(int number);
-    void setNumber8(int number);
+    void setPayout777(int number);
+    void setPayoutBar(int number);
+    void setPayoutBelze(int number);
+    void setPayoutShannon(int number);
+    void setPayoutElvis(int number);
+    void setPayoutZako(int number);
     void setMess(int no, bool isDisp);
 
     cIDBase m_Id;                         /* 0x000 */
