@@ -231,6 +231,14 @@ def main():
     check('a removed function that the source does not have: told, not wrong', len(say) == 1 and say[0].startswith('after keep1__Fv'), say)
     check('a removed function that the source does not have: still the code of the game', linked(e) == want)
 
+    last = ('last__Fv', [JR, NOP, 0x27BD0040], '.globl')
+    say = fit(SOURCE + [last])[1]
+    check('a removed function of odd length at the end, the next file has functions: WRONG', len(say) == 1 and say[0].startswith('WRONG after keep2__Fv'), say)
+    e, say = fit(SOURCE + [last], info={**unit(), 'empty_after': True})
+    check('the same, and nothing is left of the next file: nothing to say', linked(e) == want and not say, say)
+    say = fit([KEEP1, ('extra__Fv', [JR, NOP, 0x27BD0030], '.globl')] + SOURCE[1:], info={**unit(), 'empty_after': True})[1]
+    check('that holds for the end only', len(say) == 1 and say[0].startswith('WRONG after keep1__Fv'), say)
+
     stubbed = [(n, [D.STUB, 0], '.globl') if n in ('keep1__Fv', 'helper__Fv') else (n, w, k) for n, w, k in SOURCE]
     e, say = fit(stubbed, True)
     check('a file with INCLUDE_ASM: the code of the game, leftovers included', linked(e) == want, linked(e).hex(' ', 4))

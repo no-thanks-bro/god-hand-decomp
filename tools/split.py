@@ -211,6 +211,9 @@ class Unit:
                                         lambda a: names[m.word(a)][0][0] if m.word(a) in names else None)
         self.info['names'] = {'func_%08X' % a: n for a, n in given_in(table[unit]).items()}
         self.info['places'] = tables()
+        rows = units()
+        after = [p.get('.text', (0, 0)) for (u, _), (_, p) in zip(rows, rows[1:]) if u == unit]
+        self.info['empty_after'] = bool(after) and after[0][0] == after[0][1]       # there is a next file, and none of its functions is left
         self.info['called'] = {**{a: ns[0][0] for a, ns in names.items()}, **given.names('main')}
         import cc
         if '--inline-in-text' not in cc.settings(os.path.join(ROOT, 'src', unit + '.cpp'))[2]['asflags']:      # without -g: its inline functions are not in .text

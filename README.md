@@ -21,12 +21,13 @@ Not part of this number: 18 functions (1,380 bytes) that are written in assembly
 
 This repository contains no game data. To build it you need your own copy of the game:
 [docs/building.md](docs/building.md). Until a function is written in C++, the build takes it from your copy, so
-that all 82 files already come out byte for byte.
+that all 82 files already come out byte for byte. [docs/layout.md](docs/layout.md) says what is where,
+[docs/tools.md](docs/tools.md) what the tools do, [docs/compiler.md](docs/compiler.md) how the game was compiled.
 
 ## Assembly in the source
 
 The game's programmers wrote a few small operations by hand. Each is a small inline function or macro;
-everything around them is C++. The only other assembly in the source are the functions at the end of this section.
+everything around them is C++. The only other assembly in the source is in the functions at the end of this section.
 
 - [include/vu0.h](include/vu0.h), operations of the vector class: the compiler has no instructions for arithmetic on the
   PlayStation 2's vector unit. `vu0SubVectorXYZ`,

@@ -34,10 +34,12 @@ A module also has a list of relocations. Its order follows from the code alone; 
 | `src/modules/` | the source files of the modules: `Event`, `McPort` and the rooms `r000` to `r806`. A file can be part of several modules |
 | `include/` | the headers; a class stands in the header of the file that owns it. The headers for the libraries of the PS2 and for the C library declare only what the game uses |
 | `config/` | the tables below |
-| `tools/` | the build, the check and the tools for the work on a function: [tools.md](tools.md). |
+| `tools/` | the build, the check and the tools for the work on a function: [tools.md](tools.md) |
 | `docker/` | the image with all programs that the build needs |
+| `docs/` | this page; [building.md](building.md): how to build; [tools.md](tools.md): the tools; [compiler.md](compiler.md): the compiler, its options and how they were found |
 
-These are made on your computer and are not in Git: `iso/`, `disc/` (the game's files), `tools/compilers/`, `asm/` (the game taken apart), `build/`.
+These are made on your computer and are not in Git: `iso/`, `disc/` (the game's files), `tools/compilers/`, `asm/` (the game taken apart) and `build/`
+(both only inside the container, see [building.md](building.md)), `scratch/` (for your own trials).
 
 The libraries of Sony and CRI and the runtime library of the compiler are not part of the project. They are taken from your copy of the game as assembly.
 

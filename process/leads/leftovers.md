@@ -1,4 +1,4 @@
-# Wrong leftovers that are still there
+# Wrong leftovers (none is left)
 - `ColiseumBattle` and `Quaternion_2` (`27bd0010`, `cVec::magnitude`, called by `cVec::normalize`): 30 other files that call it have the word, the game has none here. Both stand directly in front of a file
   that has only its text `bad_alloc` left (`literals_42bf20`, `literals_41f080`), the others do not. So the end of these two files is the place to look at, not the functions. Nothing to add or take away.
 - Done: the seven sound files. They are compiled without `-g`, so their inline functions have sections of their own; `tools/cc.py` and `inline()` in `tools/deadstrip.py` treat them so. The game's are compared
@@ -24,5 +24,5 @@
   at 0x41f080, it uses nothing of it, and its own first literal `TRANS` stands at 0x41f090, a multiple of 16. So 0x41f080 is a file of its own again (`literals_41f080`, landed; still a guess, nothing else in the game shows this file).
   In all 14 other files that end with a removed function of odd length the next file has functions, and the word is there. So it is probably the linker, not the source: the padding behind the last function belongs to no function, and with nothing
   behind it both are cut in one piece. Two cases are few for a rule.
-- `leftovers.patch` (beside this file; `git apply process/leads/leftovers.patch`) teaches `tools/deadstrip.py` this rule. With it the steps of `ColiseumBattle`, `Quaternion_2`, `obb`, `cArea`, `cCockTutorial` report nothing wrong; the whole build was not run with it.
-  It changes only the note, never the bytes. The main session decides: land it, or leave the two notes.
+- Landed 1 January 2027: `tools/deadstrip.py` knows this rule (`empty_after`, from `tools/split.py`). Over the whole build the notes of all 397 files (`-v`) are the same as before except for these two lines, which are gone: `leftovers: 0 wrong`.
+  19 files of main stand in front of one without functions; only these two end with a removed function of odd length, so nothing speaks against the rule and only two cases speak for it. The bytes never depended on it.

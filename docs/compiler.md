@@ -45,6 +45,7 @@ The same functions with build 1.36:
 - `-O3` puts small functions of a file into their callers by itself. The game does not: in `src/cRelSys.cpp` nine functions match with `-O2`, eight with `-O3` (`linkNoAlloc` calls
   `cRel::linkNoAlloc`, which stands above it).
 - `-fbyte-bool`: `bool` has one byte (without it four). A `bool` function that returns `a && b` keeps its result in a register of a byte: `slti` into one register, a copy, `andi 0xff`.
+  The game has this at 576 places; with a `bool` of four bytes no source gives it.
   The sound code was compiled without it: the flag in the header of a `std::string` is read as a word (`src/sde_dir.cpp`).
 - `-mvu0-use-vf0-vf15` (an option of this build, "Specify the range of vu0 registers to use"): the compiler counts 15 registers more. Nothing uses them in plain C++, but the pass that takes constants and
   addresses out of loops measures with the number of registers: a constant that is used once leaves a loop with a call of up to 79 instructions, without the option of up to 64. Five loops of three functions of
@@ -55,10 +56,9 @@ The same functions with build 1.36:
 - `-fno-static-dtors` (main program without its sound code): a static object is constructed at the start and never destroyed. The start functions of `cCollisionUnit`, `cHeatSys`, `cTaskManager`, `cCollisionScroll` and `cScenario` only construct,
   though the classes have a destructor; without the option the compiler adds the call of the destructor and a function `_GLOBAL_$D$...`. The module `McPort` has such a function, so the modules were compiled without the option,
   and `sde_system` calls the destructor of its static object: the sound code, which has no `-g` either, was compiled apart.
-  The game has this at 576 places; with a `bool` of four bytes no source gives it.
 - `-fno-exceptions`: with exceptions, a function with a local object that has a destructor leaves an entry in `.gcc_except_table`. In the main program and all 81 modules only functions
   of the runtime library have one.
-- `-fstrict-aliasing` makes the two functions of the next section worse (74% to 59%). `-fno-strict-aliasing` changes nothing in any sample: it is off by itself.
+- `-fstrict-aliasing` makes two functions that read global pointers (0x2f3f30 and `cScenario::beginKurohukuBattle`, see "Global variables" below) worse (74% to 59%). `-fno-strict-aliasing` changes nothing in any sample: it is off by itself.
 
 ## Debug information: the main program has it, the modules do not
 

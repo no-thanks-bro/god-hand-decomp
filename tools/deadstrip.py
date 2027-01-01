@@ -22,6 +22,10 @@ instructions left its last instruction and the padding word behind (`residue` in
     addiu $sp, $sp, 0x10        the delay slot of the removed function's `jr $ra`
     nop                         padding
 
+The padding behind the last function of a file belongs to no function. When nothing is left of the next file either, the last function seems to leave nothing:
+probably the linker cut both in one piece. This rule rests on two cases only, the ends of ColiseumBattle and Quaternion_2, and is a guess; for it speaks that the
+word is there in all 14 files that end so and whose next file has a function. It decides only what strip() says about such an end, never a byte of the result.
+
 strip() does the same with the functions in .text:
   - a global or weak function stays when the game has its name in this file, a static one also when a function or table
     that stays uses it. Everything else goes, and calls to it go to the copy in another file;
@@ -397,7 +401,7 @@ def strip(e, unit, read, partial, say):
         lo, up = ends[i], kept[i].at if i < len(kept) else unit['sections']['.text'][1]
         want = [read(a) for a in unit.get('leftovers', ()) if lo <= a < up]
         a, z = f.hi if f else 0, kept[i].lo if i < len(kept) else len(code)
-        have = [word(code, g.hi - 4) for g in gone if a <= g.lo < z and g.hi - g.lo & 4]
+        have = [word(code, g.hi - 4) for g in gone if a <= g.lo < z and g.hi - g.lo & 4 and not (unit.get('empty_after') and g.hi + 4 >= len(code))]
         for w in want:
             out += bytes(-len(out) % 8) + struct.pack('<2I', w, 0)
         have, want = before[0] + have, before[1] + want
