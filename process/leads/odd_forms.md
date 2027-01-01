@@ -118,7 +118,7 @@ Every change was compiled by itself and the whole object (code, data, references
 - **Done: `goto disp`** of `sde_acx`, `sde_adxt`, `sde_afs`, `sde_aix`: the drawing and the `return` written out at the place of the jump give the same object.
 - **Done: `goto next`** of `cMcLoad`, `cMcSave`, `cMcBoot` (`fileCheck`, `fileLoad`): marked FAKE. The game jumps straight to the block of step 0 and does not set or read `m_SubStep` again (only `cMcBoot::fileCheck` stores a 1),
   so nothing that goes through the `switch` again can be it. Compiled: a loop around the `switch` with and without `m_SubStep = 0` 17 to 37%, a call of itself 82 to 91%, the block written out at each jump 27 to 79%, a loop in step 1 that step 2 enters (`cMcBoot`) 58%.
-- **Open: `isFrom`, `isIdFrom`, `isObjId`, `isSameKind`**: only read, nothing compiled. The five definitions: `cEmManage.cpp` (`int`, no reference, no mark), `cEventActor.cpp` and `r300.cpp` (only the constant by reference), `r607.cpp` and
-  `setScrollFlagScrollLayer.cpp` (both by reference); `isNotSame` of r501 also has both by reference. Next: both by reference in all of them, then a small class for the id with its own comparisons.
+- **Done: one function for `isFrom`, `isIdFrom`, `isObjId`, `isSameKind`**: `isIdFrom(int, const int &)` and `isSameId(int, const int &)` in `objId.h` fit all five files; three FAKE marks are gone. Both parameters by reference fit three files only.
+  `isIdInRange()` cannot be built on `isIdFrom()` (`cObj::setId` 49%), and `setScrollFlagScrollLayer.cpp` needs its own `isIdIn()`. `isNotSame` of r501 was not tried.
 - **Done: the plainer forms.** `w`, `h` used directly in `drawRectLine` and `drawTexRot`; `limitInt()` of `range.h` for `clampTime` of `cOmb3`; `SdeVolMul` and `SdeAngToPan` of `sde_ssq` without the second variable.
 - **Not begun:** 155 local copies, 294 `== true`, 292 `switch` with equal neighbours, 145 unused parameters.

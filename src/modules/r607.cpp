@@ -476,10 +476,6 @@ static void setFlame(int no, int isOn, int isSlow) {
     }
 }
 
-/* GUESS: the name */
-/* FAKE: a function for one comparison, with a reference; written out, the compiler puts the constant into the instruction, the game has it in a register */
-inline bool isSameKind(const int &a, const int &b) { return a == b; }
-
 /* how many enemies of the kind that brings a torch are there */
 static int getEmNum() {
     int num = 0;
@@ -487,7 +483,7 @@ static int getEmNum() {
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
         cEmBase *em = p->m_pEm;
         if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) &&
-            isSameKind(em->m_EmKind, OBJ_ID_EM01)) {
+            isSameId(em->m_EmKind, OBJ_ID_EM01)) {
             num++;
         }
     }

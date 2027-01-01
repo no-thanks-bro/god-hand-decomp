@@ -25,8 +25,6 @@
 #include "turn.h"
 #include "worldLight.h"
 
-/* GUESS: the names of both; the game only shows their code */
-inline bool isIdFrom(int id, int from) { return id >= from; }
 
 EM_NODE::EM_NODE() {
     m_pPrev = 0;

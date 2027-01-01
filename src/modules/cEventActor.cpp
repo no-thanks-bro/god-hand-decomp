@@ -424,16 +424,6 @@ int cEventActor::allocateWork() {
     return 1;
 }
 
-/* GUESS: the names */
-/* FAKE: the reference; without it the compiler puts the constant into the instruction, the game has it in a register */
-static inline bool isIdFrom(int id, const int &min) {
-    return id >= min;
-}
-
-static inline bool isIdOutside(int id, int min, int max) {
-    return !isIdFrom(id, min) || id >= max;
-}
-
 void cEventActor::suspendUnneededObj() {
     if (EventEnv.isNoCamera()) {
         return;
@@ -446,7 +436,7 @@ void cEventActor::suspendUnneededObj() {
         }
         if (id == OBJ_ID_OM76) {
             (*p)->m_ModelFlag |= cObj::MODEL_SUSPEND;
-        } else if (isIdOutside(id, OBJ_ID_OM, OBJ_ID_EF)) {
+        } else if (!isIdFrom(id, OBJ_ID_OM) || id >= OBJ_ID_EF) {
             (*p)->m_ModelFlag |= cObj::MODEL_SUSPEND;
         }
     }
@@ -464,7 +454,7 @@ void cEventActor::unsuspendAllObj() {
         }
         if (id == OBJ_ID_OM76) {
             (*p)->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
-        } else if (isIdOutside(id, OBJ_ID_OM, OBJ_ID_EF)) {
+        } else if (!isIdFrom(id, OBJ_ID_OM) || id >= OBJ_ID_EF) {
             (*p)->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
         }
     }

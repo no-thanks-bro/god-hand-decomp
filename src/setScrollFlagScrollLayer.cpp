@@ -29,9 +29,7 @@ extern "C" f32 atanf(f32 x);
 #define ABS(x) ((x) > 0.0f ? (x) : -(x))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 /* GUESS: the names of the inline functions of this file */
-/* FAKE: a function for one comparison, with a reference; written out, the compiler puts the constant into the instruction, the game has it in a register */
-static inline bool isFrom(const int &id, const int &min) { return id >= min; }
-static inline bool isIdIn(int id, int min, int max) { return isFrom(id, min) && id < max; }
+static inline bool isIdIn(int id, int min, int max) { return isIdFrom(id, min) && id < max; }
 
 static inline f32 absV(const f32 &x) {
     if (x < 0.0f) {

@@ -233,15 +233,12 @@ static void setMachines() {
     Sce()->taskExec(taskMachines, -1);
 }
 
-/* FAKE: a function for one comparison, with a reference; written out, the code of the game is not the same */
-static inline bool isObjId(int id, const int &no) { return id == no; }
-
 /* remembers which machines the player broke */
 static void taskMachines() {
     Sce()->sleep(1);
     while (1) {
         for (cObj **p = objArray.begin(); p != objArray.end(); p++) {
-            if (isObjId((*p)->m_Id, OBJ_ID_OMB3)) {
+            if (isSameId((*p)->m_Id, OBJ_ID_OMB3)) {
                 cOmb3 *machine = (cOmb3 *)*p;
                 if (machine->m_ModelFlag & cObj::MODEL_RELEASED) {
                     if (Room()->m_pMachineA == machine) {
