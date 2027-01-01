@@ -10,13 +10,11 @@ Every launch says "use the full path of your lane in every command" and "at most
 | --- | --- |
 | 1 | F: the rooms not reached yet (`names.md`, "Rooms"), `Event`, `McPort` |
 | 2 | B: r501 `Move`: one store two places late with a smaller block; only a proposal, then a second agent |
-| 3 | C: marked places that nobody tried (`odd_forms.md`) |
-| 4 | free: kept for what lanes 2, 7, 9 find |
-| 5 | H: the source read as a stranger, second round (`review.md`) |
-| 6 | F: shadow tables and other data without a source file, the rest of the bare masks |
-| 7 | I: original builds 1.07 and 2.74, evidence for and against the three differences of the compiler |
-| 8 | E: the 150 motion numbers of `cEm00` used in five places or more, joints of cEm63 to cEm6c, `m_Rno` numbers |
-| 9 | A: `setTransImage`, read from the compiler |
+| 3 | C: the marked places that lane 3 left: `isValid`, `moveBet`, `R1_arenaStand`, `checkPlCamera`, `getTrackKey8/16`, `goto next`, `esp18` (`odd_forms.md`, eighth round) |
+| 4 | H: `cEm00.cpp` after the second round (22 `setRno`, 4 pointers, 12 angles), `== true` on `int` functions (`review.md`) |
+| 5, 6, 9 | free: a second agent for what lanes 2 and 7 find |
+| 7 | I: `sort()` from the start: options and types under which 1.36 does not use its `extzv` pattern; where the loops of 6 come from |
+| 8 | E: state numbers in rooms, `cOm`, `cOl`, small `cEm` files, then objects and effects |
 
 ## Reserve
 
