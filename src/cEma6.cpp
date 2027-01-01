@@ -387,26 +387,26 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         break;
     case OBJ_ID_EM08:
         m_pWeaponBack = createWeapon(OBJ_ID_OM67);
-        attachWeapon(m_pWeaponBack, 0);
+        attachWeapon(m_pWeaponBack, PLACE_BOOMERANG_BACK);
         break;
     case OBJ_ID_EM1E:
         m_pWeaponBack = createWeapon(OBJ_ID_OM6C);
-        attachWeapon(m_pWeaponBack, 2);
+        attachWeapon(m_pWeaponBack, PLACE_HAT_HEAD);
         break;
     case OBJ_ID_EM2F:
         m_pWeaponBack = createWeapon(OBJ_ID_OM70);
-        attachWeapon(m_pWeaponBack, 2);
+        attachWeapon(m_pWeaponBack, PLACE_HAT_HEAD);
         break;
     case OBJ_ID_EM17:
         m_pWeaponBody = createWeapon(OBJ_ID_OM6F);
-        attachWeapon(m_pWeaponBody, 5);
+        attachWeapon(m_pWeaponBody, PLACE_CHEST);
         if (m_pWeaponBody) {
             m_pWeaponBody->setActB0();
         }
         break;
     case OBJ_ID_EM13:
         m_pWeaponBody = createWeapon(OBJ_ID_OM7A);
-        attachWeapon(m_pWeaponBody, 5);
+        attachWeapon(m_pWeaponBody, PLACE_CHEST);
         if (m_pWeaponBody) {
             m_pWeaponBody->setActB0();
         }
@@ -414,7 +414,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     }
     if (m_Set.m_Flag & SET_FLAG_OM7F) {
         m_pWeaponBack = createWeapon(OBJ_ID_OM7F);
-        attachWeapon(m_pWeaponBack, 10);
+        attachWeapon(m_pWeaponBack, PLACE_OM7F_HAND);
     }
     m_pWeaponLoop = 0;
     if (m_Set.m_Flag & SET_FLAG_OM69) {
@@ -422,11 +422,11 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         setWeapon(pWeapon, OBJ_ID_OM69);
     }
     m_pPl01 = 0;
-    if (m_EmKind == 0x2FF) {
+    if (m_EmKind == KIND_PL01) {
         m_pPl01 = (pl01 *)CreateObj(OBJ_ID_PL01, OBJ_ID_NONE);
         if (m_pPl01) {
             if (m_pPl01->Initialize()) {
-                m_pPl01->SetParent(this, 17);
+                m_pPl01->SetParent(this, PARTS_WAIST);
                 m_pPl01->m_IdFlag &= ~ID_FLAG_PL;
                 m_pPl01->m_IdFlag |= ID_FLAG_EM;
             } else {
@@ -439,7 +439,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_pEm7a = (cEm7a *)CreateObj(OBJ_ID_EM7A, OBJ_ID_NONE);
         if (m_pEm7a) {
             if (m_pEm7a->Initialize()) {
-                m_pEm7a->SetParent(this, 2);
+                m_pEm7a->SetParent(this, PARTS_CHEST);
             } else {
                 m_pEm7a = 0;
             }
@@ -450,7 +450,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_pEm53 = (cEm53 *)CreateObj(OBJ_ID_EM53, OBJ_ID_NONE);
         if (m_pEm53) {
             if (m_pEm53->Initialize()) {
-                m_pEm53->SetParent(this, 2);
+                m_pEm53->SetParent(this, PARTS_CHEST);
             } else {
                 m_pEm53 = 0;
             }
@@ -465,7 +465,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         }
         if (m_pEm57) {
             if (m_pEm57->Initialize()) {
-                m_pEm57->SetParent(this, 17);
+                m_pEm57->SetParent(this, PARTS_WAIST);
             } else {
                 m_pEm57 = 0;
             }
@@ -483,7 +483,7 @@ void cEma6::Move() {
         return;
     }
     switch (m_Rno2) {
-    case 0: {
+    case R2_START: {
         f32 frame;
         switch ((u16)(m_DeadFlagNo % 15)) {
         case 0:
@@ -619,7 +619,7 @@ void cEma6::Move() {
         }
         m_Rno2++;
     }
-    case 1:
+    case R2_MOTION:
         moveMotion(this);
         calcNullPart();
         Add_nullspeed(this);
@@ -655,261 +655,261 @@ int cEma6::initModel() {
     switch (m_EmKind) {
     case OBJ_ID_EM04:
     default:
-        pModel = DATA(86);
-        pTex = DATA(85);
+        pModel = DATA(DATA_MODEL_EM04);
+        pTex = DATA(DATA_TEX_EM04);
         break;
     case OBJ_ID_EM07:
-        pModel = DATA(64);
-        pTex = DATA(63);
+        pModel = DATA(DATA_MODEL_EM07);
+        pTex = DATA(DATA_TEX_EM07);
         break;
     case OBJ_ID_EM08:
-        pModel = DATA(104);
-        pTex = DATA(103);
+        pModel = DATA(DATA_MODEL_EM08);
+        pTex = DATA(DATA_TEX_EM08);
         break;
     case OBJ_ID_EM09:
-        pModel = DATA(116);
-        pTex = DATA(115);
+        pModel = DATA(DATA_MODEL_EM09);
+        pTex = DATA(DATA_TEX_EM09);
         break;
     case OBJ_ID_EM0B:
-        pModel = DATA(106);
-        pTex = DATA(105);
+        pModel = DATA(DATA_MODEL_EM0B);
+        pTex = DATA(DATA_TEX_EM0B);
         break;
     case OBJ_ID_EM0D:
-        pModel = DATA(68);
-        pTex = DATA(67);
+        pModel = DATA(DATA_MODEL_EM0D);
+        pTex = DATA(DATA_TEX_EM0D);
         break;
     case OBJ_ID_EM0E:
-        pModel = DATA(124);
-        pTex = DATA(123);
+        pModel = DATA(DATA_MODEL_EM0E);
+        pTex = DATA(DATA_TEX_EM0E);
         break;
     case OBJ_ID_EM0F:
-        pModel = DATA(82);
-        pTex = DATA(81);
+        pModel = DATA(DATA_MODEL_EM0F);
+        pTex = DATA(DATA_TEX_EM0F);
         break;
     case OBJ_ID_EM13:
-        pModel = DATA(120);
-        pTex = DATA(119);
+        pModel = DATA(DATA_MODEL_EM13);
+        pTex = DATA(DATA_TEX_EM13);
         break;
     case OBJ_ID_EM14:
-        pModel = DATA(108);
-        pTex = DATA(107);
+        pModel = DATA(DATA_MODEL_EM14);
+        pTex = DATA(DATA_TEX_EM14);
         break;
     case OBJ_ID_EM15:
-        pModel = DATA(110);
-        pTex = DATA(109);
+        pModel = DATA(DATA_MODEL_EM15);
+        pTex = DATA(DATA_TEX_EM15);
         break;
     case OBJ_ID_EM16:
-        pModel = DATA(74);
-        pTex = DATA(73);
+        pModel = DATA(DATA_MODEL_EM16);
+        pTex = DATA(DATA_TEX_EM16);
         break;
     case OBJ_ID_EM17:
-        pModel = DATA(122);
-        pTex = DATA(121);
+        pModel = DATA(DATA_MODEL_EM17);
+        pTex = DATA(DATA_TEX_EM17);
         break;
     case OBJ_ID_EM1A:
-        pModel = DATA(90);
-        pTex = DATA(89);
+        pModel = DATA(DATA_MODEL_EM1A);
+        pTex = DATA(DATA_TEX_EM1A);
         break;
     case OBJ_ID_EM1B:
-        pModel = DATA(80);
-        pTex = DATA(79);
+        pModel = DATA(DATA_MODEL_EM1B);
+        pTex = DATA(DATA_TEX_EM1B);
         break;
     case OBJ_ID_EM1C:
-        pModel = DATA(102);
-        pTex = DATA(101);
+        pModel = DATA(DATA_MODEL_EM1C);
+        pTex = DATA(DATA_TEX_EM1C);
         break;
     case OBJ_ID_EM1D:
-        pModel = DATA(70);
-        pTex = DATA(69);
+        pModel = DATA(DATA_MODEL_EM1D);
+        pTex = DATA(DATA_TEX_EM1D);
         break;
     case OBJ_ID_EM1E:
-        pModel = DATA(88);
-        pTex = DATA(87);
+        pModel = DATA(DATA_MODEL_EM1E);
+        pTex = DATA(DATA_TEX_EM1E);
         break;
     case OBJ_ID_EM1F:
-        pModel = DATA(118);
-        pTex = DATA(117);
+        pModel = DATA(DATA_MODEL_EM1F);
+        pTex = DATA(DATA_TEX_EM1F);
         break;
     case OBJ_ID_EM40:
-        pModel = DATA(60);
-        pTex = DATA(59);
+        pModel = DATA(DATA_MODEL_EM40);
+        pTex = DATA(DATA_TEX_EM40);
         break;
     case OBJ_ID_EM41:
-        pModel = DATA(98);
-        pTex = DATA(97);
+        pModel = DATA(DATA_MODEL_EM41);
+        pTex = DATA(DATA_TEX_EM41);
         break;
     case OBJ_ID_EM42:
-        pModel = DATA(76);
-        pTex = DATA(75);
+        pModel = DATA(DATA_MODEL_EM42);
+        pTex = DATA(DATA_TEX_EM42);
         break;
     case OBJ_ID_EM45:
-        pModel = DATA(92);
-        pTex = DATA(91);
+        pModel = DATA(DATA_MODEL_EM45);
+        pTex = DATA(DATA_TEX_EM45);
         break;
     case OBJ_ID_EM46:
-        pModel = DATA(78);
-        pTex = DATA(77);
+        pModel = DATA(DATA_MODEL_EM46);
+        pTex = DATA(DATA_TEX_EM46);
         break;
     case OBJ_ID_EM49:
-        pModel = DATA(62);
-        pTex = DATA(61);
+        pModel = DATA(DATA_MODEL_EM49);
+        pTex = DATA(DATA_TEX_EM49);
         break;
     case OBJ_ID_EM50:
-        pModel = DATA(126);
-        pTex = DATA(125);
+        pModel = DATA(DATA_MODEL_EM50);
+        pTex = DATA(DATA_TEX_EM50);
         break;
     case OBJ_ID_EM52:
-        pModel = DATA(128);
-        pTex = DATA(127);
+        pModel = DATA(DATA_MODEL_EM52);
+        pTex = DATA(DATA_TEX_EM52);
         break;
     case OBJ_ID_EM54:
-        pModel = DATA(130);
-        pTex = DATA(129);
+        pModel = DATA(DATA_MODEL_EM54);
+        pTex = DATA(DATA_TEX_EM54);
         break;
     case OBJ_ID_EM56:
-        pModel = DATA(132);
-        pTex = DATA(131);
+        pModel = DATA(DATA_MODEL_EM56);
+        pTex = DATA(DATA_TEX_EM56);
         break;
     case OBJ_ID_EM70:
-        pModel = DATA(112);
-        pTex = DATA(111);
+        pModel = DATA(DATA_MODEL_EM70);
+        pTex = DATA(DATA_TEX_EM70);
         break;
     case OBJ_ID_EM74:
-        pModel = DATA(114);
-        pTex = DATA(113);
+        pModel = DATA(DATA_MODEL_EM74);
+        pTex = DATA(DATA_TEX_EM74);
         break;
     case OBJ_ID_EM75:
-        pModel = DATA(66);
-        pTex = DATA(65);
+        pModel = DATA(DATA_MODEL_EM75);
+        pTex = DATA(DATA_TEX_EM75);
         break;
     case OBJ_ID_EM78:
-        pModel = DATA(94);
-        pTex = DATA(93);
+        pModel = DATA(DATA_MODEL_EM78);
+        pTex = DATA(DATA_TEX_EM78);
         break;
     case OBJ_ID_EM79:
-        pModel = DATA(96);
-        pTex = DATA(95);
+        pModel = DATA(DATA_MODEL_EM79);
+        pTex = DATA(DATA_TEX_EM79);
         break;
     case OBJ_ID_EMA2:
-        pModel = DATA(72);
-        pTex = DATA(71);
+        pModel = DATA(DATA_MODEL_EMA2);
+        pTex = DATA(DATA_TEX_EMA2);
         break;
     case OBJ_ID_EMA5:
-        pModel = DATA(100);
-        pTex = DATA(99);
+        pModel = DATA(DATA_MODEL_EMA5);
+        pTex = DATA(DATA_TEX_EMA5);
         break;
     case OBJ_ID_EMA7:
-        pModel = DATA(84);
-        pTex = DATA(83);
+        pModel = DATA(DATA_MODEL_EMA7);
+        pTex = DATA(DATA_TEX_EMA7);
         break;
-    case 0x2FF:
-        pModel = DATA(134);
-        pTex = DATA(133);
+    case KIND_PL01:
+        pModel = DATA(DATA_MODEL_PL01);
+        pTex = DATA(DATA_TEX_PL01);
         break;
     }
     switch (m_EmKind) {
     case OBJ_ID_EM00:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(1), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM27), 0);
             m_EmKind = OBJ_ID_EM27;
         }
         break;
     case OBJ_ID_EM01:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(2), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM28), 0);
             m_EmKind = OBJ_ID_EM28;
         }
         break;
     case OBJ_ID_EM02:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(3), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM29), 0);
             m_EmKind = OBJ_ID_EM29;
         }
         break;
     case OBJ_ID_EM03:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(4), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM2A), 0);
             m_EmKind = OBJ_ID_EM2A;
         }
         break;
     case OBJ_ID_EM04:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(5), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM2B), 0);
             m_EmKind = OBJ_ID_EM2B;
         }
         break;
     case OBJ_ID_EM40:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(9), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM4A), 0);
             m_EmKind = OBJ_ID_EM4A;
         }
         break;
     case OBJ_ID_EM1A:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(6), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM2C), 0);
             m_EmKind = OBJ_ID_EM2C;
         }
         break;
     case OBJ_ID_EM1D:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(12), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM2E), 0);
             m_EmKind = OBJ_ID_EM2E;
         }
         break;
     case OBJ_ID_EM1E:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(10), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM2F), 0);
             m_EmKind = OBJ_ID_EM2F;
         }
         break;
     case OBJ_ID_EM48:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(13), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM4C), 0);
             m_EmKind = OBJ_ID_EM4C;
         }
         break;
     case OBJ_ID_EM49:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(18), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM4E), 0);
             m_EmKind = OBJ_ID_EM4E;
         }
         break;
     case OBJ_ID_EM16:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(11), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM4B), 0);
             m_EmKind = OBJ_ID_EM4B;
         }
         break;
     case OBJ_ID_EM1B:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(14), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM2D), 0);
             m_EmKind = OBJ_ID_EM2D;
         }
         break;
     case OBJ_ID_EM25:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(15), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM4D), 0);
             m_EmKind = OBJ_ID_EM4D;
         }
         break;
     case OBJ_ID_EM42:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(16), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM43), 0);
             m_EmKind = OBJ_ID_EM43;
         }
         break;
@@ -918,19 +918,19 @@ int cEma6::initModel() {
     case OBJ_ID_EM72:
     case OBJ_ID_EM73:
     case OBJ_ID_EM74:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(7), 0);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM71), 0);
             m_EmKind = OBJ_ID_EM71;
         }
-        if (m_Set.m_KindFlag & 2) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER_2) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(7), 1);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM71), 1);
             m_EmKind = OBJ_ID_EM72;
         }
-        if (m_Set.m_KindFlag & 4) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER_3) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange((const u32 *)pTex, (const void *)DATA(7), 2);
+            setTextureExchange((const u32 *)pTex, (const void *)DATA(DATA_TEX_EXCHANGE_EM71), 2);
             m_EmKind = OBJ_ID_EM73;
         }
         break;
@@ -959,7 +959,7 @@ void cEma6::moveHang() {
     case OBJ_ID_EM4D:
     case OBJ_ID_EM4E:
     case OBJ_ID_EM52: {
-        cParts *pParts = getParts(29);
+        cParts *pParts = getParts(PARTS_HANG);
         if (pParts) {
             cMatrix inv;
             cVec dir;
@@ -1015,7 +1015,7 @@ void cEma6::initCloth() {
     case OBJ_ID_EM72:
     case OBJ_ID_EM73:
     case OBJ_ID_EM74:
-        m_pPen = new PEN_INFO[44];
+        m_pPen = new PEN_INFO[PEN_NUM];
         if (m_pPen) {
             EmClothInit((eObjId)m_EmKind, this, m_pPen, &m_Cloth);
         }
@@ -1043,30 +1043,30 @@ void cEma6::entryPartsData() {
     case OBJ_ID_EM4D:
         break;
     case OBJ_ID_EM79:
-        g_EmdManager.setData(OBJ_ID_EM7A, (void *)DATA(27));
+        g_EmdManager.setData(OBJ_ID_EM7A, (void *)DATA(DATA_EM7A));
     case OBJ_ID_EM52:
-        g_EmdManager.setData(OBJ_ID_EM53, (void *)DATA(23));
-        g_EmdManager.setData(OBJ_ID_OM69, (void *)DATA(24));
+        g_EmdManager.setData(OBJ_ID_EM53, (void *)DATA(DATA_EM53));
+        g_EmdManager.setData(OBJ_ID_OM69, (void *)DATA(DATA_OM69));
         break;
     case OBJ_ID_EM56:
-        g_EmdManager.setData(OBJ_ID_EM57, (void *)DATA(22));
+        g_EmdManager.setData(OBJ_ID_EM57, (void *)DATA(DATA_EM57));
         break;
     case OBJ_ID_EM1E:
-        g_EmdManager.setData(OBJ_ID_OM6C, (void *)DATA(28));
+        g_EmdManager.setData(OBJ_ID_OM6C, (void *)DATA(DATA_OM6C));
         break;
     case OBJ_ID_EM13:
     case OBJ_ID_EM17:
-        g_EmdManager.setData(OBJ_ID_OM6F, (void *)DATA(25));
-        g_EmdManager.setData(OBJ_ID_OM7A, (void *)DATA(25));
+        g_EmdManager.setData(OBJ_ID_OM6F, (void *)DATA(DATA_OM6F));
+        g_EmdManager.setData(OBJ_ID_OM7A, (void *)DATA(DATA_OM6F));
         break;
     case OBJ_ID_EM2F:
-        g_EmdManager.setData(OBJ_ID_OM70, (void *)DATA(29));
+        g_EmdManager.setData(OBJ_ID_OM70, (void *)DATA(DATA_OM70));
         break;
     case OBJ_ID_EM1B:
-        g_EmdManager.setData(OBJ_ID_OM7F, (void *)DATA(30));
+        g_EmdManager.setData(OBJ_ID_OM7F, (void *)DATA(DATA_OM7F));
         break;
     case OBJ_ID_EM2D:
-        g_EmdManager.setData(OBJ_ID_OM7F, (void *)DATA(30));
+        g_EmdManager.setData(OBJ_ID_OM7F, (void *)DATA(DATA_OM7F));
         break;
     }
 }
@@ -1168,7 +1168,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         if (m_EmKind != OBJ_ID_EM23) {
             parts = PARTS_HAND_R;
         } else {
-            parts = 12;
+            parts = PARTS_EM23_HAND_R;
         }
         pos.set(-0.5452f, -0.0683f, 0.6069f);
         rot.x = 0.4714501f;
@@ -1195,7 +1195,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         case OBJ_ID_EM1F:
             break;
         case OBJ_ID_EM23:
-            parts = 18;
+            parts = PARTS_EM23_HAND_L;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
@@ -1268,78 +1268,78 @@ void cEma6::attachWeapon(cOmWeapon *pWeapon, int place) {
     cVec rot;
     int parts;
     switch (place) {
-    case 0:
+    case PLACE_BOOMERANG_BACK:
     default:
-        parts = 2;
+        parts = PARTS_CHEST;
         pos.set(-0.36f, 0.43f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
         rot.z = 40.0f * (PI / 180.0f);
         break;
-    case 1:
+    case PLACE_BOOMERANG_HAND:
         parts = PARTS_HAND_R;
         pos.set(0.71f, -0.044f, -0.054f);
         rot.x = 0.0f;
         rot.y = -PI / 6.0f;
         rot.z = 0.0f;
         break;
-    case 2:
-        parts = 4;
+    case PLACE_HAT_HEAD:
+        parts = PARTS_HEAD;
         pos.set(0.0f, 0.0975f, 0.019f);
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 3:
+    case PLACE_HAT_HAND:
         parts = PARTS_HAND_R;
         pos.set(0.18f, -0.05f, 0.12f);
         rot.x = -165.0f * (PI / 180.0f);
         rot.y = -54.0f * (PI / 180.0f);
         rot.z = 134.0f * (PI / 180.0f);
         break;
-    case 4:
+    case PLACE_HEAD:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = 4;
+        parts = PARTS_HEAD;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 5:
+    case PLACE_CHEST:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = 2;
+        parts = PARTS_CHEST;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 6:
+    case PLACE_HEAD_2:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = 4;
+        parts = PARTS_HEAD;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 7:
+    case PLACE_CHEST_2:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = 2;
+        parts = PARTS_CHEST;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 8:
-        parts = 2;
+    case PLACE_BACK:
+        parts = PARTS_CHEST;
         pos.set(0.01f, 0.15f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
         rot.z = 35.0f * (PI / 180.0f);
         break;
-    case 9:
+    case PLACE_HAND:
         parts = PARTS_HAND_R;
         pos.set(0.435f, -0.037f, 0.297f);
         rot.x = 0.0f;
         rot.y = -PI / 4.0f;
         rot.z = -PI;
         break;
-    case 10:
+    case PLACE_OM7F_HAND:
         parts = PARTS_HAND_R;
         pos.set(0.1f, -0.027f, 0.01f);
         rot.x = 0.0f;

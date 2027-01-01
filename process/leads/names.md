@@ -67,3 +67,5 @@
   Juggle Enemy, Incendiary Power, Resist Evasion, Charge Attack, Unblockable, Heat Up, Evade High Atk. Which flag goes with which text shows `setSkillKind`.
 - `Poker`, `BlackJack`: done (1 January 2027), what both share stands in `CardGame.h`. The parts of a screen are best named from its file in the archive: two tables, the second holds the pictures (`ID_FILE` in the first: place, size
   and texture coordinates of each part); a picture of 512 x 512 has 0xE0 bytes of packets, its pixels as 32 pages of 128 x 64 in the order of the GS, 0x100 bytes of packets, the palette. So the parts 2 of poker (the pack) and 25 of black jack (the title) got their names.
+- `cEma6`: done; the places of `attachWeapon` (`cEma6::PLACE_...`, 0 to 10) and the joints (chest 2, neck 3, head 4, hands 10 and 16, waist 17, read from the joints of the models) are the same in `cEm00.cpp`, where the numbers still stand,
+  as is `m_Set.m_KindFlag & 1`, `2`, `4` (`SET_EM_DATA::KIND_FLAG_OTHER...`). `EM_SAVE::KIND_FLAG_OTHER` says the same again: `cDataManager` could take the one of `SET_EM_DATA`.

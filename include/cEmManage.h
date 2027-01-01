@@ -19,6 +19,12 @@ struct SET_EM_DATA {
     enum {
         FLAG_LATER = 0x80000000 /* GUESS: the name; not made when the room begins, only by cEmSetParam::ReqCreate */
     };
+    /* m_KindFlag: other textures, which make another kind of it: OBJ_ID_EM27 for OBJ_ID_EM00 and so on */
+    enum {
+        KIND_FLAG_OTHER = 1,
+        KIND_FLAG_OTHER_2 = 2, /* these two: OBJ_ID_EM72, OBJ_ID_EM73 */
+        KIND_FLAG_OTHER_3 = 4
+    };
     SET_EM_DATA() { m_No = 0xFF; }
 
     eObjId m_Id;         /* 0x00 */
@@ -26,7 +32,7 @@ struct SET_EM_DATA {
     f32 m_AngY;          /* 0x20 */
     u32 m_Flag;          /* 0x24 */
     int m_Kind;          /* 0x28: cGameObj::m_EmKind, which of the kinds that share m_Id */
-    int m_KindFlag;      /* 0x2C: 1, 2, 4: another look of the kind, with other textures */
+    int m_KindFlag;      /* 0x2C: KIND_FLAG_... */
     u8 m_AppPattern;     /* 0x30: what it does at the start */
     u8 m_No;             /* 0x31: cEmBase::m_DeadFlagNo, 0xFF = none */
     /* size 0x40 */
