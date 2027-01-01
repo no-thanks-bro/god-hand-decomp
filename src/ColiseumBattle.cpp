@@ -179,7 +179,7 @@ void ColiseumBattle::Initialize() {
     }
     m_State = STATE_BATTLE;
     m_Step = 0;
-    field_0x0c = 0;
+    m_SubStep = 0;
     m_EmTotal = GetEmNum();
     m_DeadNum = 0;
     InitPlayer();
@@ -204,7 +204,7 @@ void ColiseumBattle::Main() {
 
 void ColiseumBattle::MoveBattle() {
     switch (m_Step) {
-    case 0:
+    case BATTLE_INIT:
         getCockpit()->m_PlBar.initData();
         m_EmNo = 0;
         g_CollScr.SetLayerCollEnable(1, false);
@@ -231,27 +231,27 @@ void ColiseumBattle::MoveBattle() {
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         m_Step++;
         break;
-    case 1:
+    case BATTLE_FADE:
         if (Fade.isEnd()) {
             Fade.kill();
             m_Wait = 30;
             m_Step++;
         }
         break;
-    case 2:
+    case BATTLE_READY:
         if (isWaitEnd()) {
             m_Id.StartReady();
             m_Wait = 60;
             m_Step++;
         }
         break;
-    case 3:
+    case BATTLE_READY_WAIT:
         if (isWaitEnd()) {
             PlCtrlOff(false);
             m_Step++;
         }
         break;
-    case 4: {
+    case BATTLE_FIGHT: {
         m_DeadNum = m_EmTotal - GetEmNum();
         if (flagTest(Sys.m_Flag5e4, cSys::FLAG5E4_SOFT_EVENT)) {
             m_Id.SetEmNum(m_Entry.m_EmNum - m_DeadNum, 0);
@@ -291,19 +291,19 @@ void ColiseumBattle::MoveBattle() {
         }
         break;
     }
-    case 5:
+    case BATTLE_WIN:
         if (isWaitEnd()) {
             m_State = STATE_CLEAR;
             m_Step = 0;
             m_Flag |= FLAG_CTRL_OFF;
-            field_0x0c = 0;
+            m_SubStep = 0;
         }
         break;
-    case 6:
+    case BATTLE_LOSE:
         m_State = STATE_TIME_OVER;
         m_Step = 0;
         m_Flag |= FLAG_CTRL_OFF;
-        field_0x0c = 0;
+        m_SubStep = 0;
         break;
     }
     if (bitTest(m_Flag, NO_FENCE)) {
@@ -316,13 +316,13 @@ void ColiseumBattle::MoveBattle() {
 
 void ColiseumBattle::MoveClear() {
     switch (m_Step) {
-    case 0:
-        Snd.SeCall(SE_BLK_0, 0x35, CamWork()->m_Pos, 0, 0);
+    case CLEAR_INIT:
+        Snd.SeCall(SE_BLK_0, SE_NO_WIN, CamWork()->m_Pos, 0, 0);
         m_Id.SetClear(1);
         m_Wait = 60;
         m_Step++;
         break;
-    case 1:
+    case CLEAR_PRIZE:
         if (isWaitEnd()) {
             if (CoreSave.CkFightingRingClearFlag(m_Entry.m_No) == 0) {
                 CoreSave.SetFightingRingClearFlag(m_Entry.m_No, true);
@@ -350,7 +350,7 @@ void ColiseumBattle::MoveClear() {
             m_Step++;
         }
         break;
-    case 2:
+    case CLEAR_BONUS_CHECK:
         if (isWaitEnd()) {
             int isBonus = 0;
             if (CoreSave.getClearNum() == 0 && !(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM_BONUS)) {
@@ -370,37 +370,37 @@ void ColiseumBattle::MoveClear() {
                 m_Step++;
             } else {
                 m_Wait = 30;
-                m_Step = 6;
+                m_Step = CLEAR_MESS_CHECK;
             }
         }
         break;
-    case 3:
+    case CLEAR_BONUS:
         if (isWaitEnd()) {
             m_Id.SetBonus(1, m_Bonus);
             m_Wait = 30;
             m_Step++;
         }
         break;
-    case 4:
+    case CLEAR_BONUS_WAIT:
         if (isWaitEnd()) {
             m_BonusCount = m_Bonus / BONUS_STEP;
             m_Step++;
         }
         break;
-    case 5:
+    case CLEAR_BONUS_COUNT:
         if (m_BonusCount == 0 || (Sys.m_Key.m_Push & (KEY_ACT_0 | KEY_ACT_1 | KEY_ACT_2 | KEY_ACT_3))) {
             CoreSave.setGold(CoreSave.getGold() + m_BonusCount * BONUS_STEP);
             m_BonusCount = 0;
             m_Wait = 30;
             m_Step++;
         } else {
-            Snd.SeCall(SE_BLK_0, 0x165, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_COUNT, -1, -1, 0, 0);
             CoreSave.setGold(CoreSave.getGold() + BONUS_STEP);
             m_BonusCount--;
         }
         m_Id.SetBonus(1, m_BonusCount * BONUS_STEP);
         break;
-    case 6:
+    case CLEAR_MESS_CHECK:
         if (isWaitEnd()) {
             m_Id.SetBonus(0, 0);
             if (bitTest(m_Flag, NO_ALL_CLEAR)) {
@@ -409,32 +409,32 @@ void ColiseumBattle::MoveClear() {
                 m_Step++;
             } else {
                 m_Wait = 30;
-                m_Step = 9;
+                m_Step = CLEAR_FADE;
             }
         }
         break;
-    case 7:
+    case CLEAR_MESS:
         if (isWaitEnd()) {
             m_Id.SetMess(ColiseumBattleId::MESS_IN);
             m_Wait = 90;
             m_Step++;
         }
         break;
-    case 8:
+    case CLEAR_MESS_WAIT:
         if (isWaitEnd()) {
             m_Id.SetMess(ColiseumBattleId::MESS_OFF);
             m_Wait = 30;
             m_Step++;
         }
         break;
-    case 9:
+    case CLEAR_FADE:
         if (isWaitEnd()) {
             m_Id.SetBonus(0, 0);
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             m_Step++;
         }
         break;
-    case 10:
+    case CLEAR_ROOM_JUMP:
         if (Fade.isEnd()) {
             Sce()->beginRoomJump(Sce()->m_BackRoomNo, cVec(Sce()->m_BackPos), Sce()->m_BackAngY, 0, 0x80000000, 1);
         }
@@ -450,18 +450,18 @@ void ColiseumBattle::MoveState2() {
 
 void ColiseumBattle::MoveTimeOver() {
     switch (m_Step) {
-    case 0:
+    case TIME_OVER_INIT:
         m_Id.StartTimeOver();
         m_Wait = 60;
         m_Step++;
         break;
-    case 1:
+    case TIME_OVER_GAME_OVER:
         if (isWaitEnd()) {
             bitOn(Sys.m_Flag584, cSys::FLAG584_GAME_OVER);
             m_Step++;
         }
         break;
-    case 2:
+    case TIME_OVER_WAIT:
         break;
     }
     MoveCommon();
@@ -471,21 +471,21 @@ void ColiseumBattle::MoveTimeOver() {
 
 void ColiseumBattle::MoveEnd() {
     switch (m_Step) {
-    case 0:
+    case END_INIT:
         if (Fade.isEnd()) {
             Release();
             StartFade(FADE_IN);
             m_Step++;
         }
         break;
-    case 1:
+    case END_FADE:
         if (Fade.isEnd()) {
             m_Flag |= FLAG_END;
             EndFade();
             m_Step++;
         }
         break;
-    case 2:
+    case END_WAIT:
         break;
     }
 }
@@ -632,8 +632,8 @@ void ColiseumBattle::SetFenceHit(const cVec &pos, const cVec &dir) {
         if (m_pFenceDmg[m_FenceDmgNum]) {
             SetEffectPos(eEffDataType_0, (eEffId)0x57, 0, pos, 1.0f, -1);
             cVec se = pos;
-            Snd.SeCall(SE_BLK_2, 0xD2, se, 0, 0);
-            Snd.SeCall(SE_BLK_2, 0xD3, se, 0, 0);
+            Snd.SeCall(SE_BLK_2, SE_NO_FENCE_1, se, 0, 0);
+            Snd.SeCall(SE_BLK_2, SE_NO_FENCE_2, se, 0, 0);
             m_pFenceDmg[m_FenceDmgNum]->SetDamageCollOffset(pos);
             m_pFenceDmg[m_FenceDmgNum]->SetDmgGiveHitVec(dir);
             m_pFenceDmg[m_FenceDmgNum]->SetDamageCollFlashActive(true, 1);
@@ -813,9 +813,9 @@ void ColiseumBattle::MoveBattle08() {
 }
 
 void ColiseumBattle::InitBattle09() {
-    m_pObj[0] = SetObj(0x3ED, cVec(0.0f, 0.0f, 5.0f), 0.0f);
-    m_pObj[1] = SetObj(0x3ED, cVec(0.0f, 0.0f, 0.0f), 0.0f);
-    m_pObj[2] = SetObj(0x3ED, cVec(0.0f, 0.0f, -5.0f), 0.0f);
+    m_pObj[0] = SetObj(OBJ_ID_OMED, cVec(0.0f, 0.0f, 5.0f), 0.0f);
+    m_pObj[1] = SetObj(OBJ_ID_OMED, cVec(0.0f, 0.0f, 0.0f), 0.0f);
+    m_pObj[2] = SetObj(OBJ_ID_OMED, cVec(0.0f, 0.0f, -5.0f), 0.0f);
 }
 
 void ColiseumBattle::MoveBattle09() {
@@ -922,9 +922,9 @@ void ColiseumBattle::MoveBattle10() {
 }
 
 void ColiseumBattle::InitBattle12() {
-    m_pObj[0] = SetObj(0x3EC, cVec(2.9f, 0.0f, 5.4f), 0.0f);
-    m_pObj[1] = SetObj(0x3EC, cVec(3.0f, 0.0f, -4.55f), 0.0f);
-    m_pObj[2] = SetObj(0x3EC, cVec(-5.4f, 0.0f, -1.0f), 0.0f);
+    m_pObj[0] = SetObj(OBJ_ID_OMEC, cVec(2.9f, 0.0f, 5.4f), 0.0f);
+    m_pObj[1] = SetObj(OBJ_ID_OMEC, cVec(3.0f, 0.0f, -4.55f), 0.0f);
+    m_pObj[2] = SetObj(OBJ_ID_OMEC, cVec(-5.4f, 0.0f, -1.0f), 0.0f);
 }
 
 void ColiseumBattle::MoveBattle12() {
@@ -1152,7 +1152,7 @@ void ColiseumBattle::MoveBattle20() {
 void ColiseumBattle::InitBattle21() {
     for (int i = 0; i < 5; i++) {
         f32 ang = Adjust_theta(i * 72.0f * (PI / 180.0f));
-        SetObj(0x3ED, cVec(capVu0Sin(ang) * 8.0f, 0.0f, capVu0Cos(ang) * 8.0f), 0.0f);
+        SetObj(OBJ_ID_OMED, cVec(capVu0Sin(ang) * 8.0f, 0.0f, capVu0Cos(ang) * 8.0f), 0.0f);
     }
 }
 
@@ -1168,7 +1168,7 @@ void ColiseumBattle::MoveBattle21() {
 void ColiseumBattle::InitBattle27() {
     for (int i = 0; i < 6; i++) {
         f32 ang = Adjust_theta(i * 60.0f * (PI / 180.0f));
-        m_pObj[i] = SetObj(0x3EC, cVec(capVu0Sin(ang) * 8.0f, 0.0f, capVu0Cos(ang) * 8.0f), 0.0f);
+        m_pObj[i] = SetObj(OBJ_ID_OMEC, cVec(capVu0Sin(ang) * 8.0f, 0.0f, capVu0Cos(ang) * 8.0f), 0.0f);
     }
 }
 
@@ -1261,7 +1261,7 @@ void ColiseumBattle::MoveBattle30() {
 void ColiseumBattle::InitBattle35() {
     for (int i = 0; i < 5; i++) {
         f32 ang = Adjust_theta(i * 72.0f * (PI / 180.0f));
-        SetObj(0x3ED, cVec(capVu0Sin(ang) * 8.0f, 0.0f, capVu0Cos(ang) * 8.0f), 0.0f);
+        SetObj(OBJ_ID_OMED, cVec(capVu0Sin(ang) * 8.0f, 0.0f, capVu0Cos(ang) * 8.0f), 0.0f);
     }
 }
 
@@ -1552,18 +1552,18 @@ ColiseumBattleId::ColiseumBattleId() : m_Flag(0) {
 }
 
 void ColiseumBattleId::Initialize() {
-    m_ID.initialize(ID_DATA_COLISEUM, (eIdNo)1);
+    m_ID.initialize(ID_DATA_COLISEUM, (eIdNo)ID_BATTLE);
     m_ID.restartAnim();
     for (int i = 0; i < ID_NUM; i++) {
         m_Parts[i].Initialize(m_ID.getIDWork(i));
     }
     SetDisp(ID_NUM, 0);
-    m_MessID.initialize(ID_DATA_COLISEUM, (eIdNo)2);
+    m_MessID.initialize(ID_DATA_COLISEUM, (eIdNo)ID_MESS);
     m_MessID.restartAnim();
     for (int i = 0; i < ID_MESS_NUM; i++) {
         m_Mess[i].Initialize(m_MessID.getIDWork(i));
     }
-    m_Mess[2].SetMessNo(0x300F);
+    m_Mess[ID_MESS_TEXT].SetMessNo(MESS_CHECK_SHOP);
     SetMess(MESS_OFF);
 }
 
@@ -1721,7 +1721,7 @@ void ColiseumBattleId::MoveReady() {
                 m_Parts[ID_READY_LIGHT].SetColorAnimNormal(color, 10);
                 m_Parts[ID_READY].SetScaleAnimNormal(1.0f, 2.5f, 10);
                 m_Parts[ID_READY_LIGHT].SetScaleAnimNormal(1.0f, 2.0f, 10);
-                Snd.SeCall(SE_BLK_2, 0x105, CamWork()->m_Pos, 0, 0);
+                Snd.SeCall(SE_BLK_2, SE_NO_READY, CamWork()->m_Pos, 0, 0);
                 m_ReadyTimer = 10;
                 m_ReadyStep++;
             } else {
@@ -1864,28 +1864,28 @@ void ColiseumBattleId::SetMess(u16 type) {
     switch (type) {
     case MESS_OFF:
     default:
-        m_Mess[0].SetOffsetPosX(600);
-        m_Mess[0].ResetColorAnim();
-        m_Mess[0].SetNoDisp(true);
-        m_Mess[0].SetChildNoDisp(true);
+        m_Mess[ID_MESS_WINDOW].SetOffsetPosX(600);
+        m_Mess[ID_MESS_WINDOW].ResetColorAnim();
+        m_Mess[ID_MESS_WINDOW].SetNoDisp(true);
+        m_Mess[ID_MESS_WINDOW].SetChildNoDisp(true);
         break;
     case MESS_ON:
-        m_Mess[0].SetOffsetPosX(0);
-        m_Mess[0].ResetColorAnim();
-        m_Mess[0].SetNoDisp(false);
-        m_Mess[0].SetChildNoDisp(false);
+        m_Mess[ID_MESS_WINDOW].SetOffsetPosX(0);
+        m_Mess[ID_MESS_WINDOW].ResetColorAnim();
+        m_Mess[ID_MESS_WINDOW].SetNoDisp(false);
+        m_Mess[ID_MESS_WINDOW].SetChildNoDisp(false);
         break;
     case MESS_IN:
-        m_Mess[0].SetMoveOffsetPosX(600, 0, 10);
-        m_Mess[0].SetNoDisp(false);
-        m_Mess[0].SetChildNoDisp(false);
+        m_Mess[ID_MESS_WINDOW].SetMoveOffsetPosX(600, 0, 10);
+        m_Mess[ID_MESS_WINDOW].SetNoDisp(false);
+        m_Mess[ID_MESS_WINDOW].SetChildNoDisp(false);
         break;
     case MESS_OUT: {
         COL color;
         color.rgba = 0x80000000;
-        m_Mess[0].SetColorAnimNormal(color, 8);
-        m_Mess[0].SetNoDisp(false);
-        m_Mess[0].SetChildNoDisp(false);
+        m_Mess[ID_MESS_WINDOW].SetColorAnimNormal(color, 8);
+        m_Mess[ID_MESS_WINDOW].SetNoDisp(false);
+        m_Mess[ID_MESS_WINDOW].SetChildNoDisp(false);
         break;
     }
     }

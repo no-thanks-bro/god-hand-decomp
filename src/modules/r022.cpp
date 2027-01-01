@@ -106,8 +106,7 @@ enum {
 };
 
 enum {
-    SE_NO_LINE = 0x161, /* a line comes in */
-    SE_NO_COUNT = 0x165
+    SE_NO_LINE = 0x161 /* a line comes in */
 };
 
 struct MOVE_LINE {

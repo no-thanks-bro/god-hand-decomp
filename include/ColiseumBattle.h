@@ -32,8 +32,20 @@ public:
         ID_BONUS_GOLD = 14,
         ID_NUM = 18 /* SetDisp: all */
     };
-    enum {
+    enum { /* m_Mess */
+        ID_MESS_WINDOW = 0, /* the other two hang on it */
+        ID_MESS_TEXT = 2,
         ID_MESS_NUM = 3
+    };
+    enum { /* eIdNo in the file */
+        ID_BATTLE = 1,
+        ID_MESS = 2
+    };
+    enum { /* the sound, of SE_BLK_2 */
+        SE_NO_READY = 0x105
+    };
+    enum { /* the text after the last battle: "Check the shop" */
+        MESS_CHECK_SHOP = 0x300F
     };
     enum { /* SetMess */
         MESS_OFF = 0,
@@ -90,6 +102,38 @@ public:
         STATE_TIME_OVER = 3,
         STATE_END = 4
     };
+    enum { /* m_Step of STATE_BATTLE */
+        BATTLE_INIT,
+        BATTLE_FADE,
+        BATTLE_READY,
+        BATTLE_READY_WAIT,
+        BATTLE_FIGHT,
+        BATTLE_WIN,
+        BATTLE_LOSE
+    };
+    enum { /* m_Step of STATE_CLEAR */
+        CLEAR_INIT,
+        CLEAR_PRIZE,
+        CLEAR_BONUS_CHECK,
+        CLEAR_BONUS,
+        CLEAR_BONUS_WAIT,
+        CLEAR_BONUS_COUNT,
+        CLEAR_MESS_CHECK,
+        CLEAR_MESS,
+        CLEAR_MESS_WAIT,
+        CLEAR_FADE,
+        CLEAR_ROOM_JUMP
+    };
+    enum { /* m_Step of STATE_TIME_OVER */
+        TIME_OVER_INIT,
+        TIME_OVER_GAME_OVER,
+        TIME_OVER_WAIT
+    };
+    enum { /* m_Step of STATE_END */
+        END_INIT,
+        END_FADE,
+        END_WAIT
+    };
     enum { /* m_Flag; the same as numbers of the bits */
         FLAG_END = 0x01,
         FLAG_FADE = 0x02,
@@ -104,6 +148,10 @@ public:
     enum {
         FADE_IN = 0,
         FADE_OUT = 1
+    };
+    enum { /* the sounds of a wall that hurts, of SE_BLK_2 */
+        SE_NO_FENCE_1 = 0xD2,
+        SE_NO_FENCE_2 = 0xD3
     };
     enum {
         OBJ_NUM = 30,

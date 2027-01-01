@@ -21,11 +21,14 @@ enum eSeBlk {
 
 /* sounds of SE_BLK_0 */
 enum {
+    SE_NO_WIN = 0x35,  /* GUESS: the names of these two; also when the level of the game goes up */
+    SE_NO_LOSE = 0x38, /* also when it goes down */
     SE_NO_DECIDE = 0x15E,
     SE_NO_CURSOR = 0x15F,
     SE_NO_BEEP = 0x160, /* that cannot be chosen */
     SE_NO_CANCEL = 0x161,
-    SE_NO_PHOTO = 0x164 /* GUESS: the picture of a page changes */
+    SE_NO_PHOTO = 0x164, /* GUESS: the picture of a page changes */
+    SE_NO_COUNT = 0x165  /* a number goes up */
 };
 
 /* GUESS: a value only gives the type its size */

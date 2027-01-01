@@ -30,39 +30,39 @@ static f32 GoalZ = -45.55f;
 
 static DOG_PARAM DogParam[DogRace::DOG_NUM][DogRace::DOG_KIND_NUM] = {
     {
-        {0x1001, 5, 1.02f, 2.0f, 1.28f, 0.0f, 20, 0.85f, 1.05f},
-        {0x1002, 16, 1.07f, 5.0f, 1.35f, 0.0f, 35, 0.85f, 1.0f},
-        {0x1003, 12, 0.95f, 1.0f, 1.3f, 0.0f, 10, 0.95f, 1.1f},
-        {0x1004, 6, 1.01f, -1.0f, 1.18f, 0.0f, 15, 0.85f, 1.05f},
-        {0x1005, 1, 1.06f, 3.0f, 1.25f, 0.0f, 80, 0.7f, 1.15f}
+        {DogRaceDog::MESS_JAMBALICIOUS, 5, 1.02f, 2.0f, 1.28f, 0.0f, 20, 0.85f, 1.05f},
+        {DogRaceDog::MESS_AMATERASU, 16, 1.07f, 5.0f, 1.35f, 0.0f, 35, 0.85f, 1.0f},
+        {DogRaceDog::MESS_DIRTY_SANCHEZ, 12, 0.95f, 1.0f, 1.3f, 0.0f, 10, 0.95f, 1.1f},
+        {DogRaceDog::MESS_FANBOY, 6, 1.01f, -1.0f, 1.18f, 0.0f, 15, 0.85f, 1.05f},
+        {DogRaceDog::MESS_CHICHI_HUAHUA, 1, 1.06f, 3.0f, 1.25f, 0.0f, 80, 0.7f, 1.15f}
     },
     {
-        {0x1006, 10, 0.97f, -5.0f, 1.35f, 0.0f, 5, 0.85f, 1.15f},
-        {0x1007, 8, 1.0f, 0.0f, 1.15f, 0.0f, 10, 0.9f, 1.1f},
-        {0x1008, 4, 1.04f, -2.0f, 1.13f, 0.0f, 5, 0.85f, 1.15f},
-        {0x1009, 12, 0.92f, 5.0f, 1.1f, 0.0f, 1, 1.05f, 1.15f},
-        {0x100A, 7, 0.98f, -1.0f, 1.2f, 0.0f, 5, 0.85f, 1.15f}
+        {DogRaceDog::MESS_MIKAMIS_HEAD, 10, 0.97f, -5.0f, 1.35f, 0.0f, 5, 0.85f, 1.15f},
+        {DogRaceDog::MESS_MASSIVE_DAMAGE, 8, 1.0f, 0.0f, 1.15f, 0.0f, 10, 0.9f, 1.1f},
+        {DogRaceDog::MESS_LEG_HUMPER, 4, 1.04f, -2.0f, 1.13f, 0.0f, 5, 0.85f, 1.15f},
+        {DogRaceDog::MESS_CHUCKS_BEARD, 12, 0.92f, 5.0f, 1.1f, 0.0f, 1, 1.05f, 1.15f},
+        {DogRaceDog::MESS_EL_PEDRO_LOCO, 7, 0.98f, -1.0f, 1.2f, 0.0f, 5, 0.85f, 1.15f}
     },
     {
-        {0x100B, 16, 0.95f, 3.0f, 1.35f, 0.0f, 50, 0.85f, 1.15f},
-        {0x100C, 11, 1.03f, 1.0f, 1.13f, 0.0f, 10, 0.85f, 1.15f},
-        {0x100D, 6, 1.06f, 4.0f, 1.23f, 0.0f, 1, 0.85f, 1.05f},
-        {0x100E, 10, 1.0f, 1.0f, 1.12f, 0.0f, 15, 0.85f, 1.1f},
-        {0x100F, 12, 0.98f, 3.0f, 1.14f, 0.0f, 5, 0.85f, 1.15f}
+        {DogRaceDog::MESS_MACHO_SUAVE, 16, 0.95f, 3.0f, 1.35f, 0.0f, 50, 0.85f, 1.15f},
+        {DogRaceDog::MESS_FISSION_MAILED, 11, 1.03f, 1.0f, 1.13f, 0.0f, 10, 0.85f, 1.15f},
+        {DogRaceDog::MESS_FLEA_FAST, 6, 1.06f, 4.0f, 1.23f, 0.0f, 1, 0.85f, 1.05f},
+        {DogRaceDog::MESS_SEXY_MAID, 10, 1.0f, 1.0f, 1.12f, 0.0f, 15, 0.85f, 1.1f},
+        {DogRaceDog::MESS_GENERAL_LEE, 12, 0.98f, 3.0f, 1.14f, 0.0f, 5, 0.85f, 1.15f}
     },
     {
-        {0x1010, 7, 0.98f, 2.0f, 1.18f, 0.0f, 5, 0.95f, 1.15f},
-        {0x1011, 5, 1.02f, -1.0f, 1.12f, 0.0f, 5, 0.85f, 1.15f},
-        {0x1012, 8, 1.04f, 5.0f, 1.07f, 0.0f, 5, 0.95f, 1.15f},
-        {0x1013, 16, 1.01f, -2.0f, 1.11f, 0.0f, 20, 0.85f, 1.05f},
-        {0x1014, 1, 0.98f, 2.0f, 1.23f, 0.0f, 1, 1.0f, 1.15f}
+        {DogRaceDog::MESS_37_IN_A_ROW, 7, 0.98f, 2.0f, 1.18f, 0.0f, 5, 0.95f, 1.15f},
+        {DogRaceDog::MESS_SALTY_DOG, 5, 1.02f, -1.0f, 1.12f, 0.0f, 5, 0.85f, 1.15f},
+        {DogRaceDog::MESS_MOJO, 8, 1.04f, 5.0f, 1.07f, 0.0f, 5, 0.95f, 1.15f},
+        {DogRaceDog::MESS_BOOM_HEADSHOT, 16, 1.01f, -2.0f, 1.11f, 0.0f, 20, 0.85f, 1.05f},
+        {DogRaceDog::MESS_LUCKY_CLOVER, 1, 0.98f, 2.0f, 1.23f, 0.0f, 1, 1.0f, 1.15f}
     },
     {
-        {0x1015, 13, 1.07f, 3.0f, 1.21f, 0.0f, 20, 0.85f, 1.15f},
-        {0x1016, 3, 0.96f, 5.0f, 1.31f, 0.0f, 15, 0.9f, 1.1f},
-        {0x1017, 1, 1.08f, -5.0f, 1.05f, 0.0f, 90, 0.85f, 1.15f},
-        {0x1018, 4, 1.03f, 3.0f, 1.19f, 0.0f, 1, 0.95f, 1.05f},
-        {0x1019, 9, 0.92f, -3.0f, 1.08f, 0.0f, 5, 0.95f, 1.15f}
+        {DogRaceDog::MESS_BURRITO_LIBRE, 13, 1.07f, 3.0f, 1.21f, 0.0f, 20, 0.85f, 1.15f},
+        {DogRaceDog::MESS_VIEWTIFUL_PUP, 3, 0.96f, 5.0f, 1.31f, 0.0f, 15, 0.9f, 1.1f},
+        {DogRaceDog::MESS_49_CENT, 1, 1.08f, -5.0f, 1.05f, 0.0f, 90, 0.85f, 1.15f},
+        {DogRaceDog::MESS_MORE_COWBELL, 4, 1.03f, 3.0f, 1.19f, 0.0f, 1, 0.95f, 1.05f},
+        {DogRaceDog::MESS_WHIPS_CHAINS, 9, 0.92f, -3.0f, 1.08f, 0.0f, 5, 0.95f, 1.15f}
     }
 };
 
@@ -82,7 +82,7 @@ DogRace::DogRace() : m_Flag(0) {
 }
 
 void DogRace::Initialize() {
-    displayScrollLayer(1, false);
+    displayScrollLayer(LAYER_RACE, false);
     m_pStart[0] = (objScroll *)scrArray.SearchScroll("poly1");
     m_pStart[1] = (objScroll *)scrArray.SearchScroll("poly2");
     m_pStart[2] = (objScroll *)scrArray.SearchScroll("poly3");
@@ -101,12 +101,12 @@ void DogRace::Initialize() {
 }
 
 void DogRace::init() {
-    displayScrollLayer(1, true);
+    displayScrollLayer(LAYER_RACE, true);
     m_Flag = 0;
     setStep(STEP_BET);
     m_Select = 0;
     m_Bet = 0;
-    if (CoreSave.getClearNum() != 0 || CoreSave.ckClearStage(5)) {
+    if (CoreSave.getClearNum() != 0 || CoreSave.ckClearStage(CLEAR_STAGE)) {
         m_BetMax = BET_MAX_CLEAR;
     } else {
         m_BetMax = BET_MAX;
@@ -224,7 +224,7 @@ int DogRace::startTask(DogRace *pRace) {
 void DogRace::mainTask(DogRace *pRace) {
     g_Sce->startSoftEvent(SOFT_EVENT_0);
     bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_KEY);
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
         g_Sce->sleep(1);
     }
@@ -249,7 +249,7 @@ void DogRace::mainTask(DogRace *pRace) {
     bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
     bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
     pRace->release();
-    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     while (!Fade.isEnd()) {
         g_Sce->sleep(1);
     }
@@ -288,7 +288,7 @@ void DogRace::moveBet() {
             m_Dog[i].setStat2();
             bitOn(m_Dog[i].m_pObj->m_Stat, cOm71::STAT_NO_SPEED);
         }
-        Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         m_SubStep++;
         break;
     case BET_FADE:
@@ -321,7 +321,7 @@ void DogRace::moveBet() {
             Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
             m_SubStep += 2;
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+            Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
             m_SubStep++;
         }
@@ -352,7 +352,7 @@ void DogRace::moveBet() {
             if (m_Bet > 0) {
                 Snd.BattleBgmAllPause(20.0f);
                 Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
-                Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+                Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
                 m_SubStep++;
             } else {
                 Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
@@ -394,13 +394,13 @@ void DogRace::moveRace() {
             SetMotionStep(m_Dog[i].m_pObj, 1.0f);
         }
         setCamera(RaceCamPos, RaceCamTarget);
-        m_Se[SE_NOISE] = Snd.SeCall(SE_BLK_2, 1, m_pCamera->m_Pos.v, 0, 0);
-        Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+        m_Se[SE_NOISE] = Snd.SeCall(SE_BLK_2, SE_NO_NOISE, m_pCamera->m_Pos.v, 0, 0);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         m_SubStep++;
         break;
     case RACE_FADE:
         if (Fade.isEnd()) {
-            Snd.BgmEventStart((eBgmReqNo)35, 0, 0);
+            Snd.BgmEventStart((eBgmReqNo)BGM_RACE, 0, 0);
             m_StartId.startCount();
             m_SubStep++;
         }
@@ -412,7 +412,7 @@ void DogRace::moveRace() {
             openDoor(2, true);
             openDoor(3, true);
             openDoor(4, true);
-            m_Se[SE_START] = Snd.SeCall(SE_BLK_2, 2, m_pCamera->m_Pos.v, 0, 0);
+            m_Se[SE_START] = Snd.SeCall(SE_BLK_2, SE_NO_START, m_pCamera->m_Pos.v, 0, 0);
             m_SubStep++;
         }
         break;
@@ -451,7 +451,7 @@ void DogRace::moveRace() {
                 }
             }
             if (isAll) {
-                Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+                Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
                 Snd.SeStop((eSndId)m_Se[SE_NOISE]);
                 Snd.SeStop((eSndId)m_Se[SE_START]);
                 Snd.SeStop((eSndId)m_Se[SE_SPURT]);
@@ -550,18 +550,18 @@ void DogRace::moveResult() {
                 m_ResultId.setRank(i, m_pGoal[i]->m_No, m_pGoal[i]->m_Param.m_Name);
             }
         }
-        Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         m_SubStep++;
         break;
     case RESULT_FADE:
         if (Fade.isEnd()) {
             if (m_pGoal[0]) {
                 if (m_pGoal[0]->m_No == m_Select) {
-                    Snd.BgmEventStart((eBgmReqNo)37, 0, 0);
-                    Snd.SeCall(SE_BLK_0, 53, m_pCamera->m_Pos.v, 0, 0);
+                    Snd.BgmEventStart((eBgmReqNo)BGM_WIN, 0, 0);
+                    Snd.SeCall(SE_BLK_0, SE_NO_WIN, m_pCamera->m_Pos.v, 0, 0);
                 } else {
-                    Snd.BgmEventStart((eBgmReqNo)36, 0, 0);
-                    Snd.SeCall(SE_BLK_0, 56, m_pCamera->m_Pos.v, 0, 0);
+                    Snd.BgmEventStart((eBgmReqNo)BGM_LOSE, 0, 0);
+                    Snd.SeCall(SE_BLK_0, SE_NO_LOSE, m_pCamera->m_Pos.v, 0, 0);
                 }
             }
             m_Timer = 60;
@@ -570,19 +570,19 @@ void DogRace::moveResult() {
         break;
     case RESULT_WAIT:
         if (countDown()) {
-            m_PayNum = m_WinGold / 10;
+            m_PayNum = m_WinGold / PAY_GOLD;
             m_SubStep++;
         }
         break;
     case RESULT_GOLD:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_PayNum == 0) {
-            CoreSave.addGold(m_PayNum * 10, false);
+            CoreSave.addGold(m_PayNum * PAY_GOLD, false);
             CoreSave.initAddGold();
             m_WinGold = 0;
             m_SubStep++;
         } else {
-            CoreSave.addGold(10, false);
-            m_WinGold -= 10;
+            CoreSave.addGold(PAY_GOLD, false);
+            m_WinGold -= PAY_GOLD;
             m_PayNum--;
         }
         m_ResultId.setWinGold(m_WinGold);
@@ -590,7 +590,7 @@ void DogRace::moveResult() {
         break;
     case RESULT_KEY:
         if (Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) {
-            Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+            Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             m_SubStep++;
         }
         break;
@@ -607,9 +607,9 @@ void DogRace::moveResult() {
 void DogRace::moveEnd() {
     switch (m_SubStep) {
     case 0:
-        Snd.BgmEventFade((eBgmReqNo)37, 15.0f, 0.0f, -1.0f);
-        Snd.BgmEventFade((eBgmReqNo)36, 15.0f, 0.0f, -1.0f);
-        displayScrollLayer(1, false);
+        Snd.BgmEventFade((eBgmReqNo)BGM_WIN, 15.0f, 0.0f, -1.0f);
+        Snd.BgmEventFade((eBgmReqNo)BGM_LOSE, 15.0f, 0.0f, -1.0f);
+        displayScrollLayer(LAYER_RACE, false);
         Cockpit->m_PrintData.resetGold();
         m_Flag |= 1 << FLAG_END;
         m_SubStep++;
@@ -772,7 +772,7 @@ void DogRace::moveDoor() {
                 if (endNum == 2) {
                     setFlag(open);
                     clearFlag(move);
-                    Snd.SeCall(SE_BLK_2, 0, m_pDoor[right]->m_Rot.v, 0, 0);
+                    Snd.SeCall(SE_BLK_2, SE_NO_DOOR, m_pDoor[right]->m_Rot.v, 0, 0);
                 }
             } else {
                 u8 endNum = 0;
@@ -868,15 +868,15 @@ void DogRace::checkSpurtSe() {
     if (!bitTest(m_Flag, FLAG_SPURT_SE)) {
         DogRaceDog *pDog = getRank(0);
         if (pDog && bitTest(pDog->m_Flag, DogRaceDog::FLAG_SPURT)) {
-            m_Se[SE_SPURT] = Snd.SeCall(SE_BLK_2, 3, m_pCamera->m_Pos.v, 0, 0);
+            m_Se[SE_SPURT] = Snd.SeCall(SE_BLK_2, SE_NO_SPURT, m_pCamera->m_Pos.v, 0, 0);
             m_Flag |= 1 << FLAG_SPURT_SE;
         }
     }
 }
 
 void DogRace::moveTestKey() {
-    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & 0x0000033000000000UL)) {
-        CoreSave.addGold(1000, false);
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & KEY_TEST_GOLD)) {
+        CoreSave.addGold(TEST_GOLD, false);
         m_BetId.setGold(CoreSave.getGold());
     }
 }

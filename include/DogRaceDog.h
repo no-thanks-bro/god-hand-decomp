@@ -23,6 +23,35 @@ struct DOG_PARAM {
 
 class DogRaceDog {
 public:
+    /* the names of the dogs: texts of the room, in English */
+    enum {
+        MESS_JAMBALICIOUS = 0x1001,
+        MESS_AMATERASU,
+        MESS_DIRTY_SANCHEZ,
+        MESS_FANBOY,
+        MESS_CHICHI_HUAHUA,
+        MESS_MIKAMIS_HEAD,
+        MESS_MASSIVE_DAMAGE,
+        MESS_LEG_HUMPER,
+        MESS_CHUCKS_BEARD,
+        MESS_EL_PEDRO_LOCO,
+        MESS_MACHO_SUAVE,
+        MESS_FISSION_MAILED,
+        MESS_FLEA_FAST,
+        MESS_SEXY_MAID,
+        MESS_GENERAL_LEE,
+        MESS_37_IN_A_ROW,
+        MESS_SALTY_DOG,
+        MESS_MOJO,
+        MESS_BOOM_HEADSHOT,
+        MESS_LUCKY_CLOVER,
+        MESS_BURRITO_LIBRE,
+        MESS_VIEWTIFUL_PUP,
+        MESS_49_CENT,
+        MESS_MORE_COWBELL,
+        MESS_WHIPS_CHAINS
+    };
+
     /* m_Flag: numbers of the bits */
     enum {
         FLAG_GOAL = 0,

@@ -7,7 +7,7 @@ DogRaceResultId::DogRaceResultId() : field_0x00(0) {
 }
 
 void DogRaceResultId::initialize() {
-    m_Id.initialize((eIdData)ID_DATA_DOG_RACE, (eIdNo)1);
+    m_Id.initialize((eIdData)ID_DATA_DOG_RACE, (eIdNo)ID_DOG_RACE_RESULT);
     m_Id.restartAnim();
     for (int i = 0; i < WORK_NUM; i++) {
         m_Work[i].Initialize(m_Id.getIDWork(i));

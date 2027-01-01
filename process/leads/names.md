@@ -44,7 +44,7 @@
   written or never used (`CLOTH_INFO` 0x50, `cFont` 0x2a074 on, `cSaveLoad` 0x04 on, `cMcSys` 0xbc on, `cGame` 2 and 3, `MessScript` 0x31, 0x38, 0x3c, 0x88, `cEmBase` 0x610, 0x624, `cEmManage` 0x53a, `CORE_SAVE` 0x88): no name.
 - Bare numbers, not begun:
   the bits of `cSys::m_Flag58c` that are still numbers;
-  `0xF0`, `0xF00000`, `0xD0` .. of `m_Pad[0].m_Push` in `cEm00.cpp` are `PAD_ACTION`, `PAD_LSTICK` and `PAD_ACTION` without one button. In `Slot1`, `Slot2`, `DogRace`, `r007`: 0x33000000000 gives gold in the test mode.
+  `0xF0`, `0xF00000`, `0xD0` .. of `m_Pad[0].m_Push` in `cEm00.cpp` are `PAD_ACTION`, `PAD_LSTICK` and `PAD_ACTION` without one button.
 - Filler that only the alignment leaves (`u8 field_0x..[0x4]` in front of a vector) is out of all headers (1 January 2027: 70 places, sizes and places of all members compared before and after; `tagEFF_PARAM` 0x75 and 0x76 and `cEventConfig` 0x02 are real: the game copies or sets them; `cCamera` 0x350 keeps the virtual table in its place), but not
   of `cEm00`, `cIDBase`, `cFont`, `cMcSys`, `cIDParam`, `cCollisionScroll`, `cCoreSave`, `cSubScr...`, `Poker`, `BlackJack`, `Slot1`, `Slot2` and `pad`, which others had open. What still stands there, `field_`, `unk`, `m_Unknown`, is needed for the place of the next member, and no code of the game reads it: no name. Checked with
   `members.py --top`, then each class: the only ones that are read at all are copied or count down for nobody (`cEmManage::field_0x53a`, `LIGHT_DATA` 0x7440, `cWorldLight` 0x16134, `Disp::field_0x7c`).
@@ -56,11 +56,14 @@
 - 0x304E + `SKILL_DATA::m_NameNo`: the blows (the table is the part "SLD" of `core.bin`), 0x30D1 + number: those of the god reel. Both are enumerators in `cCoreSave.h`.
 - Not named, because the game only sets or only asks for them: `m_StopFlag` 12, `m_StopFlag2` 24, `m_Flag5e4` 5, 7, 17, 28, `m_Flag584` 62, `m_Flag58c` 121; `cSubScrBase::m_Unknown5D`, `cCamera::field_0x1c0`,
   `FILTER_WORK::field_0x26c` and `field_0x274` (kept and blended, but no filter reads them), the arrays from 0x16134 on in `cWorldLight`, `cSceAtManager::field_0x6c`.
+- Texts 0x1000 on belong to the room: in `r000.dat` and the others the second part "MSD" is the English one (`r000`: the names of the 25 dogs, 0x1001 to 0x1019; `r005`, `r006`: the prize tickets).
 - The other groups of texts: `idsavecore` 0x2000 to 0x20A7, `idsubscrmap`, `idsubscrmenu`, `idsubscroptio` (two: `cSubScrOption`, `cSubScrOptionT`), `idsubscrgodre`, `idskillshop`, `idjukebox`.
   The archive cuts the names: the file behind it with four letters (`idsa`, `idsu`, `idsk`, `idju`) is the English one. `cIDBase::setPackedMessData` takes the part with "MSD" in it.
 - Done on 1 January 2027: `cMcSys`, `cIDBase`, `cFont`, `cIDParam`, `cCollisionScroll`, the programs of the vector unit (`cModel::PRG_...`, read from their code), texts, modes and steps of `cSubScr...`, sounds of `cOl40`.
   The second half, the same day: `GAME_LEVEL_1` to `GAME_LEVEL_MAX` and `COMBO_...` (`cCoreSave.h`, used everywhere but in `cEm00.cpp`: about 50 places `getGameLevel()` with a number are left there), steps, sounds and motions of
   `cOmWeapon` and `cEma2`, `cEma6`, the steps and the table of `pad.cpp`, the steps of `cOl40`.
+  Done after that: `Slot1`, `Slot2` (`SlotMachine` in `slot_reel.h` holds what both share), the layers of `cOl40`, `DogRace`, steps and sounds of `ColiseumBattle`.
+  Not begun: `Poker`, `BlackJack`;
   Not begun: `Slot1`, `Slot2`; the layers of `cOl40` (each part has a row of layers, one for each `LOOK_...`: back 21 to 24, its glass 30 and 31, left 11 to 14, glass 36 and 37, right 16 to 19, glass 40 and 41, top 46, 47, 50, 51);
   the sign of a thing on the map (`m_RaderMark` 0, 2, 3 and `cCockRader::MARK_...`). `cOmWeapon::setActA2` and the like could be called after the steps (`ACT_A_...`); their callers are in `cEm00.cpp`.
 - `MESS_KIND` (0x30C6) + 0 to 9 in `cSubScrShopMain`, `cSubScrWaza` and `FLAG_KIND_1` to `10`, `LIST_KIND_1` to `10` of `cSkillListManager` are in the game's own words: Launch Enemy, Dizzy Enemy, Break Guard,

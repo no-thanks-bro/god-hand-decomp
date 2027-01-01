@@ -20,7 +20,11 @@ public:
         SE_NUM = 3,
         BET_UNIT = 500,
         BET_MAX = 1000,
-        BET_MAX_CLEAR = 2000 /* when the fifth stage was played through */
+        BET_MAX_CLEAR = 2000, /* when CLEAR_STAGE was played through */
+        CLEAR_STAGE = 5,
+        PAY_GOLD = 10,       /* so much is paid out in each frame */
+        TEST_GOLD = 1000,    /* KEY_TEST_GOLD */
+        LAYER_RACE = 1       /* the scroll layer of the track, only shown in the game */
     };
 
     /* m_Step */
@@ -79,6 +83,21 @@ public:
         SE_SPURT
     };
 
+    /* the sounds, of SE_BLK_2 */
+    enum {
+        SE_NO_DOOR = 0,
+        SE_NO_NOISE = 1,
+        SE_NO_START = 2,
+        SE_NO_SPURT = 3
+    };
+
+    /* eBgmReqNo */
+    enum {
+        BGM_RACE = 35,
+        BGM_LOSE = 36,
+        BGM_WIN = 37
+    };
+
     DogRace();
     void Initialize();
     void init();
@@ -123,7 +142,7 @@ public:
     }
 
     u32 m_Flag;                   /* 0x0054 */
-    int m_PayNum;                 /* 0x0058 so often 10 are still paid out */
+    int m_PayNum;                 /* 0x0058 so often PAY_GOLD is still paid out */
     DogRaceDog m_Dog[DOG_NUM];    /* 0x005C */
     DogRaceDog *m_pGoal[DOG_NUM]; /* 0x019C in the order in which they came in */
     u16 m_AtNo;                   /* 0x01B0 the place in front of the machine */

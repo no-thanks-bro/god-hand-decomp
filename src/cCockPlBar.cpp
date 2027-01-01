@@ -281,10 +281,10 @@ void cCockPlBar::move() {
             m_pLevelWork[LEVEL_WORK_CHANGE]->show();
             LevelChangeCount++;
             if (level < m_Level) {
-                Snd.SeCall(SE_BLK_0, 0x38, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_LOSE, -1, -1, 0, 0);
                 setLevelDown(1);
             } else if (level > m_Level) {
-                Snd.SeCall(SE_BLK_0, 0x35, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_WIN, -1, -1, 0, 0);
                 setLevelDown(0);
             }
             m_Level = level;

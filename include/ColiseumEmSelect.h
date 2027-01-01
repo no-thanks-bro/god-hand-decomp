@@ -93,7 +93,7 @@ public:
     int field_0x00;      /* 0x00 */
     int m_State;         /* 0x04 the function that Main calls */
     int m_Step;          /* 0x08 */
-    int field_0x0c;      /* 0x0C */
+    int m_SubStep;       /* 0x0C GUESS: only set to 0 */
     int m_Wait;          /* 0x10 frames */
     u8 field_0x14[0x40]; /* 0x14 */
 };

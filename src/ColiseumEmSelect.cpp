@@ -111,7 +111,7 @@ void ColiseumEmSelect::Initialize() {
     m_Id.SetCursorAnim(1);
     m_State = STATE_SELECT;
     m_Step = 0;
-    field_0x0c = 0;
+    m_SubStep = 0;
 }
 
 void ColiseumEmSelect::Release() {
@@ -174,10 +174,10 @@ void ColiseumEmSelect::MoveSelect() {
             SetStatus(1);
             m_Id.SetCursor(m_Line, 1);
             m_Id.SetScroll(m_Num, LINE_NUM, m_Top);
-            Snd.SeCall((eSeBlk)0, 0x15F, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             StartFade(FADE_OUT);
-            Snd.SeCall((eSeBlk)0, 0x161, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Step++;
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (IsOpen(m_Entry.m_No, m_Entry.m_Stage)) {
@@ -185,7 +185,7 @@ void ColiseumEmSelect::MoveSelect() {
                 g_EmManage.m_LevelStage = m_Entry.m_LevelStage;
                 m_Id.SetCursorAnim(0);
                 StartFade(FADE_OUT);
-                Snd.SeCall((eSeBlk)0, 0x15E, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_Step += 2;
             }
         }
@@ -194,14 +194,14 @@ void ColiseumEmSelect::MoveSelect() {
         if (Fade.isEnd()) {
             m_State = STATE_CANCEL;
             m_Step = 0;
-            field_0x0c = 0;
+            m_SubStep = 0;
         }
         break;
     case 4:
         if (Fade.isEnd()) {
             m_State = STATE_START;
             m_Step = 0;
-            field_0x0c = 0;
+            m_SubStep = 0;
         }
         break;
     }

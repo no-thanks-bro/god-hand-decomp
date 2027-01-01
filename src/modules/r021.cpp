@@ -133,8 +133,7 @@ enum {
 };
 
 enum {
-    SE_NO_LINE = 0x161, /* a line comes in */
-    SE_NO_COUNT = 0x165
+    SE_NO_LINE = 0x161 /* a line comes in */
 };
 
 f32 GENE_Pos_Data[10] = { -1.0f, 0.0f, 1.4f, 3.0f, 6.0f, 8.0f, 9.9f, 11.1f, 14.0f, 15.0f };

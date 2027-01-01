@@ -14,6 +14,13 @@ enum {
     ID_DATA_DOG_RACE = 20 /* eIdData of the file */
 };
 
+/* eIdNo in the file */
+enum {
+    ID_DOG_RACE_BET,
+    ID_DOG_RACE_RESULT,
+    ID_DOG_RACE_START
+};
+
 /* the choice of a dog and of the money */
 class DogRaceBetId {
 public:
@@ -41,6 +48,12 @@ public:
         WORK_SELECT_HELP_LIGHT = 43,
         WORK_BET_HELP_LIGHT = 44,
         WORK_NUM = 45
+    };
+
+    /* texts of the room */
+    enum {
+        MESS_SELECT = 0x101A, /* "select a chihuahua" */
+        MESS_BET = 0x101B     /* "place your bet" */
     };
 
     /* setPage */

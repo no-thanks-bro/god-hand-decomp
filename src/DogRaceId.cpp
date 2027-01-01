@@ -9,15 +9,15 @@ DogRaceBetId::DogRaceBetId() : field_0x00(0) {
 }
 
 void DogRaceBetId::initialize() {
-    m_Id.initialize((eIdData)ID_DATA_DOG_RACE, (eIdNo)0);
+    m_Id.initialize((eIdData)ID_DATA_DOG_RACE, (eIdNo)ID_DOG_RACE_BET);
     m_Id.restartAnim();
     for (int i = 0; i < WORK_NUM; i++) {
         m_Work[i].Initialize(m_Id.getIDWork(i));
     }
-    m_Work[WORK_SELECT_HELP].SetMessNo(0x101A);
-    m_Work[WORK_SELECT_HELP_LIGHT].SetMessNo(0x101A);
-    m_Work[WORK_BET_HELP].SetMessNo(0x101B);
-    m_Work[WORK_BET_HELP_LIGHT].SetMessNo(0x101B);
+    m_Work[WORK_SELECT_HELP].SetMessNo(MESS_SELECT);
+    m_Work[WORK_SELECT_HELP_LIGHT].SetMessNo(MESS_SELECT);
+    m_Work[WORK_BET_HELP].SetMessNo(MESS_BET);
+    m_Work[WORK_BET_HELP_LIGHT].SetMessNo(MESS_BET);
     m_Work[WORK_NEVER].SetDisp(false);
     setDisp(WORK_NUM, false);
     setGold(0);
@@ -197,7 +197,7 @@ DogRaceStartId::DogRaceStartId() : m_Flag(0) {
 }
 
 void DogRaceStartId::initialize() {
-    m_Id.initialize((eIdData)ID_DATA_DOG_RACE, (eIdNo)2);
+    m_Id.initialize((eIdData)ID_DATA_DOG_RACE, (eIdNo)ID_DOG_RACE_START);
     m_Id.restartAnim();
     for (int i = 0; i < WORK_NUM; i++) {
         m_Work[i].Initialize(m_Id.getIDWork(i));
