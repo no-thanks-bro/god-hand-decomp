@@ -107,7 +107,7 @@ void cOmb6::R0_move() {
             cVec hit;
             bool isHit = false;
             bool isWall = false;
-            if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(m_PosOld, *m_pPos, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
                 isHit = true;
                 isWall = true;
             }

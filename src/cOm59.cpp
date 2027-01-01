@@ -84,12 +84,12 @@ int cOm59::Initialize() {
     cVec ofs2(0.0f, 0.0f, 20.0f);
     cVec collSize(3.0f, 5.5f, 3.0f);
     AK_HIT_INFO attr[6] = {
-        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_FLOOR, 0x40 },
-        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_CEILING, 0x40 },
-        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x40 },
-        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x40 },
-        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x40 },
-        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x40 }
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_PATH },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_CEILING, AK_HIT_INFO::FLAG_PATH },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_PATH },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_PATH },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_PATH },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_PATH }
     };
     const cMatrix *mtx = &m_Mtx;
     m_pObjColl[0] = g_CollScr.createBox(this, mtx, ofs0, rot, collSize, attr[0], attr[1], attr[2], attr[3], attr[4], attr[5]);

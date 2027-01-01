@@ -84,7 +84,7 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
     } else if (Sys.m_RoomNo == 0x700) {
         depth = depth / 2;
     }
-    if (!ChkLine(from, goal, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+    if (!ChkLine(from, goal, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_PATH, 0, 0, 0, 0, 0, 0, true)) {
         m_RouteLength = length;
         m_RouteDirect = 1;
         return;
@@ -114,7 +114,7 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
         m_RouteDirect = 0;
         if (m_RoutePointNo[0] != goalNo && m_RoutePointNo[1] != goalNo && m_RoutePointNo[2] != PathFinding::NO_POINT) {
             PATH_POINT *pPoint = pPath->getPoint(m_RoutePointNo[2]);
-            if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+            if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_PATH, 0, 0, 0, 0, 0, 0, true)) {
                 m_RoutePos = pPoint->m_Pos;
                 m_RouteDirect = 0;
                 return;
@@ -122,7 +122,7 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
         }
         if (m_RoutePointNo[0] != goalNo && m_RoutePointNo[1] != PathFinding::NO_POINT) {
             PATH_POINT *pPoint = pPath->getPoint(m_RoutePointNo[1]);
-            if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+            if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_PATH, 0, 0, 0, 0, 0, 0, true)) {
                 m_RoutePos = pPoint->m_Pos;
                 m_RouteDirect = 0;
             }
@@ -148,7 +148,7 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
     m_RouteDirect = 0;
     if (m_RoutePointNo[0] != PathFinding::NO_POINT) {
         PATH_POINT *pPoint = pPath->getPoint(m_RoutePointNo[0]);
-        if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+        if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_PATH, 0, 0, 0, 0, 0, 0, true)) {
             m_RoutePos = pPoint->m_Pos;
             m_RouteDirect = 1;
         }
@@ -193,7 +193,7 @@ template void __unguarded_linear_insert(NEAR_POINT *last, NEAR_POINT value, NEAR
 
 /* whether something of the scenery stands between two places */
 inline int isBlocked(const cVec &from, const cVec &to) {
-    return ChkLine(from, to, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true);
+    return ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_PATH, 0, 0, 0, 0, 0, 0, true);
 }
 
 /* The nearest point of the net of ways on the height of pos. check: nothing stands between the two. */
@@ -285,17 +285,17 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
                 LenPosLineReslt result;
                 LengthPositionToGivenLine(pos, pStart->m_Pos, pEnd->m_Pos, &result);
                 if (result == LEN_POS_LINE_START) {
-                    if (!ChkLine(pos, pStart->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+                    if (!ChkLine(pos, pStart->m_Pos, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_PATH, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 } else if (result == LEN_POS_LINE_END) {
-                    if (!ChkLine(pos, pEnd->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+                    if (!ChkLine(pos, pEnd->m_Pos, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_PATH, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 } else {
                     cVec foot = getLineNormal(pStart->m_Pos, pEnd->m_Pos, pos);
                     foot = getFootOnLine(pStart->m_Pos, pEnd->m_Pos, pos, pos + foot);
-                    if (!ChkLine(pos, foot, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+                    if (!ChkLine(pos, foot, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_PATH, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 }

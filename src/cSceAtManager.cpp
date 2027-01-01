@@ -350,7 +350,7 @@ int cSceAtManager::hitCheckAll() {
     pos = *pPl->m_pPos;
     pos.y += 0.4f;
     cVec hit;
-    if (ChkLine(pos, front, &hit, 0, 7, 0x10, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(pos, front, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_OBJECT, 0, 0, 0, 0, 0, 0, true)) {
         front = hit;
     }
     u32 trg = AREA_TRG_IN;

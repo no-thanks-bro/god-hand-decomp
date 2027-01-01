@@ -170,10 +170,10 @@ void cPlCamera::calcNormal() {
     front.y = Getplayer()->m_pPos->y + 1.0f;
     from = *Getplayer()->m_pPos;
     from.y += 0.3f;
-    if (ChkLine(from, front, &hit, 0, 1, 0, 0, 0, 0, 0, 0, 0, true) != 1) {
+    if (ChkLine(from, front, &hit, 0, AK_HIT_INFO::KIND_WALL, 0, 0, 0, 0, 0, 0, 0, true) != 1) {
         from.set(front.x, front.y, front.z);
         from.y = Getplayer()->m_pPos->y - 1.0f;
-        if (ChkLine(front, from, &hit, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(front, from, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             height = hit.y - Getplayer()->m_pPos->y;
         }
         height *= -1.5f;
@@ -436,7 +436,7 @@ void cPlCamera::calcFixedAngle() {
     if (g_CollScr.checkLine(from, front, &hit, 0, 1, 0, 0, 0, 0, 0, 0, 0, true) != 1) {
         from.set(front.x, front.y, front.z);
         from.y = Getplayer()->m_pPos->y - 1.0f;
-        if (ChkLine(front, from, &hit, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(front, from, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             height = hit.y - Getplayer()->m_pPos->y;
         }
         height *= -1.5f;

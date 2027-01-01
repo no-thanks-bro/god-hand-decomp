@@ -43,7 +43,7 @@ void esp16::update() {
                 cVec ground;
                 from.y += 1.0f;
                 to.y -= 11.0f;
-                ChkLine(from, to, &ground, 0, 2, 0, 0, 0, 0, 0, 0, 0, true);
+                ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true);
                 param.m_Trans = ground;
             }
             cMatrix mtx;

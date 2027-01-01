@@ -209,7 +209,7 @@ void cObjBase::KageDraw() {
                     pos = start + dir * length;
                 }
                 cVec normal;
-                if (bitCk(Sys.m_StopFlag, 12) || (!isEnd && ChkLine(start, pos, &pos, &normal, 2, 0, 0, 0, 0, 0, 0, 0, true))) {
+                if (bitCk(Sys.m_StopFlag, 12) || (!isEnd && ChkLine(start, pos, &pos, &normal, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true))) {
                     if (bitCk(Sys.m_StopFlag, 12)) {
                         cVec up(*(const cVec *)V0101);
                         LinePlane(start, pos, up, *m_pPos, &pos);
@@ -242,7 +242,7 @@ void cObjBase::KageDraw() {
         cVec hit;
         int i = 0;
         GP_KAGE_WORK::QUAD *pQuad = m_pKageWork[Sys.m_FrameNo & 1].quad;
-        if (ChkLine(*m_pPos, *m_pPos + cVec(0.0f, -length, 0.0f), &hit, &m_KageNormal, 2, 0, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(*m_pPos, *m_pPos + cVec(0.0f, -length, 0.0f), &hit, &m_KageNormal, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true)) {
             m_KageY = hit.y;
             f32 rate = limit2(1.0f - (hit.y - m_pPos->y) / length, 0.0f, 1.0f);
             f32 quadAlpha = rate * 128.0f * World_light_work.m_ShadowColor.x * m_Color.w;

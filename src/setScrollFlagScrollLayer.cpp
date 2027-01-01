@@ -410,7 +410,7 @@ f32 getFloorHeight(const cVec &pos) {
     cVec hit;
     from.y += 1.0f;
     from.y -= 50.0f;
-    if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+    if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
         return hit.y;
     }
     return pos.y;
@@ -727,7 +727,7 @@ void SetActionJumpDown() {
         from *= pPl->m_Mtx;
         to *= pPl->m_Mtx;
         AK_HIT_INFO *pInfo;
-        if (ChkLine(from, to, &hit, &normal, 1, 0, &pInfo, 1, 0, 0, 0, 0, true) && (pInfo->m_Flag & AK_HIT_INFO::FLAG_CLIMB)) {
+        if (ChkLine(from, to, &hit, &normal, AK_HIT_INFO::KIND_WALL, 0, &pInfo, 1, 0, 0, 0, 0, true) && (pInfo->m_Flag & AK_HIT_INFO::FLAG_CLIMB)) {
             cMatrix mtx;
             cVec pos;
             f32 ang = capVu0Atan2(-normal.x, -normal.z);
@@ -818,7 +818,7 @@ void SetActionCatch(cEm00 *pEm) {
             to = *pEm->getLockOnPos();
             from.y += 0.5f;
             to.y += 0.5f;
-            if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
                 return;
             }
             break;
@@ -1112,7 +1112,7 @@ cOmWeapon *searchWeapon(const cVec &pos, f32 range, int all) {
         to = *pWeapon->m_pPos;
         from.y += 0.5f;
         to.y += 0.5f;
-        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
             continue;
         }
         return pWeapon;
@@ -1129,7 +1129,7 @@ f32 getGroundHeight(const cVec &pos) {
     to = pos;
     from.y += 0.5f;
     to.y -= 20.0f;
-    if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+    if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
         height = hit.y;
     }
     return height;

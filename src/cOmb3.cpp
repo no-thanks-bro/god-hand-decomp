@@ -62,12 +62,12 @@ int cOmb3::Initialize() {
         cVec ofs(0.0f, size.y * 0.5f, 0.0f);
         cVec rot(0.0f, 0.0f, 0.0f);
         AK_HIT_INFO attr[6] = {
-            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_FLOOR, 0x50 },
-            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_CEILING, 0x50 },
-            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x50 },
-            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x50 },
-            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x50 },
-            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x50 }
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_OBJECT | AK_HIT_INFO::FLAG_PATH },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_CEILING, AK_HIT_INFO::FLAG_OBJECT | AK_HIT_INFO::FLAG_PATH },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_OBJECT | AK_HIT_INFO::FLAG_PATH },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_OBJECT | AK_HIT_INFO::FLAG_PATH },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_OBJECT | AK_HIT_INFO::FLAG_PATH },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_OBJECT | AK_HIT_INFO::FLAG_PATH }
         };
         const cMatrix *mtx = &getParts(0)->m_Mtx;
         m_pObjColl = g_CollScr.createBox(this, mtx, ofs, rot, size, attr[0], attr[1], attr[2], attr[3], attr[4], attr[5]);

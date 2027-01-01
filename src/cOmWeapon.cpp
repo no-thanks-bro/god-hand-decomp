@@ -298,7 +298,7 @@ void cOmWeapon::R1_fall() {
         to = *m_pPos;
         to.y -= 1.0f;
         from.y += 0.5f;
-        if (ChkLine(from, to, &hit, 0, 2, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             f32 y = hit.y + 0.15f;
             if (m_pPos->y < y) {
                 m_pPos->y = y;
@@ -361,7 +361,7 @@ void cOmWeapon::R1_fall() {
         to = *m_pPos;
         to.y -= 1.0f;
         from.y += 0.5f;
-        if (ChkLine(from, to, &hit, 0, 2, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             f32 y = hit.y + 0.15f;
             if (m_pPos->y < y) {
                 m_pPos->y = y;
@@ -463,7 +463,7 @@ void cOmWeapon::R1_throw() {
     case THROW_FLY + 1:
         *m_pPos += m_Speed * rate;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
             m_Rno2 = THROW_BURST;
         }
@@ -546,7 +546,7 @@ void cOmWeapon::R1_boomerang() {
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
         g_EmManage.setOutOfViewMark(*m_pPos);
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
             m_Rno2 = BOOMERANG_AIM;
         }
@@ -1076,7 +1076,7 @@ void cOmWeapon::R1_throwPL() {
         }
         *m_pPos += m_Speed * rate;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             int isCeiling = 0;
             dir = m_Speed * -1.0f;
             dir = dir.normalize();
@@ -1086,7 +1086,7 @@ void cOmWeapon::R1_throwPL() {
             from = *m_pPos;
             from.y -= 0.5f;
             to.y += 0.5f;
-            if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
                 isCeiling = 1;
                 m_pPos->y = hit.y - 0.5f;
             }
@@ -1094,7 +1094,7 @@ void cOmWeapon::R1_throwPL() {
             from = *m_pPos;
             from.y += 0.5f;
             to.y -= 0.5f;
-            if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
                 f32 y = hit.y + 0.3f;
                 if (m_pPos->y < y) {
                     m_pPos->y = y;
@@ -1436,7 +1436,7 @@ void cOmWeapon::R1_shot() {
         }
         *m_pPos += m_Speed * rate;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
             Snd.SeCall(SE_BLK_ROOM, SE2_SHOT_HIT, *this, 0, 0, 0, 0);
             SetEffectPos(eEffDataType_Em11, eEffId_0C, 0, *m_pPos, 1.0f, -1);
@@ -1540,7 +1540,7 @@ void cOmWeapon::R1_shotAbove() {
         }
         m_pPos->y -= rate * 0.5f;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
             Snd.SeCall(SE_BLK_ROOM, SE2_SHOT_HIT, *this, 0, 0, 0, 0);
             SetEffectPos(eEffDataType_Em11, eEffId_0C, 0, *m_pPos, 1.0f, -1);
@@ -1609,7 +1609,7 @@ void cOmWeapon::R1_drop() {
         m_pPos->y += m_Timer * rate;
         m_Timer -= m_FallSpeed * rate;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
             SetEffectPos(eEffDataType_Em11, eEffId_0C, 0, *m_pPos, 1.0f, -1);
             SetBreak();
@@ -1695,7 +1695,7 @@ void cOmWeapon::R1_homing() {
         dir = mtx * m_Speed;
         *m_pPos += dir * rate;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
             m_Rno2 = HOMING_BURST;
             break;
@@ -1811,7 +1811,7 @@ void cOmWeapon::R1_homing2() {
         }
         *m_pPos += dir * rate;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
             m_Rno2 = HOMING_BURST;
         }
@@ -2131,7 +2131,7 @@ void cOmWeapon::setFall() {
         cVec hit;
         from = pos;
         from.y += 0.5f;
-        if (ChkLine(from, pos, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, pos, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             f32 y = hit.y + 0.1f;
             if (pos.y < y) {
                 pos.y = y;
@@ -2586,7 +2586,7 @@ void cOmWeapon::ckWaterSplash() {
     if (!m_IsSplash) {
         cVec hit;
         AK_HIT_INFO *pInfo;
-        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
+        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
             if (pInfo->m_Flag & AK_HIT_INFO::FLAG_WATER) {
                 SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
                 Snd.SeCall(SE_BLK_ROOM, SE2_WATER, *m_pPos, 0, 0);

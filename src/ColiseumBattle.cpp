@@ -665,7 +665,7 @@ void ColiseumBattle::CheckFence(cGameObj *pObj, f32 range) {
     dir *= 15.0f;
     cVec to = center + dir;
     cVec hit;
-    if (ChkLine(center, to, &hit, 0, 1, 0x24, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(center, to, &hit, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_FLY | AK_HIT_INFO::FLAG_CLIMB, 0, 0, 0, 0, 0, 0, true)) {
         cVec dist = hit - pos;
         dist.y = 0.0f;
         f32 length = capVu0LengthSq(dist);

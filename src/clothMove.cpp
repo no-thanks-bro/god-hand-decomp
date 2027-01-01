@@ -187,7 +187,7 @@ void ClothMove(cObj *pObj, CLOTH_INFO *pCloth, PEN_INFO *pPen) {
         from = to = *pParts->m_pPos;
         from.y += 0.5f;
         to.y -= 10.0f;
-        if (ChkLine(from, to, &hit, 0, 2, 0x400, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true) == 1) {
             floor = hit.y + 0.03f;
         }
     }

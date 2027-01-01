@@ -429,7 +429,7 @@ void cOmbe::R0_move() {
 
     if (isCheckWall) {
         cVec hit;
-        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 1, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::PASS_SIGHT, 0, 0, 0, 0, 0, 0, true)) {
             switch (m_Type) {
             default:
             case OMBE_TYPE_0:

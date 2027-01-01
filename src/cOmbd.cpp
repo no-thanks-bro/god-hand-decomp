@@ -107,7 +107,7 @@ void cOmbd::R0_move() {
         if (m_Timer <= 0) {
             cVec hit;
             int isHit;
-            if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(m_PosOld, *m_pPos, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
                 isHit = 1;
             } else {
                 isHit = 0;

@@ -545,7 +545,7 @@ void cGame::checkPath() {
         if (pLine && pLine->m_PointNo[0] != PathFinding::NO_POINT && pLine->m_PointNo[1] != PathFinding::NO_POINT) {
             PATH_POINT *pPoint0 = getPath()->getPoint(pLine->m_PointNo[0]);
             PATH_POINT *pPoint1 = getPath()->getPoint(pLine->m_PointNo[1]);
-            if (ChkLine(pPoint0->m_Pos, pPoint1->m_Pos, 0, 0, 1, 0x40, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(pPoint0->m_Pos, pPoint1->m_Pos, 0, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_PATH, 0, 0, 0, 0, 0, 0, true)) {
                 bitOnTop(&pLine->m_Flag, 0);
             } else {
                 bitOffTop(&pLine->m_Flag, 0);

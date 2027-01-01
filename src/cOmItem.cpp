@@ -174,7 +174,7 @@ void cOmItem::R0_wait() {
             cVec hit;
             start.y += 0.5f;
             end.y -= 1.0f;
-            if (ChkLine(start, end, &hit, 0, 2, 0x400, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(start, end, &hit, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true)) {
                 f32 y = hit.y + 0.5f;
                 if (m_pPos->y < y) {
                     m_pPos->y = y;
@@ -185,7 +185,7 @@ void cOmItem::R0_wait() {
             cVec hit;
             start.y -= 0.5f;
             end.y += 1.0f;
-            if (ChkLine(start, end, &hit, 0, 7, 0x400, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(start, end, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true)) {
                 f32 y = hit.y - 0.5f;
                 if (m_pPos->y > y) {
                     m_pPos->y = y;
@@ -222,7 +222,7 @@ void cOmItem::R0_wait() {
                     cVec hit;
                     start.y += 0.5f;
                     end.y -= 1.0f;
-                    if (ChkLine(start, end, &hit, 0, 2, 0x400, 0, 0, 0, 0, 0, 0, true)) {
+                    if (ChkLine(start, end, &hit, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true)) {
                         f32 y = hit.y + 0.5f;
                         if (m_pPos->y < y) {
                             m_pPos->y = y;
@@ -682,7 +682,7 @@ int cOmItem::isInReach() {
         if (!bitTest(m_ItemFlag.m_Flag, ITEM_SCR_CHECK)) {
             return 1;
         }
-        if (!ChkLine(pos, plPos, 0, 0, 7, 0x204, 0, 0, 0, 0, 0, 0, true)) {
+        if (!ChkLine(pos, plPos, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_FLY | AK_HIT_INFO::FLAG_NO_PLAYER, 0, 0, 0, 0, 0, 0, true)) {
             return 1;
         }
     }

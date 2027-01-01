@@ -70,7 +70,7 @@ void cOm53::R1_ride() {
             cVec hit;
             to.y -= 50.0f;
             m_GroundY = to.y;
-            if (ChkLine(*m_pPos, to, &hit, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(*m_pPos, to, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
                 m_GroundY = hit.y;
             }
             m_DownPos = m_GroundY + 2.0f;

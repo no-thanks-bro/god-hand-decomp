@@ -8500,7 +8500,7 @@ void cEm00::R0_act() {
                     to = goal;
                     from.y += 0.5f;
                     to.y += 0.5f;
-                    if (ChkLine(from, to, &hit, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+                    if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                         cVec dir;
                         dir = from - hit;
                         dir = dir.normalize();
@@ -13559,7 +13559,7 @@ void cEm00::R1_jumpThrow() {
             m_Rno2 = 6;
             from.y += 0.5f;
             to.y = m_pPos->y - 10.0f;
-            if (ChkLine(from, to, &ground, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 if (m_pPos->y <= (ground.y + 0.01f)) {
                     m_pPos->y = ground.y;
                     m_Rno2 = 4;
@@ -13568,7 +13568,7 @@ void cEm00::R1_jumpThrow() {
         } else {
             cVec ceiling;
             to.y = m_pPos->y + 10.0f;
-            if (ChkLine(from, to, &ceiling, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &ceiling, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 if (ceiling.y - 1.5f < m_pPos->y) {
                     m_pPos->y = ceiling.y - 1.5f;
                     m_WorkVec[0].y = 0.0f;
@@ -13612,7 +13612,7 @@ void cEm00::R1_jumpThrow() {
             if (m_WorkVec[0].y <= 0.0f) {
                 from.y += 0.5f;
                 to.y = m_pPos->y - 10.0f;
-                if (ChkLine(from, to, &ground, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+                if (ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                     if (m_pPos->y <= (ground.y + 0.01f)) {
                         m_pPos->y = ground.y;
                         m_Rno2 = 4;
@@ -13621,7 +13621,7 @@ void cEm00::R1_jumpThrow() {
             } else {
                 cVec ceiling;
                 to.y = m_pPos->y + 10.0f;
-                if (ChkLine(from, to, &ceiling, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+                if (ChkLine(from, to, &ceiling, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                     if (ceiling.y - 1.5f < m_pPos->y) {
                         m_pPos->y = ceiling.y - 1.5f;
                         m_WorkVec[0].y = 0.0f;
@@ -14106,7 +14106,7 @@ void cEm00::R1_vanish() {
                 to *= mtx;
                 to += *m_pPos;
                 to.y += 0.5f;
-                if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+                if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                     way = 1;
                     to.x = -4.0f;
                     to.y = 0.0f;
@@ -14114,7 +14114,7 @@ void cEm00::R1_vanish() {
                     to *= mtx;
                     to += *m_pPos;
                     to.y += 0.5f;
-                    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+                    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                         way = 2;
                         to.x = 4.0f;
                         to.y = 0.0f;
@@ -14122,7 +14122,7 @@ void cEm00::R1_vanish() {
                         to *= mtx;
                         to += *m_pPos;
                         to.y += 0.5f;
-                        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+                        if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                             way = 3;
                         }
                     }
@@ -15386,7 +15386,7 @@ void cEm00::R1_goto() {
             to = *Getplayer()->m_pPos;
             from.y += 0.5f;
             to.y += 0.5f;
-            if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 0) {
+            if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 0) {
                 m_GotoTime = 0.0f;
                 m_Flag |= FLAG_ACTIVE;
                 m_Flag2 |= FLAG2_SEARCH;
@@ -20295,7 +20295,7 @@ void cEm00::R1_rushBounce() {
         if (m_StateVec.y <= 0.0f) {
             from.y += 0.5f;
             to.y = m_pPos->y - 10.0f;
-            if (ChkLine(from, to, &ground, 0, 2, 0x400, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true) == 1) {
                 if (m_pPos->y <= (ground.y + 0.01f)) {
                     m_pPos->y = ground.y;
                     m_WorkTime[0] = 3.0f;
@@ -20309,7 +20309,7 @@ void cEm00::R1_rushBounce() {
         } else {
             cVec ceiling;
             to.y = m_pPos->y + 10.0f;
-            if (ChkLine(from, to, &ceiling, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &ceiling, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 if (ceiling.y - 1.5f < m_pPos->y) {
                     m_pPos->y = ceiling.y - 1.5f;
                     m_StateVec.y = 0.0f;
@@ -21971,7 +21971,7 @@ void cEm00::R1_jumpBlow() {
         top.z = 10.0f;
         front *= Getplayer()->m_Mtx;
         top *= Getplayer()->m_Mtx;
-        if (ChkLine(front, top, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(front, top, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             isWall = 1;
         } else {
             isWall = 0;
@@ -32564,7 +32564,7 @@ void cEm00::R1_jumpToPlace() {
                 start = m_PosOld;
                 end = *m_pPos;
                 start.y += 0.5f;
-                if (ChkLine(start, end, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+                if (ChkLine(start, end, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                     m_pPos->y = hit.y;
                     m_Rno2 = 4;
                 }
@@ -32865,7 +32865,7 @@ void cEm00::R1_landToPlace() {
             start = m_PosOld;
             end = *m_pPos;
             start.y += 0.5f;
-            if (ChkLine(start, end, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(start, end, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 m_pPos->y = hit.y;
                 m_Rno2 = 2;
             }
@@ -32984,7 +32984,7 @@ void cEm00::R1_landToPlace() {
         end.z = 2.0f;
         start *= mtx;
         end *= mtx;
-        if (ChkLine(start, end, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(start, end, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             m_PlacePos = hit;
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -33075,7 +33075,7 @@ void cEm00::R1_landToKeepPos() {
             from = m_PosOld;
             to = *m_pPos;
             from.y += 0.5f;
-            if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 m_pPos->y = hit.y;
                 m_Rno2 = 2;
             }
@@ -33516,7 +33516,7 @@ void cEm00::R1_landItem() {
             from = m_PosOld;
             to = *m_pPos;
             from.y += 0.5f;
-            if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 m_pPos->y = hit.y;
                 m_Rno2 = 2;
             }
@@ -34343,7 +34343,7 @@ void cEm00::R1_floatFall() {
         from = m_PosOld;
         to = *m_pPos;
         from.y += 0.5f;
-        if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             m_pPos->y = hit.y;
             decHp(50, 0, 0, 0);
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 2, 0);
@@ -36193,7 +36193,7 @@ void cEm00::R1_jumpBack() {
         to.z = -8.0f;
         from *= mtx;
         to *= mtx;
-        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             m_Rno3 = 1;
         }
         if (!(Rnd() & 3)) {
@@ -37306,7 +37306,7 @@ int cEm00::ckClimbWall() {
     to.z = 0.8f;
     from *= m_Mtx;
     to *= m_Mtx;
-    if (ChkLine(from, to, &hit, &normal, 1, 0, &pInfo, 1, 0, 0, 0, 0, true) == 0 || !(pInfo->m_Flag & AK_HIT_INFO::FLAG_CLIMB)) {
+    if (ChkLine(from, to, &hit, &normal, AK_HIT_INFO::KIND_WALL, 0, &pInfo, 1, 0, 0, 0, 0, true) == 0 || !(pInfo->m_Flag & AK_HIT_INFO::FLAG_CLIMB)) {
         return 0;
     }
 
@@ -37417,7 +37417,7 @@ int cEm00::ckHitBackWall() {
         to.z = -0.8f;
         from *= m_Mtx;
         to *= m_Mtx;
-        if (ChkLine(from, to, &hit, &normal, 1, 0, &pInfo, 1, 0, 0, 0, 0, true) == 0 || !(pInfo->m_Flag & 0x120)) {
+        if (ChkLine(from, to, &hit, &normal, AK_HIT_INFO::KIND_WALL, 0, &pInfo, 1, 0, 0, 0, 0, true) == 0 || !(pInfo->m_Flag & 0x120)) {
             return 0;
         }
 
@@ -41854,7 +41854,7 @@ void cEm00::R1_damageBlowAway() {
             to = *m_pPos;
             from.y += 1.0f;
             to.y += 1.0f;
-            if (ChkLine(from, to, &hit, 0, 7, 0x1A4, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_AIR | AK_HIT_INFO::FLAG_80, 0, 0, 0, 0, 0, 0, true) == 1) {
                 SetEffectPos(eEffDataType_Core, eEffId_10, 0, hit, 1.0f, -1);
             }
         }
@@ -41879,7 +41879,7 @@ void cEm00::R1_damageBlowAway() {
             to = *m_pPos;
             from.y += 1.0f;
             to.y += 1.0f;
-            if (ChkLine(to, from, &hit, 0, 7, 0x1A4, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(to, from, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_AIR | AK_HIT_INFO::FLAG_80, 0, 0, 0, 0, 0, 0, true) == 1) {
                 SetEffectPos(eEffDataType_Core, eEffId_10, 0, hit, 1.0f, -1);
             }
         }
@@ -42966,7 +42966,7 @@ void cEm00::R1_damageLaunch() {
         if (m_WorkVec[0].y <= 0.0f) {
             from.y += 0.5f;
             to.y = m_pPos->y - 10.0f;
-            if (ChkLine(from, to, &ground, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 if (m_pPos->y <= (ground.y + 0.01f)) {
                     m_pPos->y = ground.y;
                     m_Rno2 = 2;
@@ -43033,7 +43033,7 @@ void cEm00::R1_damageLaunch() {
         } else {
             cVec ceiling;
             to.y = m_pPos->y + 10.0f;
-            if (ChkLine(from, to, &ceiling, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &ceiling, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 f32 y = ceiling.y - 1.5f;
                 if (y < m_pPos->y) {
                     m_pPos->y = y;
@@ -43701,7 +43701,7 @@ void cEm00::R1_damageJumpOut() {
         if (m_WorkVec[0].y <= 0.0f) {
             from.y += 0.5f;
             to.y = m_pPos->y - 10.0f;
-            if (ChkLine(from, to, &ground, 0, 2, 0x400U, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true) == 1) {
                 if (m_pPos->y <= ground.y + 0.1f) {
                     m_pPos->y = ground.y;
                     m_Rno2 = 2;
@@ -43710,7 +43710,7 @@ void cEm00::R1_damageJumpOut() {
         } else {
             cVec ceiling;
             to.y = m_pPos->y + 10.0f;
-            if (ChkLine(from, to, &ceiling, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &ceiling, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 f32 y = ceiling.y - 1.5f;
                 if (y < m_pPos->y) {
                     m_pPos->y = y;
@@ -44011,7 +44011,7 @@ void cEm00::R1_damageSlam() {
         m_WorkVec[0].y -= m_MotionSpeed * 0.013f;
         from.y += 0.5f;
         to.y = m_pPos->y - 10.0f;
-        if (ChkLine(from, to, &ground, 0, 2, 0x400, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true) == 1) {
             if (m_pPos->y <= (ground.y + 0.01f)) {
                 m_pPos->y = ground.y;
                 m_WorkI[1] |= 2;
@@ -44179,7 +44179,7 @@ void cEm00::R1_damageSlam() {
             if (m_WorkVec[0].y <= 0.0f) {
                 from.y += 0.5f;
                 to.y = m_pPos->y - 10.0f;
-                if (ChkLine(from, to, &ground, 0, 2, 0x400, 0, 0, 0, 0, 0, 0, true) == 1) {
+                if (ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true) == 1) {
                     if (m_pPos->y <= (ground.y + 0.01f)) {
                         m_pPos->y = ground.y;
                         setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 2, 0);
@@ -44226,7 +44226,7 @@ void cEm00::R1_damageSlam() {
             } else {
                 cVec ceiling;
                 to.y = m_pPos->y + 10.0f;
-                if (ChkLine(from, to, &ceiling, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+                if (ChkLine(from, to, &ceiling, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                     f32 y = ceiling.y - 1.5f;
                     if (y < m_pPos->y) {
                         m_pPos->y = y;
@@ -47148,7 +47148,7 @@ void cEm00::R1_damageFlyAway() {
             from = m_PosOld;
             to = *m_pPos;
             from.y += 0.5f;
-            if (ChkLine(from, to, &hit, 0, 2, 0x400, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true) == 1) {
                 m_pPos->y = hit.y;
                 decHp(50, 0, 0, 0);
                 setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 2, 0);
@@ -55731,7 +55731,7 @@ int cEm00::ckSeePlayer() {
     from.y += 1.0f;
     to = *Getplayer()->m_pPos;
     to.y += 1.0f;
-    if (ChkLine(from, to, 0, 0, 1, 0x10, 0, 0, 0, 0, 0, 0, true) == 1) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_OBJECT, 0, 0, 0, 0, 0, 0, true) == 1) {
         m_Flag &= ~FLAG_SEE_PLAYER;
         return 0;
     }
@@ -56297,7 +56297,7 @@ int cEm00::ckCatchPlayer() {
     to = *Getplayer()->m_pPos;
     from.y += 0.5f;
     to.y += 0.5f;
-    if (ChkLine(from, to, 0, 0, 1, 0x10, 0, 0, 0, 0, 0, 0, true) == 1) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_OBJECT, 0, 0, 0, 0, 0, 0, true) == 1) {
         return 0;
     }
     m_MutekiTime = 30.0f;
@@ -56622,7 +56622,7 @@ int cEm00::ckHitWall() {
     line[1].z = length * m_Scale.z;
     line[1] *= mtx;
     line[1] += *m_pPos;
-    if (ChkLine(line[0], line[1], 0, &normal, 1, 0x124, &pInfo, 1, 0, 0, 0, 0, true)) {
+    if (ChkLine(line[0], line[1], 0, &normal, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::PASS_AIR, &pInfo, 1, 0, 0, 0, 0, true)) {
         if (pInfo->m_Flag & 2) {
             m_Rot.y = capVu0Atan2(normal.x, normal.z) + PI;
             m_Rot.y = Adjust_theta(m_Rot.y);
@@ -56670,7 +56670,7 @@ int cEm00::ckHitWall() {
     line[1].z = length * m_Scale.z;
     line[1] *= mtx;
     line[1] += *m_pPos;
-    if (ChkLine(line[0], line[1], 0, &normal, 1, 0x124, &pInfo, 1, 0, 0, 0, 0, true)) {
+    if (ChkLine(line[0], line[1], 0, &normal, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::PASS_AIR, &pInfo, 1, 0, 0, 0, 0, true)) {
         if (pInfo->m_Flag & 2) {
             m_Rot.y = capVu0Atan2(normal.x, normal.z) + PI;
             m_Rot.y = Adjust_theta(m_Rot.y);
@@ -57103,7 +57103,7 @@ void cEm00::moveLostHead() {
     to.y -= 10.0f;
     from.x = to.x;
     from.z = to.z;
-    if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+    if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
         f32 y = hit.y + 0.15f;
         if (pHead->m_pPos->y < y) {
             pHead->m_pPos->y = y;
@@ -57587,7 +57587,7 @@ int cEm00::setGotoPlayerSide(f32 distance) {
     to.z = distance + 0.5f;
     to *= mtx;
     to += *Getplayer()->m_pPos;
-    if (!ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (!ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         m_FarAttackWait = 0;
         m_Flag2 |= FLAG2_GOTO_PL_SIDE;
         setGoto(to, EM00_GOTO_PL_SIDE, 1, 120.0f);
@@ -57604,7 +57604,7 @@ int cEm00::setGotoPlayerSide(f32 distance) {
     to.z = distance + 0.5f;
     to *= mtx;
     to += *Getplayer()->m_pPos;
-    if (!ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (!ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         m_FarAttackWait = 0;
         m_Flag2 |= FLAG2_GOTO_PL_SIDE;
         setGoto(to, EM00_GOTO_PL_SIDE, 1, 120.0f);
@@ -57621,7 +57621,7 @@ int cEm00::setGotoPlayerSide(f32 distance) {
     to.z = distance + 0.5f;
     to *= mtx;
     to += *Getplayer()->m_pPos;
-    if (!ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (!ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         m_FarAttackWait = 0;
         m_Flag2 |= FLAG2_GOTO_PL_SIDE;
         setGoto(to, EM00_GOTO_PL_SIDE, 1, 120.0f);
@@ -57648,7 +57648,7 @@ int cEm00::isBackFree() {
     to.y = 0.5f;
     to.z = -6.0f;
     to *= m_Mtx;
-    if (ChkLine(from, to, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_WALL, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
         ret = 0;
     }
     return ret;
@@ -58404,7 +58404,7 @@ void cEm00::ckWaterSplash() {
     if (!m_IsSplashed && !(m_PosOld.y <= m_pPos->y) && ((m_SeqFlag & SEQ_AIR) || m_FallSpeed < 0.0f)) {
         cVec hit;
         AK_HIT_INFO *pInfo;
-        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
+        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
             if (pInfo->m_Flag & 0x400) {
                 SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
                 Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SPLASH, *m_pPos, 0, 0);
@@ -58601,7 +58601,7 @@ int cEm00::ckFrontWall(f32 length) {
     to.z = length;
     from *= mtx;
     to *= mtx;
-    if (ChkLine(from, to, 0, 0, 1, 0x124, 0, 1, 0, 0, 0, 0, true)) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::PASS_AIR, 0, 1, 0, 0, 0, 0, true)) {
         return 1;
     }
     return 0;

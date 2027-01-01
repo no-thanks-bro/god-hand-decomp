@@ -5571,7 +5571,7 @@ void pl00::R1_jumpDown() {
             from = m_PosOld;
             to = *m_pPos;
             from.y += 0.5f;
-            if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 m_pPos->y = hit.y;
                 m_Rno2 = 2;
             }
@@ -5628,7 +5628,7 @@ void pl00::R1_jump() {
             to = *m_pPos;
             from.y += 0.5f;
             to.y -= 1.0f;
-            if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+            if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 m_pPos->y = hit.y;
                 m_Rno2 = 2;
                 m_PlFlag &= ~PLFLAG_NO_GROUND;
@@ -11643,10 +11643,10 @@ cActionButtonUnit *pl00::moveGodReel() {
             to = *m_pTarget->getLockOnPos();
             from.y += 1.0f;
             to.y += 1.0f;
-            if (ChkLine(from, to, 0, 0, 7, 0x24, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_FLY | AK_HIT_INFO::FLAG_CLIMB, 0, 0, 0, 0, 0, 0, true)) {
                 list[i].m_Used = 1;
             }
-            if (ChkLine(to, from, 0, 0, 7, 0x24, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(to, from, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_FLY | AK_HIT_INFO::FLAG_CLIMB, 0, 0, 0, 0, 0, 0, true)) {
                 list[i].m_Used = 1;
             }
         }
@@ -14328,7 +14328,7 @@ cOmWeapon *pl00::searchWeapon() {
             to = *pWeapon->m_pPos;
             from.y += 0.5f;
             to.y += 0.5f;
-            if (ChkLine(from, to, 0, 0, 7, 0x18, 0, 0, 0, 0, 0, 0, true)) {
+            if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_SEE_THROUGH | AK_HIT_INFO::FLAG_OBJECT, 0, 0, 0, 0, 0, 0, true)) {
                 continue;
             }
             return pWeapon;
@@ -14573,7 +14573,7 @@ cOmThrow *pl00::searchThrowObj() {
         to = *pObj->m_pPos;
         from.y += 0.5f;
         to.y += 0.5f;
-        if (ChkLine(from, to, 0, 0, 7, 0x10, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_OBJECT, 0, 0, 0, 0, 0, 0, true)) {
             continue;
         }
         pNear = (cOmThrow *)pObj;

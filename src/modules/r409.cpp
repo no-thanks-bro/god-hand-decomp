@@ -551,7 +551,7 @@ void cR409::setBomb(cGameObj *pObj, f32 radius) {
     dir *= 10.0f;
     cVec end = start + dir;
     cVec hit;
-    if (ChkLine(start, end, &hit, 0, 1, 0x24, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(start, end, &hit, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_FLY | AK_HIT_INFO::FLAG_CLIMB, 0, 0, 0, 0, 0, 0, true)) {
         cVec diff = hit - pos;
         if (diff.magnitudeSq() <= (radius + 0.1f) * (radius + 0.1f)) {
             cVec vec = start - pos;

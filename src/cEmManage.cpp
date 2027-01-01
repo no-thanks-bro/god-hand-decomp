@@ -381,7 +381,7 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
             if (type == 0 || type == 2) {
                 to = *pEm->getLockOnPos();
                 to.y += 1.0f;
-                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+                if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_SIGHT, 0, 0, 0, 0, 0, 0, true)) {
                     continue;
                 }
             }
@@ -449,7 +449,7 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
                 to.x = tgt.x;
                 to.y = tgt.y + 1.0f;
                 to.z = tgt.z;
-                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+                if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_SIGHT, 0, 0, 0, 0, 0, 0, true)) {
                     continue;
                 }
             }
@@ -556,7 +556,7 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
             if (type == 0 || type == 2) {
                 to = *pEm->getLockOnPos();
                 to.y += 1.0f;
-                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+                if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_SIGHT, 0, 0, 0, 0, 0, 0, true)) {
                     continue;
                 }
             }
@@ -631,7 +631,7 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
                 to.x = tgt.x;
                 to.y = tgt.y + 1.0f;
                 to.z = tgt.z;
-                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+                if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_SIGHT, 0, 0, 0, 0, 0, 0, true)) {
                     continue;
                 }
             }
@@ -1363,7 +1363,7 @@ int cEmManage::startPair() {
     to.y = 0.5f;
     to.z = 15.0f;
     to *= Getplayer()->m_Mtx;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         return 0;
     }
     pos = to - from;
@@ -1384,7 +1384,7 @@ int cEmManage::startPair() {
     to.z = m_pPairEm->m_Scale.z * 1.8f + 2.0f;
     to *= mtx;
     to += pos;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         return 0;
     }
     pos2 = to - from; /* set again in the next line */
@@ -1501,7 +1501,7 @@ int cEmManage::startPair270(cEm00 *pEm) {
         to.y = 1.0f;
         to.z = 15.0f;
         to *= Getplayer()->m_Mtx;
-        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
             return 0;
         }
         pos.x = -2.0f;
@@ -1536,7 +1536,7 @@ int cEmManage::startPair270(cEm00 *pEm) {
         to.z = 4.0f;
         to *= mtx;
         to += pos;
-        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
             return 0;
         }
         pos2.x = 0.0f;
@@ -1616,7 +1616,7 @@ int cEmManage::startGroup270(int type) {
     to.y = 1.0f;
     to.z = 15.0f;
     to *= Getplayer()->m_Mtx;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         return 0;
     }
     pos.x = fRand1_1() * 5.0f + -2.0f;
@@ -1633,7 +1633,7 @@ int cEmManage::startGroup270(int type) {
     to.z = 4.0f;
     to *= mtx;
     to += pos;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         return 0;
     }
     posLeft.x = 0.0f;
@@ -1651,7 +1651,7 @@ int cEmManage::startGroup270(int type) {
     to.z = 4.0f;
     to *= mtx;
     to += pos;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         return 0;
     }
     posRight.x = 0.0f;
@@ -1805,7 +1805,7 @@ int cEmManage::startRow270() {
     to.y = 1.0f;
     to.z = 23.0f;
     to *= Getplayer()->m_Mtx;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
         return 0;
     }
     pos.x = -2.0f;

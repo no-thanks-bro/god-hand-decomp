@@ -43,7 +43,7 @@ void esp38::Trans() {
     cVec to = pos;
     from.y += 1.0f;
     to.y -= m_Depth + 1.0f;
-    if (ChkLine(from, to, &ground, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+    if (ChkLine(from, to, &ground, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
         ground.y += m_pEst->m_ParamF[1];
     }
     setLocalTranslation(ground);

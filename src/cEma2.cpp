@@ -1509,7 +1509,7 @@ int cEma2::isSeePlayer() {
     from.y += 1.0f;
     to = *Getplayer()->m_pPos;
     to.y += 1.0f;
-    if (ChkLine(from, to, 0, 0, 1, 0x18, 0, 0, 0, 0, 0, 0, true) != 1) {
+    if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_SEE_THROUGH | AK_HIT_INFO::FLAG_OBJECT, 0, 0, 0, 0, 0, 0, true) != 1) {
         return 1;
     }
     return 0;
@@ -1545,7 +1545,7 @@ int cEma2::ckCatchPlayer() {
         to = *Getplayer()->m_pPos;
         from.y += 0.5f;
         to.y += 0.5f;
-        if (ChkLine(from, to, 0, 0, 1, 0x18, 0, 0, 0, 0, 0, 0, true) != 1) {
+        if (ChkLine(from, to, 0, 0, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_SEE_THROUGH | AK_HIT_INFO::FLAG_OBJECT, 0, 0, 0, 0, 0, 0, true) != 1) {
             m_MutekiTime = 30.0f;
             g_CollSolidManage.SetActive(this, false);
             return 1;

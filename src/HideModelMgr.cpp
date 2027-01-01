@@ -101,7 +101,7 @@ void HideModelMgr::move() {
         cGameObj *pHitObj[8];
         u32 infoNum;
         u32 objNum;
-        if (ChkLine(pos[i * 2], pos[i * 2 + 1], 0, 0, 7, 0, pInfo, 8, &infoNum, 0, 0, 0, false)) {
+        if (ChkLine(pos[i * 2], pos[i * 2 + 1], 0, 0, AK_HIT_INFO::KIND_ANY, 0, pInfo, 8, &infoNum, 0, 0, 0, false)) {
             for (u32 j = 0; j < infoNum; j++) {
                 AKG_HIDE_MODEL *pModel = g_CollScr.getHideModel(pInfo[j]->m_HideNo);
                 for (int k = 0; k < pInfo[j]->m_HideScrNum; k++) {
@@ -126,7 +126,7 @@ void HideModelMgr::move() {
                 }
             }
         }
-        if (ChkLine(pos[i * 2], pos[i * 2 + 1], 0, 0, 7, 0, 0, 0, 0, pHitObj, 8, &objNum, false)) {
+        if (ChkLine(pos[i * 2], pos[i * 2 + 1], 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, pHitObj, 8, &objNum, false)) {
             for (u32 j = 0; j < objNum; j++) {
                 cOmBase *pOm = (cOmBase *)pHitObj[j];
                 if (pOm && isIdInRange(pOm->m_Id, OBJ_ID_OM, OBJ_ID_EF) && isHideOm(pOm)) {

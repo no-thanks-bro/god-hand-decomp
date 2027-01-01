@@ -244,7 +244,7 @@ void esp04::checkGroundOnce() {
         cVec normal;
         from.y += 1.0f;
         to.y -= 11.0f;
-        if (ChkLine(from, to, &ground, &normal, 2, 0, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &ground, &normal, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true)) {
             m_GroundY = ground.y;
             m_State |= STATE_GROUND;
         }
@@ -262,7 +262,7 @@ void esp04::checkGround() {
     cVec normal;
     from.y += 1.0f;
     to.y -= 11.0f;
-    if (ChkLine(from, to, &ground, &normal, 2, 0, 0, 0, 0, 0, 0, 0, true)) {
+    if (ChkLine(from, to, &ground, &normal, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true)) {
         hitGround(ground.y);
     }
 }
@@ -278,7 +278,8 @@ void esp04::checkWall() {
     if (pos == from) {
         return;
     }
-    if (!ChkLine(from, pos, &hit, &normal, 3, 0x24, 0, 0, 0, 0, 0, 0, true)) {
+    if (!ChkLine(from, pos, &hit, &normal,
+                 AK_HIT_INFO::KIND_WALL | AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_FLY | AK_HIT_INFO::FLAG_CLIMB, 0, 0, 0, 0, 0, 0, true)) {
         return;
     }
     hit += normal * 0.1f;

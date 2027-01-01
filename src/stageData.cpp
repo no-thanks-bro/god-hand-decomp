@@ -90,7 +90,7 @@ void placePlayer() {
     if (Sys.m_RoomNo != ROOM_TITLE) {
         cVec to(pos);
         to.y -= 5.0f;
-        if (ChkLine(pos, to, &to, 0, 2, 0, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(pos, to, &to, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true)) {
             pos.y = to.y;
         }
     }

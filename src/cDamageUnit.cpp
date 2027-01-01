@@ -172,7 +172,8 @@ void cDamageGive::checkHit() {
                     cVec to = *pObj->getHitCheckPos();
                     from.y += 1.0f;
                     to.y += 1.0f;
-                    if (ChkLine(from, to, 0, 0, 7, 0x34, 0, 0, 0, 0, 0, 0, true)) {
+                    if (ChkLine(from, to, 0, 0,
+                                AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_FLY | AK_HIT_INFO::FLAG_OBJECT | AK_HIT_INFO::FLAG_CLIMB, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 }

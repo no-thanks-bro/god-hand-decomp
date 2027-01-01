@@ -28,11 +28,25 @@ struct AK_HIT_INFO {
     enum eKind { /* m_Kind has one of them, the mask of a search any */
         KIND_WALL = 1,
         KIND_FLOOR = 2,
-        KIND_CEILING = 4 /* GUESS */
+        KIND_CEILING = 4, /* GUESS */
+        KIND_ANY = KIND_WALL | KIND_FLOOR | KIND_CEILING
     };
-    enum eFlag {
-        FLAG_CLIMB = 0x20, /* GUESS: the name; enemies climb it */
+    enum eFlag { /* GUESS: the names, but for the water; read from who passes and from the names of the pieces in the rooms */
+        FLAG_FLY = 4,            /* what is in the air gets past it */
+        FLAG_SEE_THROUGH = 8,    /* fences */
+        FLAG_OBJECT = 0x10,      /* boxes, benches, barrels and other low things */
+        FLAG_CLIMB = 0x20,       /* enemies climb it */
+        FLAG_PATH = 0x40,        /* doors and what is climbed: the lines of the path lead through */
+        FLAG_80 = 0x80,          /* most of the walls around a room */
+        FLAG_100 = 0x100,        /* only ever asked together with FLAG_CLIMB */
+        FLAG_NO_PLAYER = 0x200,  /* no wall for the player */
         FLAG_WATER = 0x400
+    };
+    enum ePass { /* the flags that a search lets out. GUESS: the names */
+        PASS_PATH = FLAG_CLIMB | FLAG_PATH,
+        PASS_AIR = FLAG_FLY | FLAG_CLIMB | FLAG_100,
+        PASS_SIGHT = PASS_AIR | FLAG_SEE_THROUGH | FLAG_OBJECT,
+        PASS_WEAPON = PASS_AIR | FLAG_OBJECT | FLAG_WATER
     };
     enum { HIDE_NO_NONE = 0xFFFF }; /* m_HideNo in a shape */
 

@@ -212,7 +212,7 @@ void IK::InverseKinematics(cObjBase *pObj) {
                     from.y = to.y = pObj->m_pPos->y;
                     from.y += (pFirst->m_Length + pSecond->m_Length) * 0.6f;
                     to.y -= m_GroundReach * pSecond->m_WorldScale.y + pEnd->m_pLocalPos->y * pObj->m_Scale.y;
-                    isHit = ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true);
+                    isHit = ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true);
                     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
                         Circle_line2(hit, 0.15f, 0x8000FFFF, true, 1);
                         drawArrow3D(hit, hit + cVec(0.0f, pEnd->m_pLocalPos->y, 0.0f), 0.0f, 0x8000FFFF);

@@ -97,7 +97,7 @@ void cOm60::R0_move() {
         to = *m_pPos;
         from.y = old.y;
         to.y -= 10.5f;
-        if (ChkLine(from, to, &hit, &normal, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(from, to, &hit, &normal, AK_HIT_INFO::KIND_FLOOR, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             f32 ground = hit.y + 0.2f;
             if (m_pPos->y < ground) {
                 m_pPos->y = ground;
@@ -119,7 +119,7 @@ void cOm60::R0_move() {
         }
         from = old;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, &normal, 1, 4, 0, 0, 0, 0, 0, 0, true) == 1) {
+        if (ChkLine(from, to, &hit, &normal, AK_HIT_INFO::KIND_WALL, AK_HIT_INFO::FLAG_FLY, 0, 0, 0, 0, 0, 0, true) == 1) {
             cMatrix mtx;
             calcReflectMtx(mtx, normal);
             m_Speed *= mtx;

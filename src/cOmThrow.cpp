@@ -127,7 +127,7 @@ void cOmThrow::R1_throw() {
             m_ThrowSpeed.y -= rate * 0.013f;
         }
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             cVec dir;
             dir = m_ThrowSpeed * -1.0f;
             dir = dir.normalize();
@@ -181,7 +181,7 @@ void cOmThrow::R1_fall() {
         *m_pPos += m_ThrowSpeed * rate;
         m_ThrowSpeed.y -= rate * 0.013f;
         to = *m_pPos;
-        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+        if (ChkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::PASS_WEAPON, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
             m_pPos->y += 0.3f;
             endThrow();
@@ -299,7 +299,7 @@ void cOmThrow::ckWaterSplash() {
     if (!m_IsSplash) {
         cVec hit;
         AK_HIT_INFO *pInfo;
-        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
+        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
             if (pInfo->m_Flag & AK_HIT_INFO::FLAG_WATER) {
                 SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
                 Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SPLASH, *m_pPos, 0, 0);

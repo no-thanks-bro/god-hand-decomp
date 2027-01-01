@@ -855,7 +855,7 @@ public:
                 if (m_Delay <= 0) {
                     cVec hit;
                     AK_HIT_INFO *pInfo;
-                    if (ChkLine(m_pObj->m_PosOld, *m_pObj->m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
+                    if (ChkLine(m_pObj->m_PosOld, *m_pObj->m_pPos, &hit, 0, AK_HIT_INFO::KIND_ANY, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
                         m_IsDead = 1;
                         if (pInfo->m_Flag & AK_HIT_INFO::FLAG_WATER) {
                             SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);

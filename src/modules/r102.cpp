@@ -618,10 +618,11 @@ static void taskFirst() {
         cVec plPos(*Getplayer()->getPos());
         cVec diff = emPos - plPos;
         if (diff.magnitudeSq() < 900.0f && isInFront(plPos, Getplayer()->getRot()->y, emPos) &&
-            !ChkLine(emPos, plPos, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+            !ChkLine(emPos, plPos, 0, 0, AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
             break;
         }
-        if (diff.magnitudeSq() < 196.0f && !ChkLine(emPos, plPos, 0, 0, 7, 20, 0, 0, 0, 0, 0, 0, true)) {
+        if (diff.magnitudeSq() < 196.0f && !ChkLine(emPos, plPos, 0, 0,
+                                                    AK_HIT_INFO::KIND_ANY, AK_HIT_INFO::FLAG_FLY | AK_HIT_INFO::FLAG_OBJECT, 0, 0, 0, 0, 0, 0, true)) {
             break;
         }
         Sce()->sleep(1);

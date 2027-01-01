@@ -713,7 +713,8 @@ static void taskAmbush() {
             cVec plPos = *Getplayer()->getPos();
             emPos.y += 1.0f;
             plPos.y += 1.0f;
-            if (!Dest_ck(plPos.v, Getplayer()->getRot()->y, emPos.v, PI / 4.0f) || ChkLine(emPos, plPos, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+            if (!Dest_ck(plPos.v, Getplayer()->getRot()->y, emPos.v, PI / 4.0f) || ChkLine(emPos, plPos, 0, 0,
+                                                                                           AK_HIT_INFO::KIND_ANY, 0, 0, 0, 0, 0, 0, 0, true)) {
                 break;
             }
         }
