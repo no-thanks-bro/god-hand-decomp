@@ -730,11 +730,11 @@ void cEm63::setMoveDamage() {
 
 void cEm63::setMoveDamageBlowBack(u32 type) {
     switch (type) {
-    case 0:
+    case BLOW_BACK:
     default:
         setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_BACK, 0, 0);
         break;
-    case 1:
+    case BLOW_BACK_FORWARD:
         setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_BACK, 0, 1);
         break;
     }
@@ -742,23 +742,23 @@ void cEm63::setMoveDamageBlowBack(u32 type) {
 
 void cEm63::setMoveDamageBlowFar(u32 step) {
     switch (step) {
-    case 0:
+    case BLOW_FAR_START:
     default:
         setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 0, 0);
         break;
-    case 1:
+    case BLOW_FAR_AIR:
         setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 2, 0);
         break;
-    case 2:
+    case BLOW_FAR_FALL:
         setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 4, 0);
         break;
-    case 3:
+    case BLOW_FAR_FORWARD_START:
         setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 0, 1);
         break;
-    case 4:
+    case BLOW_FAR_FORWARD_AIR:
         setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 2, 1);
         break;
-    case 5:
+    case BLOW_FAR_FORWARD_FALL:
         setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 4, 1);
         break;
     }

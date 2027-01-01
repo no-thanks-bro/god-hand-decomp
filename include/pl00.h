@@ -190,6 +190,23 @@ public:
         PLFLAG_GOD_REEL = 0x800000, /* setGodReelEffect in this frame */
         PLFLAG_THROW_SUB_WEAPON = 0x1000000 /* isThrowSubWeapon */
     };
+    /* setVib: both motors. GUESS: the names */
+    enum {
+        VIB_SHORT = 0, /* these four with full power for 4, 6, 10 and 14 frames */
+        VIB_MIDDLE = 1,
+        VIB_LONG = 2,
+        VIB_LONGEST = 3,
+        VIB_WEAK = 4 /* 2 frames */
+    };
+    /* searchTarget: how far and how wide. GUESS: the names, by the states that use them */
+    enum {
+        SEARCH_BLOW = 0,     /* in front of him up to 6 meters, then nearly all around up to 4 */
+        SEARCH_RUN = 1,      /* in front of him up to 8 meters; also R1_godHand24 */
+        SEARCH_OTHER = 2,    /* another one than now; nothing uses it */
+        SEARCH_GOD_REEL = 3, /* all around him up to 30 meters */
+        SEARCH_THROW = 4,    /* in front of him up to 20 meters, also higher and lower ones */
+        SEARCH_DODGE = 5     /* up to 4 meters */
+    };
     /* where a blow can hit, the second parameter of setAttack1 and 2; moveAttack sets the place and the size. Boxes, if nothing else is said;
        a number in the name: length or radius in tenths of a meter. The numbers that are not here are used by no blow. GUESS: the names */
     enum {
@@ -253,7 +270,7 @@ public:
     int ckAtkActBtnEnable(); /* he can jump or strike with the action button now */
     void setJump(f32 angY);
     void changePl03(int on);     /* 1: he becomes the other figure (pl03), 0: he is himself again. GUESS: the names of these three */
-    void setVib(u32 no);         /* the vibration of the controller for a blow at him, 0 to 4 */
+    void setVib(u32 no);         /* the vibration of the controller for a blow at him, VIB_... */
     /* the states, m_Rno0 */
     void R0_move();
     void R0_damage();
@@ -424,7 +441,7 @@ public:
     void checkPlCamera(); /* does nothing */
     void checkTarget(int isDistance); /* clearTarget() when it is dead, gone, or with isDistance behind him or more than 6 m away */
     bool isDownEm(cGameObj *pObj); /* an enemy that lies on the ground */
-    int searchTarget(int type); /* m_pTarget: the nearest enemy, first in front of him; how far and how wide is chosen by type. GUESS: the name */
+    int searchTarget(int type); /* m_pTarget: the nearest enemy, first in front of him; type: SEARCH_... GUESS: the name */
     /* the damage of his own blows does not kill him. GUESS: the name */
     void keepHp(int min) {
         if (m_Hp < min) {

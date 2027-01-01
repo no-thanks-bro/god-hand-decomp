@@ -142,19 +142,19 @@ void pl03::checkDamage() {
                 }
                 break;
             }
-            case 0x4A:
+            case DAMAGE_NO_PL_SCREEN1:
                 SetEffect(eEffDataType_Em00, eEffId_2A, 0, 0, -1, EFF_OWNER_SAME);
                 if (pEm) {
                     Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, -1, -1, 0, 0);
                 }
                 break;
-            case 0x4B:
+            case DAMAGE_NO_PL_SCREEN2:
                 SetEffect(eEffDataType_Em50, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
                 if (pEm) {
                     Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, -1, -1, 0, 0);
                 }
                 break;
-            case 0x4C:
+            case DAMAGE_NO_PL_SCREEN3:
                 SetEffect(eEffDataType_Em0b, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
                 if (pEm) {
                     Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, -1, -1, 0, 0);
@@ -410,7 +410,7 @@ void pl03::R1_damage() {
     case 0:
         SetMotion(this, DATA(11), DATA(12), 1, 0.0f, 0, 0);
         SetEffect(eEffDataType_Core, eEffId_52, this, 0, -1, EFF_OWNER_SAME);
-        pl->setVib(0);
+        pl->setVib(pl00::VIB_SHORT);
         pl->clearMotionCam(0, 0);
         if (m_pDmgTake) {
             cVec vec = m_pDmgTake->m_HitVec;
@@ -444,7 +444,7 @@ void pl03::R1_die() {
         u32 seq = DATA(20);
         Snd.DieDemoStart();
         CoreSave.lowerGameLevel();
-        pl->setVib(3);
+        pl->setVib(pl00::VIB_LONGEST);
         SetMotion(this, motion, seq, 2, 0.0f, 0, 0);
         SetEffect(eEffDataType_Core, eEffId_53, this, 0, -1, EFF_OWNER_SAME);
         m_DieTimer = 130;

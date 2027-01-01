@@ -567,8 +567,11 @@ public:
         BLOW_FRONT_SQUARE_15 = 48,
         BLOW_FRONT_SQUARE_15_GROUND = 49,
         BLOW_FRONT_WIDE_SLANT = 50,
+        BLOW_FRONT_FAR_GROUND_EM64 = 51, /* the same as BLOW_FRONT_FAR_GROUND */
         BLOW_EM64_HEAD = 52, /* around this joint */
         BLOW_EM64_HEAD_GROUND = 53,
+        BLOW_FRONT_SIDE_GROUND = 54, /* in front of it, to one side */
+        BLOW_AROUND_BOX_30 = 55, /* a box */
         BLOW_FRONT_FAR_GROUND = 56, /* farther away */
         BLOW_FRONT_FAR_WIDE = 57,
         BLOW_AROUND_35 = 58,

@@ -326,7 +326,7 @@ void cOmWeapon::R1_fall() {
                     Snd.SeCall(SE_BLK_CORE, SE_GROUND_OM63, *this, 0, 0, 0, 0);
                     break;
                 case OBJ_ID_OM80:
-                    Snd.SeCall(SE_BLK_CORE, SE_GROUND_OM80, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_CORE, SE_HIT_OM80, *this, 0, 0, 0, 0);
                     break;
                 case OBJ_ID_OMB7:
                     Snd.SeCall(SE_BLK_ROOM, SE2_GROUND_OMB7, *this, 0, 0, 0, 0);
@@ -1123,7 +1123,7 @@ void cOmWeapon::R1_throwPL() {
                 Snd.SeCall(SE_BLK_CORE, SE_GROUND_OM63, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OM80:
-                Snd.SeCall(SE_BLK_CORE, SE_GROUND_OM80, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_HIT_OM80, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OMAF:
                 Snd.SeCall(SE_BLK_ROOM, SE2_GROUND_OMAF, *this, 0, 0, 0, 0);
@@ -1223,7 +1223,7 @@ void cOmWeapon::R1_throwPL() {
             m_pDamageGive->setHandOn(SE_BLK_CORE, SE_HAND_ON);
             break;
         case OBJ_ID_OM79:
-            m_pDamageGive->setDamageNo(53);
+            m_pDamageGive->setDamageNo(DAMAGE_NO_WEAPON2_SHOCK);
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
             m_pDamageGive->setHandOn(SE_BLK_CORE, SE_HAND_ON_OM79);
             break;

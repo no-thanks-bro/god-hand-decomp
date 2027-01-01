@@ -221,7 +221,7 @@ void cOl40::checkPartDamage() {
                 case DAMAGE_NO_BLOW_FAR_GOD:
                 case DAMAGE_NO_BLOW_AWAY:
                 case DAMAGE_NO_FLOAT:
-                case 32:
+                case DAMAGE_NO_FLOAT_SHORT:
                 case DAMAGE_NO_FLAT:
                 case DAMAGE_NO_ESCAPED:
                 case DAMAGE_NO_KEEP_UP:

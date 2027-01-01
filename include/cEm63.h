@@ -53,6 +53,23 @@ public:
         MOVE_DAMAGE_FLOAT,
         MOVE_DAMAGE_DOWN
     };
+    /* setMoveDamageBlowBack, setMoveDamageBlowFar and setMoveDamageDown. GUESS: the names */
+    enum {
+        BLOW_BACK,
+        BLOW_BACK_FORWARD /* on its face: the blow came from behind */
+    };
+    enum {
+        BLOW_FAR_START,
+        BLOW_FAR_AIR,
+        BLOW_FAR_FALL,
+        BLOW_FAR_FORWARD_START, /* these three: on its face */
+        BLOW_FAR_FORWARD_AIR,
+        BLOW_FAR_FORWARD_FALL
+    };
+    enum {
+        DOWN,
+        DOWN_DIZZY /* while cEm00::FLAG2_DIZZY is set */
+    };
     /* m_Rno1 in R0_die. GUESS: the names, as in cEm32 */
     enum {
         DIE_MOTION,

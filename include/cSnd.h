@@ -41,11 +41,15 @@ enum {
     SE_NO_PL_DIE = 214,
     SE_NO_PL_DAMAGE_DOWN = 215, /* thrown to the ground, still alive */
     SE_NO_HIT_EM = 240,         /* a blow of an enemy; also of weapons and objects */
+    SE_NO_HIT_EM_STRONG = 245,  /* a heavy one */
+    SE_NO_HIT_EM_2 = 246,       /* a blow of an enemy or one that its guard stops */
+    SE_NO_ANGER = 247,          /* an enemy gets angry */
     SE_NO_ITEM = 250,           /* an item appears */
     SE_NO_SHOT = 0x104, /* of a cannon */
     SE_NO_CHARGE = 283,         /* as long as the player gathers strength for a blow */
     SE_NO_HIT_STRONG = 289,     /* beside the sound of a blow while the player has more strength */
     SE_NO_HIT_HEAVY = 291,      /* a heavy blow */
+    SE_NO_SHOCK = 299,          /* beside the sound of a blow: DAMAGE_NO_..._SHOCK, DAMAGE_NO_BOMB3 */
     SE_NO_HIT_OM63 = 311,       /* a weapon of the kind OM63 or OMB7 hits */
     SE_NO_DECIDE = 0x15E,
     SE_NO_CURSOR = 0x15F,

@@ -882,7 +882,7 @@ void pl00::checkDamage() {
         Snd.SeStop(m_LoopSe);
         m_LoopSe = SND_ID_0;
         if (m_pDmgTake->m_DamageNo == DAMAGE_NO_BOMB3) {
-            Snd.SeCall(SE_BLK_CORE, 299, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_SHOCK, *this, 0, 0, 0, 0);
         }
         switch (m_pDmgTake->getDamageNo()) {
         default: {
@@ -892,30 +892,30 @@ void pl00::checkDamage() {
             }
             break;
         }
-        case 0x38:
-        case 0x39:
+        case DAMAGE_NO_PL_HEAVY_SHOCK:
+        case DAMAGE_NO_PL_DOWN_SHOCK:
             SetEffect(eEffDataType_Core, eEffId_4B, this, 0, -1, EFF_OWNER_SAME);
-            Snd.SeCall(SE_BLK_CORE, 299, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_SHOCK, *this, 0, 0, 0, 0);
             break;
-        case 0x4A:
+        case DAMAGE_NO_PL_SCREEN1:
             SetEffect(eEffDataType_Em00, eEffId_2A, 0, 0, -1, EFF_OWNER_SAME);
             if (pEm) {
                 Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, *this, pObj, 0, 0, 0);
             }
             break;
-        case 0x4B:
+        case DAMAGE_NO_PL_SCREEN2:
             SetEffect(eEffDataType_Em50, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
             if (pEm) {
                 Snd.SeCall(SE_BLK_EM, 54, *this, pObj, 0, 0, 0);
             }
             break;
-        case 0x4C:
+        case DAMAGE_NO_PL_SCREEN3:
             SetEffect(eEffDataType_Em0b, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
             if (pEm) {
                 Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x1F, *this, pObj, 0, 0, 0);
             }
             break;
-        case 0x4D:
+        case DAMAGE_NO_PL_SCREEN4:
             SetEffect(eEffDataType_Em65, eEffId_4, 0, 0, -1, EFF_OWNER_SAME);
             if (pEm) {
                 Snd.SeCall(SE_BLK_EM, GetSeqSEBase(pEm) + 0x25, *this, pObj, 0, 0, 0);
@@ -1887,7 +1887,7 @@ void pl00::R0_cannon() {
         }
         SetMotion(this, motion, seq, 1, 0.0f, 0, 0);
         Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_LIGHT, *this, 0, 0, 0, 0);
-        setVib(0);
+        setVib(VIB_SHORT);
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
@@ -2387,7 +2387,7 @@ void pl00::R1_dodge() {
             break;
         case 2:
             m_MutekiTime = 5.0f;
-            searchTarget(5);
+            searchTarget(SEARCH_DODGE);
             motion = DATA(16);
             seq = DATA(17);
             SetEffect(eEffDataType_Core, eEffId_16, this, 0, -1, EFF_OWNER_SAME);
@@ -2396,7 +2396,7 @@ void pl00::R1_dodge() {
             break;
         case 3:
             m_MutekiTime = 5.0f;
-            searchTarget(5);
+            searchTarget(SEARCH_DODGE);
             motion = DATA(14);
             seq = DATA(15);
             SetEffect(eEffDataType_Core, eEffId_15, this, 0, -1, EFF_OWNER_SAME);
@@ -2420,7 +2420,7 @@ void pl00::R1_dodge() {
         case 2:
         case 3:
             if (m_pTarget == 0) {
-                searchTarget(5);
+                searchTarget(SEARCH_DODGE);
             }
             break;
         }
@@ -2452,7 +2452,7 @@ void pl00::R1_weave() {
         m_ComboCnt = 0;
         m_ComboNo = 0;
         clearPushLog();
-        searchTarget(5);
+        searchTarget(SEARCH_DODGE);
         Snd.SeStop(m_LoopSe);
         m_LoopSe = SND_ID_0;
         switch (m_WeaveNo) {
@@ -2540,7 +2540,7 @@ void pl00::R1_combo() {
     }
     switch (m_Rno2) {
     case 0:
-        searchTarget(0);
+        searchTarget(SEARCH_BLOW);
         m_WorkVec[0].z = 0.0f;
         if (m_pTarget) {
             dist = capVu0MagnitudeXZ(*m_pPos, *m_pTarget->getLockOnPos()) - 1.2f;
@@ -2757,8 +2757,8 @@ void pl00::R1_combo() {
     case PL_SKILL_CHARGED_PUNCH_3:
     case PL_SKILL_CHARGED_PUNCH_4:
     case PL_SKILL_GOD_CHARGED_PUNCH:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT, 10, SE_BLK_CORE, SE_NO_HIT_HEAVY);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT, 10, SE_BLK_CORE, SE_NO_HIT_HEAVY);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT_HEAVY);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT_HEAVY);
         if (m_DamageRate < 1.5f) {
             setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT, DAMAGE_NO_LAUNCH, SE_BLK_CORE, SE_NO_HIT);
             setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT, DAMAGE_NO_LAUNCH, SE_BLK_CORE, SE_NO_HIT);
@@ -2800,7 +2800,7 @@ void pl00::R1_runAttack() {
     }
     switch (m_Rno2) {
     case 0:
-        searchTarget(1);
+        searchTarget(SEARCH_RUN);
         m_ComboCnt = 0;
         m_ComboNo = 0;
         if (m_TargetTime > 0) {
@@ -2899,7 +2899,7 @@ void pl00::R1_weaveAttack() {
                 }
             }
         }
-        searchTarget(0);
+        searchTarget(SEARCH_BLOW);
         m_ComboCnt = 0;
         m_ComboNo = 0;
         if (m_TargetTime > 0) {
@@ -2954,7 +2954,7 @@ void pl00::R1_downBlow() {
     keepHp(1);
     switch (m_Rno2) {
     case 0:
-        searchTarget(0);
+        searchTarget(SEARCH_BLOW);
         m_ComboCnt = 0;
         m_ComboNo = 0;
         if (m_TargetTime > 0) {
@@ -3084,7 +3084,7 @@ void pl00::R1_downBlowNext() {
     keepHp(1);
     switch (m_Rno2) {
     case 0:
-        searchTarget(0);
+        searchTarget(SEARCH_BLOW);
         m_ComboCnt = 0;
         m_ComboNo = 0;
         if (m_TargetTime > 0) {
@@ -3095,8 +3095,8 @@ void pl00::R1_downBlowNext() {
                 CoreSave.addGameLevelPoint(20);
             }
         }
-        setAttack1((int)(m_AttackRate * 10.0f), BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2((int)(m_AttackRate * 10.0f), BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1((int)(m_AttackRate * 10.0f), BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2((int)(m_AttackRate * 10.0f), BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         SetMotion(this, DATA(64), DATA(66), 5, 0.0f, 0, 0);
         m_WorkF[0] = 1.0f;
         m_WorkF[1] = 0.0f;
@@ -3151,7 +3151,7 @@ void pl00::R1_godHand24() {
         setGodHandEffect();
         m_ComboCnt = 0;
         m_ComboNo = 0;
-        searchTarget(1);
+        searchTarget(SEARCH_RUN);
         if (m_Rno3) {
             if (Sys.m_Language != cSys::LANGUAGE_JP) {
                 setAttack1(230, BLOW_HIGH_10, DAMAGE_NO_BLOW_FAR_GOD, SE_BLK_CORE, SE_NO_HIT_HEAVY);
@@ -3271,15 +3271,15 @@ void pl00::R1_airAttack() {
     case 0:
         m_ComboCnt = 0;
         m_ComboNo = 0;
-        searchTarget(0);
+        searchTarget(SEARCH_BLOW);
         if (m_pTarget) {
             if (isIdInRange(m_pTarget->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
                 CoreSave.addGameLevelPoint(20);
             }
         }
         if (m_Rno3) {
-            setAttack1((int)(m_AttackRate * 20.0f), BLOW_ABOVE_15, 11, SE_BLK_CORE, SE_NO_HIT_HEAVY);
-            setAttack2((int)(m_AttackRate * 20.0f), BLOW_ABOVE_15, 11, SE_BLK_CORE, SE_NO_HIT_HEAVY);
+            setAttack1((int)(m_AttackRate * 20.0f), BLOW_ABOVE_15, DAMAGE_NO_LAUNCH_BIG_AIR, SE_BLK_CORE, SE_NO_HIT_HEAVY);
+            setAttack2((int)(m_AttackRate * 20.0f), BLOW_ABOVE_15, DAMAGE_NO_LAUNCH_BIG_AIR, SE_BLK_CORE, SE_NO_HIT_HEAVY);
             m_IsAttackStart = 0;
             motion = DATA(114);
             seq = DATA(115);
@@ -3553,8 +3553,8 @@ void pl00::R1_kickBomb() {
         clearTarget();
         clearActionButton();
         clearMotionCam(0, 0);
-        setAttack1(20, BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(20, BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(20, BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(20, BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         m_IsAttackStart = 0;
         SetMotion(this, DATA(64), DATA(66), 3, 0.0f, 0, 0);
         m_WorkI[0] = 1;
@@ -3631,7 +3631,7 @@ void pl00::R1_weaponAttack() {
     case 0:
         m_ComboCnt = 0;
         m_ComboNo = 0;
-        searchTarget(0);
+        searchTarget(SEARCH_BLOW);
         switch (m_Rno3) {
         default:
         case 0:
@@ -3688,8 +3688,8 @@ void pl00::R1_weaponAttack() {
                     break;
                 case OBJ_ID_OM80:
                     seq = DATA(238);
-                    setAttack1(4, BLOW_WEAPON, DAMAGE_NO_WEAPON1, SE_BLK_CORE, 234);
-                    setAttack2(4, BLOW_WEAPON, DAMAGE_NO_WEAPON1, SE_BLK_CORE, 234);
+                    setAttack1(4, BLOW_WEAPON, DAMAGE_NO_WEAPON1, SE_BLK_CORE, cOmWeapon::SE_HIT_OM80);
+                    setAttack2(4, BLOW_WEAPON, DAMAGE_NO_WEAPON1, SE_BLK_CORE, cOmWeapon::SE_HIT_OM80);
                     break;
                 case OBJ_ID_OMB7:
                     seq = DATA(238);
@@ -3703,8 +3703,8 @@ void pl00::R1_weaponAttack() {
                     break;
                 case OBJ_ID_OM79:
                     seq = DATA(238);
-                    setAttack1(30, BLOW_WEAPON, 52, SE_BLK_CORE, cOmWeapon::SE_HAND_ON_2);
-                    setAttack2(30, BLOW_WEAPON, 52, SE_BLK_CORE, cOmWeapon::SE_HAND_ON_2);
+                    setAttack1(30, BLOW_WEAPON, DAMAGE_NO_WEAPON1_SHOCK, SE_BLK_CORE, cOmWeapon::SE_HAND_ON_2);
+                    setAttack2(30, BLOW_WEAPON, DAMAGE_NO_WEAPON1_SHOCK, SE_BLK_CORE, cOmWeapon::SE_HAND_ON_2);
                     break;
                 case OBJ_ID_OMAF:
                     seq = DATA(238);
@@ -3787,8 +3787,8 @@ void pl00::R1_weaponAttack() {
                     break;
                 case OBJ_ID_OM80:
                     seq = DATA(241);
-                    setAttack1(8, BLOW_WEAPON_HIGH_15, DAMAGE_NO_WEAPON2, SE_BLK_CORE, 234);
-                    setAttack2(8, BLOW_WEAPON_HIGH_15, DAMAGE_NO_WEAPON2, SE_BLK_CORE, 234);
+                    setAttack1(8, BLOW_WEAPON_HIGH_15, DAMAGE_NO_WEAPON2, SE_BLK_CORE, cOmWeapon::SE_HIT_OM80);
+                    setAttack2(8, BLOW_WEAPON_HIGH_15, DAMAGE_NO_WEAPON2, SE_BLK_CORE, cOmWeapon::SE_HIT_OM80);
                     break;
                 case OBJ_ID_OMB7:
                     seq = DATA(241);
@@ -3802,8 +3802,8 @@ void pl00::R1_weaponAttack() {
                     break;
                 case OBJ_ID_OM79:
                     seq = DATA(241);
-                    setAttack1(60, BLOW_WEAPON_HIGH_15, 53, SE_BLK_CORE, cOmWeapon::SE_HAND_ON_2);
-                    setAttack2(60, BLOW_WEAPON_HIGH_15, 53, SE_BLK_CORE, cOmWeapon::SE_HAND_ON_2);
+                    setAttack1(60, BLOW_WEAPON_HIGH_15, DAMAGE_NO_WEAPON2_SHOCK, SE_BLK_CORE, cOmWeapon::SE_HAND_ON_2);
+                    setAttack2(60, BLOW_WEAPON_HIGH_15, DAMAGE_NO_WEAPON2_SHOCK, SE_BLK_CORE, cOmWeapon::SE_HAND_ON_2);
                     break;
                 case OBJ_ID_OMAF:
                     seq = DATA(241);
@@ -3863,7 +3863,7 @@ void pl00::R1_weaponThrow() {
     case 0:
         m_ComboCnt = 0;
         m_ComboNo = 0;
-        searchTarget(4);
+        searchTarget(SEARCH_THROW);
         if (m_pWeapon && m_pWeapon->m_Id == OBJ_ID_OMAF) {
             clearTarget();
         }
@@ -3957,7 +3957,7 @@ void pl00::R1_throwObj() {
     case 0:
         m_ComboCnt = 0;
         m_ComboNo = 0;
-        searchTarget(4);
+        searchTarget(SEARCH_THROW);
         if (m_pThrowObj) {
             SetMotion(m_pThrowObj, DATA(223), DATA(230), 3, 0.0f, 0, 0);
         }
@@ -5144,7 +5144,7 @@ void pl00::R1_godReel() {
         m_ComboCnt = 0;
         m_ComboNo = 0;
         clearTarget();
-        searchTarget(3);
+        searchTarget(SEARCH_GOD_REEL);
         if (m_pTarget) {
             setPartsCam();
         }
@@ -5640,7 +5640,7 @@ void pl00::R1_jump() {
         if (m_SeqFlag & SEQ_ATTACK1) {
             m_Hp = 0;
             Snd.DieDemoStart();
-            setVib(2);
+            setVib(VIB_LONG);
         }
         return;
     case 2:
@@ -5887,7 +5887,7 @@ void pl00::R1_sucked() {
     case 4:
         SetMotion(this, DATA(574), DATA(575), 0, 0.0f, 0, 0);
         Snd.DieDemoStart();
-        setVib(2);
+        setVib(VIB_LONG);
         Snd.SeCall(SE_BLK_ROOM, 247, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 5:
@@ -7570,7 +7570,7 @@ void pl00::R1_damageLight() {
         }
         SetMotion(this, motion, seq, 1, 0.0f, 0, 0);
         Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_LIGHT, *this, 0, 0, 0, 0);
-        setVib(0);
+        setVib(VIB_SHORT);
         clearMotionCam(0, 0);
         dropWeapon();
         dropThrowObj();
@@ -7623,7 +7623,7 @@ void pl00::R1_damageHeavy() {
         } else {
             Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_2, *this, 0, 0, 0, 0);
         }
-        setVib(1);
+        setVib(VIB_MIDDLE);
         clearMotionCam(0, 0);
         dropWeapon();
         dropThrowObj();
@@ -7654,7 +7654,7 @@ void pl00::R1_damageDrop() {
         m_MutekiTime = 10.0f;
         SetMotion(this, motion, seq, 1, 0.0f, 0, 0);
         clearMotionCam(0, 0);
-        setVib(0);
+        setVib(VIB_SHORT);
         if (irand() & 1) {
             dropWeapon();
             dropThrowObj();
@@ -7733,7 +7733,7 @@ void pl00::R1_damageDown() {
         Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
         Snd.SeCall(SE_BLK_CORE, SE_NO_HIT_HEAVY, *this, 0, 0, 0, 0);
         clearMotionCam(0, 0);
-        setVib(2);
+        setVib(VIB_LONG);
         if (m_pDmgTake) {
             cVec dir = m_pDmgTake->m_HitVec;
             m_Rot.y = capVu0Atan2(dir.x, dir.z) + PI;
@@ -7847,7 +7847,7 @@ void pl00::R1_damageTurn() {
         Snd.SeCall(SE_BLK_CORE, 45, *this, 0, 0, 0, 0);
         Snd.SeCall(SE_BLK_CORE, 50, *this, 0, 0, 0, 0);
         m_MutekiTime = 5.0f;
-        setVib(2);
+        setVib(VIB_LONG);
         dropWeapon();
         dropThrowObj();
         SetMotion(this, motion, seq, 2, 15.0f, 0, 0);
@@ -7891,7 +7891,7 @@ void pl00::R1_damageDizzy() {
         clearMotionCam(0, 0);
         SetMotion(this, motion, seq, 1, 0.0f, 0, 0);
         Snd.SeCall(SE_BLK_CORE, SE_NO_DIZZY, *this, 0, 0, 0, 0);
-        setVib(0);
+        setVib(VIB_SHORT);
         dropWeapon();
         dropThrowObj();
         m_StateTimer = 15;
@@ -7969,7 +7969,7 @@ void pl00::R1_fall() {
         } else {
             Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_2, *this, 0, 0, 0, 0);
         }
-        setVib(1);
+        setVib(VIB_MIDDLE);
         clearMotionCam(0, 0);
         clearActionButton();
         dropWeapon();
@@ -8058,7 +8058,7 @@ void pl00::R1_catched00() {
                 } else {
                     Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
                 }
-                setVib(2);
+                setVib(VIB_LONG);
             }
         }
         break;
@@ -8143,7 +8143,7 @@ void pl00::R1_catched01() {
                 } else {
                     Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
                 }
-                setVib(2);
+                setVib(VIB_LONG);
             }
         }
         break;
@@ -8216,7 +8216,7 @@ void pl00::R1_catched02() {
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     }
@@ -8266,7 +8266,7 @@ void pl00::R1_catched03() {
                 if (pEm) {
                     addDamage(pEm->m_AttackRate * 10.0f);
                 }
-                setVib(0);
+                setVib(VIB_SHORT);
             }
         }
         addNullSpeed_Rotation(1.0f);
@@ -8382,7 +8382,7 @@ void pl00::R1_catched04() {
                 m_Hp = 1;
             }
         }
-        setVib(4);
+        setVib(VIB_WEAK);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         break;
@@ -8462,7 +8462,7 @@ void pl00::R1_catched05() {
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     }
@@ -8508,7 +8508,7 @@ void pl00::R1_catched06() {
                 if (pEm) {
                     addDamage(pEm->m_AttackRate * 8.0f);
                 }
-                setVib(0);
+                setVib(VIB_SHORT);
             }
         } else {
             m_WorkI[0] = 1;
@@ -8528,7 +8528,7 @@ void pl00::R1_catched06() {
                 } else {
                     Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
                 }
-                setVib(2);
+                setVib(VIB_LONG);
                 return;
             }
         } else {
@@ -8635,7 +8635,7 @@ void pl00::R1_catched07() {
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     }
@@ -8664,7 +8664,7 @@ void pl00::R1_catched08() {
                 m_Hp = 1;
             }
         }
-        setVib(0);
+        setVib(VIB_SHORT);
         m_Rno2++;
     case 1:
         if (m_StateCount && pEm) {
@@ -8698,7 +8698,7 @@ void pl00::R1_catched08() {
                 } else {
                     Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
                 }
-                setVib(2);
+                setVib(VIB_LONG);
                 return;
             }
             return;
@@ -8773,7 +8773,7 @@ void pl00::R1_catched12() {
                     m_Hp = 1;
                 }
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
@@ -8787,7 +8787,7 @@ void pl00::R1_catched12() {
                 CoreSave.addGameLevelPoint(-1000);
                 m_MotionMode |= MOTION_NO_LOOP;
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     case 2:
@@ -8876,7 +8876,7 @@ void pl00::R1_catched13() {
             if (pEm) {
                 addDamage(pEm->m_AttackRate * 5.0f);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     case 2:
@@ -8904,7 +8904,7 @@ void pl00::R1_catched13() {
             if (pEm) {
                 addDamage(pEm->m_AttackRate * 25.0f);
             }
-            setVib(2);
+            setVib(VIB_LONG);
             if (m_Hp <= 0) {
                 m_Hp = 0;
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DIE, *this, 0, 0, 0, 0);
@@ -8986,7 +8986,7 @@ void pl00::R1_catched14() {
             if (pEm) {
                 addDamage(pEm->m_AttackRate * 5.0f);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     case 2:
@@ -9014,7 +9014,7 @@ void pl00::R1_catched14() {
             if (pEm) {
                 addDamage(pEm->m_AttackRate * 50.0f);
             }
-            setVib(2);
+            setVib(VIB_LONG);
             if (m_Hp <= 0) {
                 m_Hp = 0;
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DIE, *this, 0, 0, 0, 0);
@@ -9099,7 +9099,7 @@ void pl00::R1_catched15() {
             if (pEm) {
                 addDamage(pEm->m_AttackRate * 12.0f);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
@@ -9112,7 +9112,7 @@ void pl00::R1_catched15() {
                 CoreSave.addGameLevelPoint(-1000);
                 m_MotionMode |= MOTION_NO_LOOP;
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     }
@@ -9152,7 +9152,7 @@ void pl00::R1_catched16() {
             if (pEm) {
                 addDamage(pEm->m_AttackRate * 3.0f);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         } else {
             m_WorkI[1] = 1;
         }
@@ -9167,7 +9167,7 @@ void pl00::R1_catched16() {
                 CoreSave.addGameLevelPoint(-1000);
                 m_MotionMode |= MOTION_NO_LOOP;
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         if ((m_SeqFlag & SEQ_MOMENT) && (m_Hp < 9)) {
             m_Rno2 = 2;
@@ -9177,7 +9177,7 @@ void pl00::R1_catched16() {
     case 2:
         pEm->GetPlMotion((EM00_PLMOT_TYPE)29, 0.0f, 0.0f);
         m_Hp = 0;
-        setVib(2);
+        setVib(VIB_LONG);
         Snd.DieDemoStart();
         CoreSave.addGameLevelPoint(-1000);
         m_Rno2++;
@@ -9213,7 +9213,7 @@ void pl00::R1_catched17() {
         if (m_Hp <= 0) {
             m_Hp = 1;
         }
-        setVib(0);
+        setVib(VIB_SHORT);
         m_WorkI[0] = 1;
         m_StateCount = 15;
         m_Rno2++;
@@ -9248,7 +9248,7 @@ void pl00::R1_catched17() {
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     case 2:
@@ -9348,7 +9348,7 @@ void pl00::R1_catched18() {
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     }
@@ -9422,7 +9422,7 @@ void pl00::R1_catched19() {
                 addNullSpeed_Rotation(1.0f);
                 addNullSpeed(1.0f);
             }
-            setVib(0);
+            setVib(VIB_SHORT);
             cParts *pParts = getParts(MAN_HEAD);
             if (pParts) {
                 SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
@@ -9431,7 +9431,7 @@ void pl00::R1_catched19() {
         }
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[1]) {
             m_WorkI[1] = 0;
-            setVib(2);
+            setVib(VIB_LONG);
         } else {
             m_WorkI[1] = 1;
         }
@@ -9628,7 +9628,7 @@ void pl00::R1_catched20() {
             if (pEm) {
                 addDamage(pEm->m_AttackRate * 5.0f);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         } else {
             m_WorkI[1] = 1;
         }
@@ -9643,7 +9643,7 @@ void pl00::R1_catched20() {
                 CoreSave.addGameLevelPoint(-1000);
                 m_MotionMode |= MOTION_NO_LOOP;
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         if ((m_SeqFlag & SEQ_MOMENT) && (m_Hp < 11)) {
             m_Rno2 = 2;
@@ -9653,7 +9653,7 @@ void pl00::R1_catched20() {
     case 2:
         pEm->GetPlMotion((EM00_PLMOT_TYPE)37, 0.0f, 0.0f);
         m_Hp = 0;
-        setVib(2);
+        setVib(VIB_LONG);
         CoreSave.addGameLevelPoint(-320);
         Snd.DieDemoStart();
         CoreSave.addGameLevelPoint(-1000);
@@ -9720,7 +9720,7 @@ void pl00::R1_catched09() {
         break;
     }
     if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
-        setVib(2);
+        setVib(VIB_LONG);
         m_WorkI[0] = 0;
     }
 }
@@ -9744,10 +9744,10 @@ void pl00::R1_catched10() {
         pEm->GetPlMotion((EM00_PLMOT_TYPE)34, 0.0f, 0.0f);
         if (m_Hp <= 0) {
             Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DIE, *this, 0, 0, 0, 0);
-            setVib(2);
+            setVib(VIB_LONG);
         } else {
             Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
-            setVib(2);
+            setVib(VIB_LONG);
         }
         m_WorkI[0] = 1;
         m_StateCount = 15;
@@ -9833,7 +9833,7 @@ void pl00::R1_catched11() {
                 Snd.DieDemoStart();
                 CoreSave.addGameLevelPoint(-1000);
                 m_MotionMode |= MOTION_NO_LOOP;
-                setVib(2);
+                setVib(VIB_LONG);
                 bitOn(&Sys.m_Flag584, cSys::FLAG584_GAME_OVER);
             }
         }
@@ -9880,7 +9880,7 @@ void pl00::R1_catched21() {
         if (pEm) {
             addDamage(pEm->m_AttackRate * 15.0f);
         }
-        setVib(2);
+        setVib(VIB_LONG);
         CoreSave.addGameLevelPoint(-320);
         m_Rno2++;
     case 1:
@@ -9905,7 +9905,7 @@ void pl00::R1_catched21() {
                 if (pEm) {
                     addDamage(pEm->m_AttackRate * 15.0f);
                 }
-                setVib(2);
+                setVib(VIB_LONG);
             }
         } else {
             m_WorkI[0] = 1;
@@ -9922,7 +9922,7 @@ void pl00::R1_catched21() {
                     CoreSave.addGameLevelPoint(-1000);
                     m_MotionMode |= MOTION_NO_LOOP;
                 }
-                setVib(2);
+                setVib(VIB_LONG);
                 return;
             }
         } else {
@@ -10015,7 +10015,7 @@ void pl00::R1_catched23() {
                     CoreSave.addGameLevelPoint(-1000);
                     m_MotionMode |= MOTION_NO_LOOP;
                 }
-                setVib(2);
+                setVib(VIB_LONG);
             }
         } else {
             m_WorkI[0] = 1;
@@ -10085,7 +10085,7 @@ void pl00::R1_catched24() {
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     case 2:
@@ -10155,7 +10155,7 @@ void pl00::R1_catched25() {
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     }
@@ -10208,7 +10208,7 @@ void pl00::R1_catched26() {
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DAMAGE_DOWN, *this, 0, 0, 0, 0);
             }
-            setVib(2);
+            setVib(VIB_LONG);
         }
         break;
     }
@@ -10258,7 +10258,7 @@ void pl00::R1_catched27() {
                 if (pEm) {
                     addDamage(pEm->m_AttackRate * 30.0f);
                 }
-                setVib(0);
+                setVib(VIB_SHORT);
             }
         } else {
             m_WorkI[0] = 1;
@@ -10424,7 +10424,7 @@ void pl00::R1_die() {
         Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DIE, *this, 0, 0, 0, 0);
         Snd.DieDemoStart();
         CoreSave.addGameLevelPoint(-1000);
-        setVib(3);
+        setVib(VIB_LONGEST);
         SetMotion(this, motion, seq, 2, 0.0f, 0, 0);
         m_WorkI[0] = 130;
         m_Rno2++;
@@ -10456,7 +10456,7 @@ void pl00::R1_dieBlow() {
     case 0:
         Snd.SeCall(SE_BLK_CORE, SE_NO_PL_DIE, *this, 0, 0, 0, 0);
         Snd.SeCall(SE_BLK_CORE, SE_NO_HIT_HEAVY, *this, 0, 0, 0, 0);
-        setVib(3);
+        setVib(VIB_LONGEST);
         Snd.DieDemoStart();
         CoreSave.addGameLevelPoint(-1000);
         switch (m_Rno3) {
@@ -10865,7 +10865,7 @@ int pl00::checkCommand(int isInAction) {
             }
         }
         if (m_PushTriangle) {
-            searchTarget(0);
+            searchTarget(SEARCH_BLOW);
             if (m_pTarget) {
                 f32 diff = m_pTarget->getLockOnPos()->y - m_pPos->y;
                 f32 dist = capVu0MagnitudeSqXZ(*m_pPos, *m_pTarget->getLockOnPos());
@@ -11093,7 +11093,7 @@ int pl00::checkCommand(int isInAction) {
 int pl00::searchTarget(int type) {
     cGameObj *pObj;
 
-    if (type != 2) {
+    if (type != SEARCH_OTHER) {
         checkTarget(1);
         if (m_pTarget) {
             m_TargetTime = 20;
@@ -11102,7 +11102,7 @@ int pl00::searchTarget(int type) {
     }
     switch (type) {
     default:
-    case 0:
+    case SEARCH_BLOW:
         if (m_MoveType != 4) {
             m_pTarget = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 2.0f, PI / 2.0f, 0, 0, 0);
             if (m_pTarget) {
@@ -11133,7 +11133,7 @@ int pl00::searchTarget(int type) {
             m_pTarget = (cGameObj *)g_EmManage.GetTargetNear(*m_pPos, m_Rot.y, 4.0f, PI, 0, 0);
         }
         break;
-    case 1:
+    case SEARCH_RUN:
         m_pTarget = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 8.0f, PI / 4.0f, 0, 0, 1);
         if (m_pTarget) {
             break;
@@ -11144,14 +11144,14 @@ int pl00::searchTarget(int type) {
         }
         m_pTarget = (cGameObj *)g_EmManage.GetTargetNear(*m_pPos, m_Rot.y, 3.0f, PI / 2.0f, 0, 0);
         break;
-    case 2:
+    case SEARCH_OTHER:
         m_pTarget = (cGameObj *)g_EmManage.GetTargetNear(*m_pPos, m_Rot.y, 4.0f, PI / 6.0f, 0, 0);
         pObj = (cGameObj *)g_EmManage.GetTargetNear(*m_pPos, m_Rot.y, 5.5f, PI, m_pTarget, 0);
         if (pObj) {
             m_pTarget = pObj;
         }
         break;
-    case 3:
+    case SEARCH_GOD_REEL:
         m_pTarget = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 2.0f, PI / 4.0f, 0, 0, 1);
         if (m_pTarget) {
             break;
@@ -11162,7 +11162,7 @@ int pl00::searchTarget(int type) {
         }
         m_pTarget = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 30.0f, PI, 0, 0, 1);
         break;
-    case 4:
+    case SEARCH_THROW:
         m_pTarget = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 3.0f, PI / 4.0f, 0, 2, 1);
         if (m_pTarget) {
             break;
@@ -11181,7 +11181,7 @@ int pl00::searchTarget(int type) {
         }
         m_pTarget = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 20.0f, PI / 6.0f, 0, 2, 1);
         break;
-    case 5:
+    case SEARCH_DODGE:
         m_pTarget = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 2.0f, PI / 6.0f, 0, 0, 0);
         if (m_pTarget) {
             break;
@@ -12095,7 +12095,7 @@ void pl00::setSkill(int no, int isSubScreen) {
     case PL_SKILL_MACH_SPEED_JAB_1:
     case PL_SKILL_MACH_SPEED_JAB_2:
         setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_LIGHT, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(536);
@@ -12158,8 +12158,8 @@ void pl00::setSkill(int no, int isSubScreen) {
     case PL_SKILL_LONG_STRAIGHT_1:
     case PL_SKILL_LONG_STRAIGHT_2:
     case PL_SKILL_LONG_STRAIGHT_3:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(37);
@@ -12329,8 +12329,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_GODLY_CHOP:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT_LIGHT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT_LIGHT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT_LIGHT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT_LIGHT);
         switch (level) {
         default:
             motion = DATA(116);
@@ -12392,8 +12392,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_PAY_UP_NOW:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 1, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(279);
@@ -12433,8 +12433,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_GODLY_SMACK:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(283);
@@ -12496,9 +12496,9 @@ void pl00::setSkill(int no, int isSubScreen) {
     case PL_SKILL_RIGHT_ROUNDHOUSE_1:
     case PL_SKILL_RIGHT_ROUNDHOUSE_2:
     case PL_SKILL_RIGHT_ROUNDHOUSE_3:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_WIDE, 18, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_WIDE, DAMAGE_NO_SIDE_HEAVY1, SE_BLK_CORE, SE_NO_HIT);
         frame = 5.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_WIDE, 18, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_WIDE, DAMAGE_NO_SIDE_HEAVY1, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(68);
@@ -12517,8 +12517,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_BACK_ROUNDHOUSE:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_WIDE, 17, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_WIDE, 17, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_WIDE, DAMAGE_NO_SIDE_HEAVY2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_WIDE, DAMAGE_NO_SIDE_HEAVY2, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(341);
@@ -12537,9 +12537,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_LEFT_ROUNDHOUSE:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_WIDE, 17, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_WIDE, DAMAGE_NO_SIDE_HEAVY2, SE_BLK_CORE, SE_NO_HIT);
         frame = 5.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_WIDE, 17, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_WIDE, DAMAGE_NO_SIDE_HEAVY2, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(268);
@@ -12601,8 +12601,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_SPINNING_BACKFIST:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(248);
@@ -12623,8 +12623,8 @@ void pl00::setSkill(int no, int isSubScreen) {
     case PL_SKILL_HIGH_SIDE_KICK_1:
     case PL_SKILL_HIGH_SIDE_KICK_2:
     case PL_SKILL_HIGH_SIDE_KICK_3:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_KICK, 25, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_KICK, 25, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_KICK, DAMAGE_NO_BLOW_BACK_WEAK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_KICK, DAMAGE_NO_BLOW_BACK_WEAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(190);
@@ -12643,9 +12643,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_MULE_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         frame = 3.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         m_DmgCollOffTime = 10;
         switch (level) {
         default:
@@ -12665,9 +12665,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_HAND_PLANT_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         frame = 2.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         m_DmgCollOffTime = 10;
         switch (level) {
         default:
@@ -12688,8 +12688,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         m_SkillNoHitTime = 28;
         break;
     case PL_SKILL_SOMERSAULT:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT_10, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT_10, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(333);
@@ -12708,8 +12708,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_ROLLING_SOBAT:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, 1, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             frame = 5.0f;
@@ -12731,9 +12731,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_SPINNING_SOBAT:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         frame = 2.0f;
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(329);
@@ -12754,11 +12754,11 @@ void pl00::setSkill(int no, int isSubScreen) {
     case PL_SKILL_EXPERT_SOBAT:
         frame = 3.0f;
         if (Sys.m_Language == cSys::LANGUAGE_JP) {
-            setAttack1(m_AttackDamage[0], BLOW_HIGH_15, 45, SE_BLK_CORE, SE_NO_HIT);
-            setAttack2(m_AttackDamage[1], BLOW_HIGH_15, 45, SE_BLK_CORE, SE_NO_HIT);
+            setAttack1(m_AttackDamage[0], BLOW_HIGH_15, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
+            setAttack2(m_AttackDamage[1], BLOW_HIGH_15, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         } else {
-            setAttack1(m_AttackDamage[0], BLOW_HIGH_15, 1, SE_BLK_CORE, SE_NO_HIT);
-            setAttack2(m_AttackDamage[1], BLOW_HIGH_15, 1, SE_BLK_CORE, SE_NO_HIT);
+            setAttack1(m_AttackDamage[0], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
+            setAttack2(m_AttackDamage[1], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         }
         switch (level) {
         default:
@@ -12778,9 +12778,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_REVERSE_HELL_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         frame = 2.0f;
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(395);
@@ -12799,9 +12799,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_FLYING_KNEE:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10_2, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10_2, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         frame = 3.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT_10_2, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT_10_2, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(369);
@@ -12820,8 +12820,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_DASHING_SOBAT:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, 1, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(357);
@@ -12840,8 +12840,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_BARREL_ROLL_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, 15, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, 15, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK_STRONG2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK_STRONG2, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(349);
@@ -12860,8 +12860,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_HAYMAKER_1:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH, 45, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(41);
@@ -12880,8 +12880,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_HAYMAKER_2:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH, 1, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(41);
@@ -12921,8 +12921,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_FOREARM_SMASH_1:
     case PL_SKILL_FOREARM_SMASH_2:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH, 12, SE_BLK_CORE, SE_NO_HIT_HEAVY);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH, 12, SE_BLK_CORE, SE_NO_HIT_HEAVY);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH, DAMAGE_NO_BLOW_BACK_STRONG1, SE_BLK_CORE, SE_NO_HIT_HEAVY);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH, DAMAGE_NO_BLOW_BACK_STRONG1, SE_BLK_CORE, SE_NO_HIT_HEAVY);
         switch (level) {
         default:
             motion = DATA(377);
@@ -12982,7 +12982,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_ELBOW_VORTEX:
         setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_LIGHT, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(373);
@@ -13001,9 +13001,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_DOUBLE_SPIN_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         frame = 7.0f;
-        setAttack2(m_AttackDamage[1], BLOW_HIGH, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(182);
@@ -13042,8 +13042,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_ONE_TWO_PUNCH:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10_2, 10, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT_10_2, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(345);
@@ -13064,7 +13064,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_SUGAR_GENE_COMBO:
         setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_LIGHT, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(403);
@@ -13084,7 +13084,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_FLOATING_BUTTERFLY:
         setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_LIGHT, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(407);
@@ -13104,7 +13104,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_STINGING_BEE:
         setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_LIGHT, SE_BLK_CORE, SE_NO_HIT_LIGHT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(411);
@@ -13124,7 +13124,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_PUNCH_RUSH:
         setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_LIGHT, SE_BLK_CORE, SE_NO_HIT_LIGHT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(415);
@@ -13144,7 +13144,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_CHIN_MUSIC:
         setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_LIGHT, SE_BLK_CORE, SE_NO_HIT_LIGHT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(419);
@@ -13163,8 +13163,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_HIGH_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_KICK, 25, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_KICK, 25, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_KICK, DAMAGE_NO_BLOW_BACK_WEAK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_KICK, DAMAGE_NO_BLOW_BACK_WEAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(201);
@@ -13183,8 +13183,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_HIGH_CROSS_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_KICK, 25, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_KICK, 25, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_KICK, DAMAGE_NO_BLOW_BACK_WEAK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_KICK, DAMAGE_NO_BLOW_BACK_WEAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(365);
@@ -13223,9 +13223,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_RIGHT_HIGH_KNEE:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         frame = 4.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(448);
@@ -13304,8 +13304,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_STEP_BACK_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_KICK, 1, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_KICK, 1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_KICK, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_KICK, DAMAGE_NO_BLOW_BACK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(272);
@@ -13325,9 +13325,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         m_MutekiTime = 5.0f;
         break;
     case PL_SKILL_FIST_OF_JUSTICE:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         blend = 5.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 2, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(287);
@@ -13346,9 +13346,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_FIST_OF_GOD:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 14, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_BLOW_BACK_LIGHT, SE_BLK_CORE, SE_NO_HIT);
         blend = 5.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 14, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_BLOW_BACK_LIGHT, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(287);
@@ -13367,8 +13367,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_DRUNKEN_TWIST:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(452);
@@ -13389,8 +13389,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_DRUNKEN_FIST_1:
     case PL_SKILL_DRUNKEN_FIST_2:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(456);
@@ -13409,8 +13409,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_SIDE_SWIPE:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(476);
@@ -13450,8 +13450,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         m_SkillNoHitTime = 14;
         break;
     case PL_SKILL_ROCKET_UPPERCUT:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT, 10, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_UPRIGHT, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(484);
@@ -13491,8 +13491,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         m_SkillNoHitTime = 55;
         break;
     case PL_SKILL_TOE_TOUCH_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, 6, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, 6, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_HIGH_15, DAMAGE_NO_BLOW_BACK_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(464);
@@ -13511,8 +13511,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_DRUNKEN_FALL:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 6, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 6, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_BLOW_BACK_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_BLOW_BACK_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(468);
@@ -13552,8 +13552,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_OVERHEAD_BLOW:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(488);
@@ -13592,8 +13592,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_RIGHT_TWISTER:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(496);
@@ -13613,8 +13613,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         m_SkillNoHitTime = 11;
         break;
     case PL_SKILL_LEFT_TWISTER:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 5, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY_NO_DODGE, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(500);
@@ -13634,8 +13634,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         m_SkillNoHitTime = 16;
         break;
     case PL_SKILL_HALF_MOON_KICK:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT_LOW, 18, SE_BLK_CORE, SE_NO_HIT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT, 10, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT_LOW, DAMAGE_NO_SIDE_HEAVY1, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT_UPRIGHT, DAMAGE_NO_LAUNCH_BIG, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(504);
@@ -13656,9 +13656,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         break;
     case PL_SKILL_GUARD_BREAKER_1:
     case PL_SKILL_GUARD_BREAKER_2:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         frame = 4.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(591);
@@ -13677,9 +13677,9 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_GOD_BREAKER:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         frame = 4.0f;
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 45, SE_BLK_CORE, SE_NO_HIT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_GUARD_BREAK, SE_BLK_CORE, SE_NO_HIT);
         switch (level) {
         default:
             motion = DATA(591);
@@ -13722,8 +13722,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_GRANNY_SMACKER:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 3, SE_BLK_CORE, SE_NO_HIT_LIGHT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 3, SE_BLK_CORE, SE_NO_HIT_LIGHT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY_BREAK1, SE_BLK_CORE, SE_NO_HIT_LIGHT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY_BREAK1, SE_BLK_CORE, SE_NO_HIT_LIGHT);
         switch (level) {
         default:
             motion = DATA(544);
@@ -13742,8 +13742,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         break;
     case PL_SKILL_YES_MAN_KABLAAM:
-        setAttack1(m_AttackDamage[0], BLOW_FRONT, 4, SE_BLK_CORE, SE_NO_HIT_LIGHT);
-        setAttack2(m_AttackDamage[1], BLOW_FRONT, 4, SE_BLK_CORE, SE_NO_HIT_LIGHT);
+        setAttack1(m_AttackDamage[0], BLOW_FRONT, DAMAGE_NO_HEAVY_BREAK2, SE_BLK_CORE, SE_NO_HIT_LIGHT);
+        setAttack2(m_AttackDamage[1], BLOW_FRONT, DAMAGE_NO_HEAVY_BREAK2, SE_BLK_CORE, SE_NO_HIT_LIGHT);
         switch (level) {
         default:
             motion = DATA(548);
@@ -14945,19 +14945,19 @@ void pl00::setVib(u32 no) {
     }
     switch (no) {
     default:
-    case 0:
+    case VIB_SHORT:
         g_ps2.Pad_act_set(0x3FF0000, 0x40000 << Sys.m_FrameShift);
         break;
-    case 1:
+    case VIB_MIDDLE:
         g_ps2.Pad_act_set(0x3FF0000, 0x60000 << Sys.m_FrameShift);
         break;
-    case 2:
+    case VIB_LONG:
         g_ps2.Pad_act_set(0x3FF0000, 0xA0000 << Sys.m_FrameShift);
         break;
-    case 3:
+    case VIB_LONGEST:
         g_ps2.Pad_act_set(0x3FF0000, 0xE0000 << Sys.m_FrameShift);
         break;
-    case 4:
+    case VIB_WEAK:
         g_ps2.Pad_act_set(0x3280000, 0x20000 << Sys.m_FrameShift);
         break;
     }
@@ -15005,7 +15005,7 @@ void pl00::changePl03(int on) {
     m_MutekiTime = 15.0f;
     SetEffectPos(eEffDataType_Em52, eEffId_0B, 0, *m_pPos, 1.0f, -1);
     Snd.SeCall(SE_BLK_ROOM, 209, *this, 0, 0, 0, 0);
-    setVib(0);
+    setVib(VIB_SHORT);
     switch (on) {
     default:
     case 0:

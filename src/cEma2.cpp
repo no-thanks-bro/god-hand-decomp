@@ -390,38 +390,38 @@ void cEma2::checkDamage() {
             }
             m_MutekiTime = 3.0f;
             switch (m_pDamageTake->getDamageNo()) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
+            case DAMAGE_NO_BLOW_BACK:
+            case DAMAGE_NO_HEAVY:
+            case DAMAGE_NO_HEAVY_BREAK1:
+            case DAMAGE_NO_HEAVY_BREAK2:
+            case DAMAGE_NO_HEAVY_NO_DODGE:
+            case DAMAGE_NO_BLOW_BACK_NO_DODGE:
             case DAMAGE_NO_LIGHT:
             case DAMAGE_NO_LAUNCH:
             case DAMAGE_NO_LAUNCH_HIGH:
-            case 10:
-            case 11:
-            case 12:
+            case DAMAGE_NO_LAUNCH_BIG:
+            case DAMAGE_NO_LAUNCH_BIG_AIR:
+            case DAMAGE_NO_BLOW_BACK_STRONG1:
             case DAMAGE_NO_BLOW_FAR:
-            case 14:
-            case 15:
+            case DAMAGE_NO_BLOW_BACK_LIGHT:
+            case DAMAGE_NO_BLOW_BACK_STRONG2:
             case 16:
-            case 17:
-            case 18:
+            case DAMAGE_NO_SIDE_HEAVY2:
+            case DAMAGE_NO_SIDE_HEAVY1:
             case DAMAGE_NO_SLAM:
             case DAMAGE_NO_SLAM_NEXT:
             case DAMAGE_NO_SIDE1:
             case DAMAGE_NO_SIDE2:
             case DAMAGE_NO_SIDE_STRONG1:
             case DAMAGE_NO_SIDE_STRONG2:
-            case 25:
+            case DAMAGE_NO_BLOW_BACK_WEAK:
             case DAMAGE_NO_RUN:
             case DAMAGE_NO_RUN_SIDE:
             case DAMAGE_NO_LAUNCH_GOD:
             case DAMAGE_NO_BLOW_FAR_GOD:
             case DAMAGE_NO_BLOW_AWAY:
             case DAMAGE_NO_FLOAT:
-            case 32:
+            case DAMAGE_NO_FLOAT_SHORT:
             case DAMAGE_NO_FLAT:
             case DAMAGE_NO_ESCAPED:
             case DAMAGE_NO_KEEP_UP:
@@ -432,15 +432,15 @@ void cEma2::checkDamage() {
             case DAMAGE_NO_PUSH_OFF:
             case DAMAGE_NO_LYING:
             case DAMAGE_NO_MASH:
-            case 45:
+            case DAMAGE_NO_GUARD_BREAK:
             case DAMAGE_NO_OBJ_WEAK:
             case DAMAGE_NO_OBJ:
             case DAMAGE_NO_OBJ_BOMB:
             case 49:
             case DAMAGE_NO_WEAPON1:
             case DAMAGE_NO_WEAPON2:
-            case 52:
-            case 53:
+            case DAMAGE_NO_WEAPON1_SHOCK:
+            case DAMAGE_NO_WEAPON2_SHOCK:
             case DAMAGE_NO_THROWN:
                 isPlayer = 1;
                 break;

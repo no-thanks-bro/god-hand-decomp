@@ -44,6 +44,11 @@ public:
         MOVE_DIZZY,
         MOVE_CATCHED39
     };
+    /* type of setMoveBlow, setMoveToPlayer, setMoveBlow2 and setMoveTurnBlow: the sequence */
+    enum {
+        BLOW_NORMAL,
+        BLOW_LEVEL_MAX /* on the highest level of the game */
+    };
     /* m_Rno1 in R0_die. GUESS: the names, as in cEm32 */
     enum {
         DIE_MOTION,

@@ -18,24 +18,40 @@ enum DMG_KIND {
     DMG_KIND_NONE
 };
 
-/* m_DamageNo: what a blow does to the one it hits. GUESS: the names; the numbers between them have none yet */
+/* m_DamageNo: what a blow does to the one it hits. GUESS: the names; no blow has one of the numbers that are missing.
+   An enemy is weak while it staggers or is hit at the right moment (cEm00::SEQ_WEAK) */
 enum eDamageNo {
+    DAMAGE_NO_BLOW_BACK = 1, /* the enemy flies back; cEm00::R1_damageBlowBack */
+    DAMAGE_NO_HEAVY = 2, /* cEm00::R1_damageHeavy */
+    DAMAGE_NO_HEAVY_BREAK1 = 3, /* these two: as HEAVY, and they break a guard; PL_SKILL_GRANNY_SMACKER */
+    DAMAGE_NO_HEAVY_BREAK2 = 4, /* PL_SKILL_YES_MAN_KABLAAM */
+    DAMAGE_NO_HEAVY_NO_DODGE = 5, /* these two: as HEAVY and BLOW_BACK, but cEm00::ckDodge does not know them */
+    DAMAGE_NO_BLOW_BACK_NO_DODGE = 6,
     DAMAGE_NO_LIGHT = 7, /* a quick blow */
     DAMAGE_NO_LAUNCH = 8, /* the enemy flies up */
     DAMAGE_NO_LAUNCH_HIGH = 9, /* higher */
+    DAMAGE_NO_LAUNCH_BIG = 10, /* these two: with the effect of a strong blow, cEm00::R3_LAUNCH_BIG */
+    DAMAGE_NO_LAUNCH_BIG_AIR = 11, /* pl00::R1_airAttack */
+    DAMAGE_NO_BLOW_BACK_STRONG1 = 12, /* as BLOW_BACK; an enemy that is weak flies far back. 15 too */
     DAMAGE_NO_BLOW_FAR = 13, /* the enemy flies far back */
+    DAMAGE_NO_BLOW_BACK_LIGHT = 14, /* as BLOW_BACK, but it gives little heat */
+    DAMAGE_NO_BLOW_BACK_STRONG2 = 15,
+    DAMAGE_NO_SIDE_HEAVY2 = 17, /* these two: as SIDE2 and SIDE1, but an enemy that stays on its feet takes it as HEAVY */
+    DAMAGE_NO_SIDE_HEAVY1 = 18,
     DAMAGE_NO_SLAM = 19, /* pl00::R1_downBlow: down to the ground */
     DAMAGE_NO_SLAM_NEXT = 20, /* the next one of it */
     DAMAGE_NO_SIDE1 = 21, /* from the side; an enemy that is weak now goes down */
     DAMAGE_NO_SIDE2 = 22, /* from the other side */
     DAMAGE_NO_SIDE_STRONG1 = 23, /* also a normal enemy goes down, until level 4 */
     DAMAGE_NO_SIDE_STRONG2 = 24,
+    DAMAGE_NO_BLOW_BACK_WEAK = 25, /* as BLOW_BACK for an enemy that is weak, else as HEAVY */
     DAMAGE_NO_RUN = 26, /* pl00::R1_runAttack */
     DAMAGE_NO_RUN_SIDE = 27,
     DAMAGE_NO_LAUNCH_GOD = 28, /* these three as the numbers 9, 13 and 1; they give no heat */
     DAMAGE_NO_BLOW_FAR_GOD = 29,
     DAMAGE_NO_BLOW_AWAY = 30, /* these until 38: only the states pl00::R1_godHand.. use them. cEm00::R1_damageBlowAway */
     DAMAGE_NO_FLOAT = 31, /* cEm00::R1_damageFloat */
+    DAMAGE_NO_FLOAT_SHORT = 32, /* cEm00::R3_FLOAT_SHORT; no blow has it */
     DAMAGE_NO_FLAT = 33, /* cEm00::R1_damageFlat */
     DAMAGE_NO_ESCAPED = 34, /* cEm00::R1_damageEscaped */
     DAMAGE_NO_KEEP_UP = 35, /* it is hit again and again in the air */
@@ -47,41 +63,44 @@ enum eDamageNo {
     DAMAGE_NO_PUSH_OFF = 42, /* the player gets up or changes his state: nobody may be near */
     DAMAGE_NO_LYING = 43, /* pl00::R1_downAttack: only an enemy that lies */
     DAMAGE_NO_MASH = 44, /* pl00::R1_mashBlow; one point of energy is left */
+    DAMAGE_NO_GUARD_BREAK = 45, /* as LIGHT, and it breaks a guard */
     DAMAGE_NO_OBJ_WEAK = 46, /* these two: blows of objects and cEm00::setAreaBlow; 46 does nothing to a dead enemy */
     DAMAGE_NO_OBJ = 47,
     DAMAGE_NO_OBJ_BOMB = 48, /* as BOMB2, only cOmThrow and cOm60 */
     DAMAGE_NO_WEAPON1 = 50, /* pl00::R1_weaponAttack */
     DAMAGE_NO_WEAPON2 = 51, /* the stronger one of it */
+    DAMAGE_NO_WEAPON1_SHOCK = 52, /* the same two with OBJ_ID_OM79: another effect and sound, and the enemy staggers sooner */
+    DAMAGE_NO_WEAPON2_SHOCK = 53,
     DAMAGE_NO_THROWN = 54, /* something that the player has thrown */
-    DAMAGE_NO_PL_HEAVY = 0x37, /* from here on: blows that hit the player. pl00::R1_damageHeavy */
-    DAMAGE_NO_PL_HEAVY_SHOCK = 0x38, /* these two with another effect and sound */
-    DAMAGE_NO_PL_DOWN_SHOCK = 0x39,
-    DAMAGE_NO_PL_HEAVY_BLADE = 0x3A, /* these two: the sound of the weapons OBJ_ID_OM63 and OBJ_ID_OMB7 */
-    DAMAGE_NO_PL_DOWN_BLADE = 0x3B,
-    DAMAGE_NO_PL_HEAVY_STUN = 0x3C, /* brings him nearer to staggering */
-    DAMAGE_NO_PL_LIGHT = 0x3D, /* pl00::R1_damageLight */
-    DAMAGE_NO_PL_DOWN = 0x3E, /* pl00::R1_damageDown; the next ones with other motions */
-    DAMAGE_NO_PL_DOWN_RANDOM = 0x3F,
-    DAMAGE_NO_PL_HEAVY_STUN2 = 0x40, /* as PL_HEAVY_STUN */
-    DAMAGE_NO_PL_DOWN1 = 0x41,
-    DAMAGE_NO_PL_DOWN2 = 0x42,
-    DAMAGE_NO_PL_DOWN3 = 0x43,
-    DAMAGE_NO_PL_DOWN4 = 0x44,
-    DAMAGE_NO_PL_DOWN5 = 0x45,
-    DAMAGE_NO_PL_DOWN6 = 0x46,
-    DAMAGE_NO_BOMB1 = 0x48, /* these three: cEmManage::SetPlBombHit */
-    DAMAGE_NO_PL_DROP = 0x49, /* pl00::R1_damageDrop */
-    DAMAGE_NO_PL_SCREEN1 = 0x4A, /* these four: an effect covers the picture */
-    DAMAGE_NO_PL_SCREEN2 = 0x4B,
-    DAMAGE_NO_PL_SCREEN3 = 0x4C,
-    DAMAGE_NO_PL_SCREEN4 = 0x4D,
-    DAMAGE_NO_PL_TURN = 0x4E, /* pl00::R1_damageTurn */
-    DAMAGE_NO_PL03 = 0x50, /* the player becomes the other figure, pl03 */
-    DAMAGE_NO_DIZZY = 0x51, /* he staggers at once */
-    DAMAGE_NO_BOMB2 = 0x52,
-    DAMAGE_NO_FALLING = 0x53, /* an object falls on him; an enemy: as SLAM */
-    DAMAGE_NO_KILL = 0x54, /* takes 100 from the player, an enemy dies */
-    DAMAGE_NO_BOMB3 = 0x55
+    DAMAGE_NO_PL_HEAVY = 55, /* from here on: blows that hit the player. pl00::R1_damageHeavy */
+    DAMAGE_NO_PL_HEAVY_SHOCK = 56, /* these two with another effect and sound */
+    DAMAGE_NO_PL_DOWN_SHOCK = 57,
+    DAMAGE_NO_PL_HEAVY_BLADE = 58, /* these two: the sound of the weapons OBJ_ID_OM63 and OBJ_ID_OMB7 */
+    DAMAGE_NO_PL_DOWN_BLADE = 59,
+    DAMAGE_NO_PL_HEAVY_STUN = 60, /* brings him nearer to staggering */
+    DAMAGE_NO_PL_LIGHT = 61, /* pl00::R1_damageLight */
+    DAMAGE_NO_PL_DOWN = 62, /* pl00::R1_damageDown; the next ones with other motions */
+    DAMAGE_NO_PL_DOWN_RANDOM = 63,
+    DAMAGE_NO_PL_HEAVY_STUN2 = 64, /* as PL_HEAVY_STUN */
+    DAMAGE_NO_PL_DOWN1 = 65,
+    DAMAGE_NO_PL_DOWN2 = 66,
+    DAMAGE_NO_PL_DOWN3 = 67,
+    DAMAGE_NO_PL_DOWN4 = 68,
+    DAMAGE_NO_PL_DOWN5 = 69,
+    DAMAGE_NO_PL_DOWN6 = 70,
+    DAMAGE_NO_BOMB1 = 72, /* these three: cEmManage::SetPlBombHit */
+    DAMAGE_NO_PL_DROP = 73, /* pl00::R1_damageDrop */
+    DAMAGE_NO_PL_SCREEN1 = 74, /* these four: an effect covers the picture */
+    DAMAGE_NO_PL_SCREEN2 = 75,
+    DAMAGE_NO_PL_SCREEN3 = 76,
+    DAMAGE_NO_PL_SCREEN4 = 77,
+    DAMAGE_NO_PL_TURN = 78, /* pl00::R1_damageTurn */
+    DAMAGE_NO_PL03 = 80, /* the player becomes the other figure, pl03 */
+    DAMAGE_NO_DIZZY = 81, /* he staggers at once */
+    DAMAGE_NO_BOMB2 = 82,
+    DAMAGE_NO_FALLING = 83, /* an object falls on him; an enemy: as SLAM */
+    DAMAGE_NO_KILL = 84, /* takes 100 from the player, an enemy dies */
+    DAMAGE_NO_BOMB3 = 85
 };
 
 /* GUESS: the name; one collision of a cDamageUnit */
