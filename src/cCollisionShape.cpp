@@ -25,7 +25,6 @@ cCollisionUserData::Entry *cCollisionUserData::findFree() {
     return 0;
 }
 
-#include "cCollisionUnit.h"
 
 int cCollisionUserData::set(int key, void *p) {
     Entry *pEntry = find(key);

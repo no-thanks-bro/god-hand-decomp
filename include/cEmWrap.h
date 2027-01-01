@@ -24,7 +24,7 @@ public:
     void setSuspend(bool on);
     void setLockOff(bool on);
     void setDead();
-    int isDead(); /* also when there is no such enemy */
+    bool isDead(); /* also when there is no such enemy */
     void StartAction();
     void SetVital(int vital);
     void SetVitalMax(int vital);
@@ -33,7 +33,7 @@ public:
     void setDropItem(eObjId id);
     void setScrCollEnable(bool on);
     void SetRaderType(s8 type);
-    int CkActive();
+    bool CkActive();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 isStart, f32 time);
     int ckGoto();
     void SetKeepPos(const cVec &pos);

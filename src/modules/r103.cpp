@@ -184,7 +184,7 @@ static void taskBattle() {
         Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
         u32 i = 0;
         while (i < 1801) {
-            if (em2.isDead() == 1 || em3.isDead() == 1) {
+            if (em2.isDead() == true || em3.isDead() == true) {
                 break;
             }
             i++;
@@ -201,16 +201,16 @@ static void taskBattle() {
         Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
         while (1) {
             u32 num = 0;
-            if (em2.isDead() == 1) {
+            if (em2.isDead() == true) {
                 num++;
             }
-            if (em3.isDead() == 1) {
+            if (em3.isDead() == true) {
                 num++;
             }
-            if (em6.isDead() == 1) {
+            if (em6.isDead() == true) {
                 num++;
             }
-            if (em7.isDead() == 1) {
+            if (em7.isDead() == true) {
                 num++;
             }
             if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_VOICE) && num >= 2) {
@@ -232,7 +232,7 @@ static void taskBattle() {
         em5.setLockOff(false);
         Snd.SeCall(SE_BLK_ROOM, 52, -1, -1, 0, 0);
         while (1) {
-            if (em2.isDead() == 1 && em3.isDead() == 1 && em6.isDead() == 1 && em7.isDead() == 1 && em4.isDead() == 1 && em5.isDead() == 1) {
+            if (em2.isDead() == true && em3.isDead() == true && em6.isDead() == true && em7.isDead() == true && em4.isDead() == true && em5.isDead() == true) {
                 break;
             }
             time++;
@@ -279,7 +279,7 @@ static void taskBattle() {
             em9.setSuspend(true);
             Sce()->endSoftEvent();
             while (1) {
-                if (em8.isDead() == 1 && em9.isDead() == 1) {
+                if (em8.isDead() == true && em9.isDead() == true) {
                     break;
                 }
                 Sce()->sleep(1);
@@ -307,7 +307,7 @@ static void taskBattle() {
     Sce()->endSoftEvent();
     getCockpit()->m_MiddleBoss.m_Flag |= cCockMiddleBoss::FLAG_SHOW;
     while (1) {
-        if (em0.isDead() == 1 && em1.isDead() == 1) {
+        if (em0.isDead() == true && em1.isDead() == true) {
             break;
         }
         Sce()->sleep(1);

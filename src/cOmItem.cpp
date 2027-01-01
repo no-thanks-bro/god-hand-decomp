@@ -204,7 +204,7 @@ void cOmItem::R0_wait() {
         }
         break;
     case STEP_BLOCK:
-        if (m_BlockObj == 0 || Sce()->isOmBreak(m_BlockObj) == 1) {
+        if (m_BlockObj == 0 || Sce()->isOmBreak(m_BlockObj) == true) {
             m_Rno2++;
         }
         m_Speed.x = 0.0f;

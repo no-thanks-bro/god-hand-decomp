@@ -100,7 +100,7 @@ void cR803::checkBattle() {
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     getCockpit()->m_MiddleBoss.roomInit();
     while (1) {
-        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_LEADER_COMES) && (em1.isDead() == 1 || em2.isDead() == 1)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_LEADER_COMES) && (em1.isDead() == true || em2.isDead() == true)) {
             bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_LEADER_COMES);
             boss.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         }

@@ -204,7 +204,7 @@ public:
     void CannonGameMode(u32 mode);
     void SetCannonReflect(u8 on);
     void SetCannonDamage();
-    int ckMotionCam();
+    bool ckMotionCam();
     int CkSubScreen();
     void setPaper();
     void setIgnition(const cVec &pos, f32 angY);
@@ -413,7 +413,7 @@ public:
     void throwWeapon(cOmWeapon *pWeapon);
     cOmThrow *searchThrowObj();
     void takeThrowObj();
-    int isEventStartOk(); /* he does nothing that a scene must wait for */
+    bool isEventStartOk(); /* he does nothing that a scene must wait for */
     void setOmBE(int type, u32 no); /* sends a cOmbe from him, OMBE_TYPE_41 to 47; no: which one of several */
     int isComboEnd(int no); /* the combination no has reached its last blow */
     void setJumpActBtn();

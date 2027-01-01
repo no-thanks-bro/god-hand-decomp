@@ -159,7 +159,7 @@ void cR505::Move() {
 
 /* shows the floor when the player comes near it */
 void cR505::ElectricDemoTask(cR505 *pRoom) {
-    while (g_SceAt.isHit(AT_DEMO, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_DEMO, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();

@@ -64,7 +64,7 @@ void R806Move() {
 }
 
 void cR806::checkEvent32() {
-    while (g_SceAt.isHit(AT_OPENING, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_OPENING, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     displayScrollLayer(LAYER_OLIVIA_0, false);
@@ -107,7 +107,7 @@ void cR806::checkBattle() {
     }
     getCockpit()->m_BossBar.m_NameNo = 8;
     Snd.SetBgmState(BGM_STATE_2);
-    while (boss.isDead() != 1) {
+    while (boss.isDead() != true) {
         Sce()->sleep(1);
     }
     Sce()->sleep(30);

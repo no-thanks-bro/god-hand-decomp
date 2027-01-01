@@ -31,15 +31,17 @@ Sample: `random.seed(20270101)`, 24 files of `src/`, 16 of `src/modules/`, one f
 | `999999.9f` as the time of `setGoto`: `EM00_GOTO_NO_LIMIT`; the largest `f32`: `FLT_MAX` | 172 |
 | `/* 0x308: text` beside `/* 0x308 text`: without the colon | 759 |
 | members whose comments did not stand in one column | 1,711 lines |
+| `cEm00.cpp`: `setRno` 21, pointers with `p` 4 (and one in `pl00.cpp`), angles 12 (three decimals of a joint stay, they are no round angle) | 37 |
+| `f() == true` where `f` returned `int`: the function returns `bool` (`isDead`, `CkActive`, `CkDevilEvent`, `isHit`, `HitCheck`, `isEventStartOk`, `isCamEnd`, `isOmBreak`, `IsRoomSilent`, `ckMotionCam`, `cDataManager::isLoaded`). For `isHit` the game proves it: an inline `bool isInFront()` of the machines takes three casts to `u8` away | 11 functions |
+| `== 1`, `== 0` on functions that return `bool`: `== true` where the game compares, else `f()` / `!f()` | about 150 |
+| a header included twice in one file | 8 |
 
 ## Not done
 
 | kind | places | why |
 | --- | --- | --- |
-| `m_Rno0` to `m_Rno3` written out | 23 | 22 in `cEm00` (lane 8 worked there); `cOl22::setOpen`: other code |
+| `m_Rno0` to `m_Rno3` written out | 2 | `cOl22::setOpen` and the last of `cEm00::setGotoAwayDanger`: other code |
 | `m_Rno1` to `m_Rno3` (239) and other parts of the four | 290 | `setRno` sets all four; no function for three is known |
-| in `cEm00.cpp`: pointers without `p`, angles as decimals | 4 / 12 | the same scripts after lane 8 |
-| `f() == true` where `f` returns `int`, `== 1` where it returns `bool` | about 55 / 32 | goes with the audit of `== true` |
 | flags as bare numbers (`m_Flag & 0x8`, `bitOn(x, 7)`) | 580 | another lane has the masks |
 | `(eIdNo)1`: groups of a picture's file without a name | 24 | each needs a look at the picture |
 | `unsigned char`, `short`, `float` in the sound code and the libraries | 760 | one style inside of these files |

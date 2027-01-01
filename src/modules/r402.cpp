@@ -79,7 +79,7 @@ void cR402::checkEmSetG1() {
 }
 
 void cR402::checkEmSetG0() {
-    while (g_RoomSave.getFree(FREE_DEAD_NUM) < 4 || Sce()->isEventStartOk() != 1) {
+    while (g_RoomSave.getFree(FREE_DEAD_NUM) < 4 || Sce()->isEventStartOk() != true) {
         Sce()->sleep(1);
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);

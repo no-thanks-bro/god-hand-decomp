@@ -8,9 +8,9 @@ cObj::cObj() {
 
 cObj::~cObj() {
     if (m_Id) {
-        if (g_EmdManager.isLoaded((eObjId)m_Id) == 1) {
+        if (g_EmdManager.isLoaded((eObjId)m_Id) == true) {
             g_EmdManager.release((eObjId)m_Id, false);
-        } else if (g_DataManager.isLoaded((eObjId)m_Id) == 1) {
+        } else if (g_DataManager.isLoaded((eObjId)m_Id) == true) {
             g_DataManager.release((eObjId)m_Id, false);
         }
     }

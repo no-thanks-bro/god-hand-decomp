@@ -119,7 +119,7 @@ static void checkBattle() {
     em0.setDropItem(OBJ_ID_ITEM_GOLD_200);
     em1.setDropItem(OBJ_ID_ITEM_GOLD_500);
     em2.setDropItem(OBJ_ID_ITEM_GOLD_1000);
-    while (em2.isDead() != 1) {
+    while (em2.isDead() != true) {
         Sce()->sleep(1);
     }
     Sce()->sleep(30);

@@ -110,7 +110,7 @@ void cR405::startEvent4c() {
 
 void cR405::checkGateOpen() {
     Sce()->sleep(1);
-    while (g_RoomSave.getFree(FREE_DEAD_NUM) < 8 || Sce()->isEventStartOk() != 1) {
+    while (g_RoomSave.getFree(FREE_DEAD_NUM) < 8 || Sce()->isEventStartOk() != true) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_GATE;

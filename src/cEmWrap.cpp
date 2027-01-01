@@ -72,9 +72,9 @@ void cEmWrap::setDead() {
     }
 }
 
-int cEmWrap::isDead() {
+bool cEmWrap::isDead() {
     if (!searchEm()) {
-        return 1;
+        return true;
     }
     return m_pEm->checkDeadFlag();
 }
@@ -133,9 +133,9 @@ void cEmWrap::SetRaderType(s8 type) {
     }
 }
 
-int cEmWrap::CkActive() {
+bool cEmWrap::CkActive() {
     if (!searchEm() || strcmp("cEm00", m_pEm->m_pClassName) != 0) {
-        return 0;
+        return false;
     }
     return ((cEm00 *)m_pEm)->CkActive();
 }

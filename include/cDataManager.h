@@ -76,7 +76,7 @@ public:
     void systemInit(cHeap *pHeap);
     void move();
     void *loadWait(eObjId id, cHeap &heap, bool use); /* other tasks run meanwhile; use: it counts as used at once */
-    int isLoaded(eObjId id);
+    bool isLoaded(eObjId id);
     void *seeDataAddress(eObjId id); /* 0 when it is not there */
     void *getDataAddress(eObjId id); /* the same, and it counts as used */
     void loadSeWait(eObjId id, eObjId seId, u32 flag);

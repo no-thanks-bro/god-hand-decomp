@@ -24,13 +24,9 @@
 #include "cOmbb.h"
 #include "cOmbe.h"
 #include "cOmWeapon.h"
-#include "cOmbb.h"
 #include "cActionButton.h"
 #include "cCamManager.h"
-#include "cEm63.h"
-#include "cEm66.h"
 #include "cPlBase.h"
-#include "pl00.h"
 #include "cSceAtManager.h"
 #include "espSys.h"
 #include "mesh.h"
@@ -42,7 +38,6 @@
 #include "fpu.h"
 #include "math.h"
 #include "cCamera.h"
-#include "cCamManager.h"
 #include "cCollisionSolidManage.h"
 #include "cDamageUnit.h"
 #include "stageData.h"
@@ -4954,10 +4949,7 @@ void cEm00::Move() {
     if (m_Rno0 != R0_DIE) {
         if (m_pPos->y < Getplayer()->m_pPos->y - 50.0f) {
             m_Hp = 0;
-            m_Rno0 = R0_DIE;
-            m_Rno1 = R1_DIE_VANISH;
-            m_Rno2 = 0;
-            m_Rno3 = 1;
+            setRno(this, R0_DIE, R1_DIE_VANISH, 0, 1);
         }
     }
     if (m_SeqFlag & SEQ_MARK) {
@@ -11655,7 +11647,7 @@ void cEm00::R1_walk() {
             switch (m_EmKind) {
             case OBJ_ID_EM64:
                 distSq = 1.0f;
-                if (m_PlayerAng < 0.34906584f) {
+                if (m_PlayerAng < RAD(20.0f)) {
                     distSq = 9.0f;
                 }
                 break;
@@ -11975,7 +11967,7 @@ void cEm00::R1_run() {
         switch (m_EmKind) {
         case OBJ_ID_EM64:
             distSq = 1.0f;
-            if (m_PlayerAng < 0.34906584f) {
+            if (m_PlayerAng < RAD(20.0f)) {
                 distSq = 9.0f;
             }
             break;
@@ -12042,33 +12034,33 @@ void cEm00::R1_run() {
 }
 
 /* GUESS: the name. The higher the level, the larger m_NearerNum may be */
-static inline int canAttackAtLevel(const cEm00 *em) {
+static inline int canAttackAtLevel(const cEm00 *pEm) {
     int ret = 1;
 
     switch (CoreSave.getGameLevel()) {
     case GAME_LEVEL_1:
     default:
-        if (em->m_NearerNum >= 1) {
+        if (pEm->m_NearerNum >= 1) {
             ret = 0;
         }
         break;
     case GAME_LEVEL_2:
-        if (em->m_NearerNum >= 2) {
+        if (pEm->m_NearerNum >= 2) {
             ret = 0;
         }
         break;
     case GAME_LEVEL_3:
-        if (em->m_NearerNum >= 3) {
+        if (pEm->m_NearerNum >= 3) {
             ret = 0;
         }
         break;
     case GAME_LEVEL_4:
-        if (em->m_NearerNum >= 3) {
+        if (pEm->m_NearerNum >= 3) {
             ret = 0;
         }
         break;
     case GAME_LEVEL_MAX:
-        if (em->m_NearerNum >= 100) {
+        if (pEm->m_NearerNum >= 100) {
             ret = 0;
         }
         break;
@@ -13743,18 +13735,18 @@ void cEm00::R1_dashBlow() {
 
 /* GUESS: the name. In an attack m_WorkI[0] is the time while he turns to the player;
    it is shorter at the lower levels */
-static inline void scaleTurnTime(cEm00 *em) {
+static inline void scaleTurnTime(cEm00 *pEm) {
     switch (CoreSave.getGameLevel()) {
     case GAME_LEVEL_1:
     default:
-        em->m_WorkI[0] = (int)(em->m_WorkI[0] * 0.75f);
+        pEm->m_WorkI[0] = (int)(pEm->m_WorkI[0] * 0.75f);
         break;
     case GAME_LEVEL_2:
-        em->m_WorkI[0] = (int)(em->m_WorkI[0] * 0.8f);
+        pEm->m_WorkI[0] = (int)(pEm->m_WorkI[0] * 0.8f);
         break;
     case GAME_LEVEL_3:
     case GAME_LEVEL_4:
-        em->m_WorkI[0] = (int)(em->m_WorkI[0] * 0.9f);
+        pEm->m_WorkI[0] = (int)(pEm->m_WorkI[0] * 0.9f);
         break;
     case GAME_LEVEL_MAX:
         break;
@@ -34115,7 +34107,7 @@ void cEm00::R1_floatShoot() {
         break;
     }
     speed = capVu0Sin(m_WorkTime[3]) * 0.02f;
-    m_WorkTime[3] += m_MotionSpeed * 0.17453292f;
+    m_WorkTime[3] += m_MotionSpeed * RAD(10.0f);
     m_WorkTime[3] = Adjust_theta(m_WorkTime[3]);
     m_pPos->y += speed * m_MotionSpeed;
 }
@@ -34239,7 +34231,7 @@ void cEm00::R1_floatRapidShoot() {
         break;
     }
     speed = capVu0Sin(m_WorkTime[3]) * 0.02f;
-    m_WorkTime[3] += m_MotionSpeed * 0.17453292f;
+    m_WorkTime[3] += m_MotionSpeed * RAD(10.0f);
     m_WorkTime[3] = Adjust_theta(m_WorkTime[3]);
     m_pPos->y += speed * m_MotionSpeed;
 }
@@ -42359,15 +42351,15 @@ void cEm00::R1_damagePulled() {
             *m_pPos += dir;
         }
         cVec ground;
-        AK_HIT_INFO *info;
+        AK_HIT_INFO *pInfo;
         f32 y;
         m_FloorAttr = 0;
         m_GroundNormal.x = 0.0f;
         m_GroundNormal.y = 1.0f;
         m_GroundNormal.z = 0.0f;
-        if (ChkCollScrGround(*this, 10.0f, &ground, &m_GroundNormal, &info)) {
+        if (ChkCollScrGround(*this, 10.0f, &ground, &m_GroundNormal, &pInfo)) {
             y = ground.y;
-            m_FloorAttr = info->m_Material;
+            m_FloorAttr = pInfo->m_Material;
         } else {
             y = m_pPos->y - 10.0f;
             m_GroundNormal.x = 0.0f;
@@ -43691,7 +43683,7 @@ void cEm00::R1_damageJumpOut() {
                 m_WorkVec[1] = *pHit->m_pPos;
             }
         }
-        m_Rot.y += (fRand1_1() * 0.5235988f);
+        m_Rot.y += (fRand1_1() * (PI / 6.0f));
         m_Rot.y = Adjust_theta(m_Rot.y);
         m_Rno2++;
     case 1:
@@ -44695,7 +44687,7 @@ void cEm00::R1_damageFloat() {
         } else {
             cParts *pParts = getParts(0);
             if (pParts) {
-                pParts->m_Rot.z += 1.3962634f;
+                pParts->m_Rot.z += RAD(80.0f);
                 pParts->m_Rot.z = Adjust_theta(pParts->m_Rot.z);
             }
         }
@@ -49275,13 +49267,13 @@ void cEm00::createChild(eObjId id) {
         pos.x = -12.02f;
         pos.y = 5.862f;
         pos.z = -24.78f;
-        ang = 1.3089969f;
+        ang = RAD(75.0f);
         break;
     case OBJ_ID_EM03:
         pos.x = 10.1f;
         pos.y = 6.46f;
         pos.z = -20.94f;
-        ang = -1.2566371f;
+        ang = -RAD(72.0f);
         break;
     }
     SET_EM_DATA data;
@@ -50333,13 +50325,13 @@ void cEm00::setAreaBlow(u32 type) {
 }
 
 /* GUESS: the name */
-static inline void setCounterBlowRadius(cEm00 *em, f32 radius) {
-    em->m_pBlowAround->setDamageNo(DAMAGE_NO_PL_DROP);
-    em->m_pBlowAround->SetDamageCollRadius(em->m_BlowAroundColl, radius);
-    em->m_pBlowAround->m_Damage = 0;
-    em->m_pBlowAround->SetDamageCollActive(true);
-    em->m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
-    em->m_pBlowAround->setHandOn(-1, 0);
+static inline void setCounterBlowRadius(cEm00 *pEm, f32 radius) {
+    pEm->m_pBlowAround->setDamageNo(DAMAGE_NO_PL_DROP);
+    pEm->m_pBlowAround->SetDamageCollRadius(pEm->m_BlowAroundColl, radius);
+    pEm->m_pBlowAround->m_Damage = 0;
+    pEm->m_pBlowAround->SetDamageCollActive(true);
+    pEm->m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
+    pEm->m_pBlowAround->setHandOn(-1, 0);
 }
 
 void cEm00::setCounterBlow() {
@@ -52770,7 +52762,7 @@ int cEm00::ckTurnOrBlow(int a) {
     if (m_EmKind == OBJ_ID_EM6A) {
         return 0;
     }
-    if (a == 0 && m_PlayerAngAbs < 1.3089969f) {
+    if (a == 0 && m_PlayerAngAbs < RAD(75.0f)) {
         return 0;
     }
     if (!(m_Flag & FLAG_SEE_PLAYER)) {
@@ -52782,7 +52774,7 @@ int cEm00::ckTurnOrBlow(int a) {
     if (CoreSave.getGameLevel() < GAME_LEVEL_MAX) {
         switch (m_EmKind) {
         default:
-            if (m_PlayerAngAbs > 1.3089969f && (irand() & 1)) {
+            if (m_PlayerAngAbs > RAD(75.0f) && (irand() & 1)) {
                 m_Flag2 |= FLAG2_SEARCH;
                 setRno(this, R0_ACT, R1_TURN, 0, R3_TURN_ONLY);
                 return 1;
@@ -52796,7 +52788,7 @@ int cEm00::ckTurnOrBlow(int a) {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_PlayerAngAbs > 1.3089969f && m_TgtDistSq > 49.0f) {
+            if (m_PlayerAngAbs > RAD(75.0f) && m_TgtDistSq > 49.0f) {
                 m_Flag2 |= FLAG2_SEARCH;
                 setRno(this, R0_ACT, R1_TURN, 0, R3_TURN_ONLY);
                 return 1;
@@ -52806,7 +52798,7 @@ int cEm00::ckTurnOrBlow(int a) {
             if (m_Flag2 & FLAG2_SEPARATED) {
                 return 0;
             }
-            if (m_PlayerAngAbs > 1.3089969f && (irand() & 1)) {
+            if (m_PlayerAngAbs > RAD(75.0f) && (irand() & 1)) {
                 m_Flag2 |= FLAG2_SEARCH;
                 setRno(this, R0_ACT, R1_TURN, 0, R3_TURN_ONLY);
                 return 1;
@@ -52906,10 +52898,7 @@ int cEm00::ckR700FloorAction() {
     if (m_BurrowWait > 0.0f) {
         return 0;
     }
-    m_Rno0 = R0_ACT;
-    m_Rno1 = R1_BURROW;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_ACT, R1_BURROW, 0, 0);
     return 1;
 }
 
@@ -55245,10 +55234,7 @@ int cEm00::setGotoAwayDanger() {
     case OBJ_ID_EM51:
     case OBJ_ID_EM78:
     case OBJ_ID_EM79:
-        m_Rno0 = R0_ACT;
-        m_Rno1 = R1_BRACE_BOMB;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_ACT, R1_BRACE_BOMB, 0, 0);
         return 1;
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
@@ -56751,10 +56737,7 @@ int cEm00::setGotoWeapon() {
         }
         pWeapon->reserve();
         setGoto(*pWeapon->m_pPos, EM00_GOTO_WEAPON, 0, 300.0f);
-        m_Rno0 = R0_ACT;
-        m_Rno1 = R1_GOTO;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_ACT, R1_GOTO, 0, 0);
         return 1;
     }
     return 0;
@@ -57491,12 +57474,12 @@ void cEm00::onDead() {
     int work[8]; /* not used */
 }
 
-int cEm00::CkDevilEvent() {
+bool cEm00::CkDevilEvent() {
     if (m_Rno0 != R0_ACT) {
-        return 0;
+        return false;
     }
     if (m_Rno1 != R1_APPEAR) {
-        return 0;
+        return false;
     }
     return m_Rno2 >= 2;
 }
@@ -57508,10 +57491,7 @@ void cEm00::setSitChair(const cVec &pos, f32 ang) {
     *m_pPos = m_PosOld;
     m_Rot.y = ang;
     m_Set.m_AppPattern = APP_SIT;
-    m_Rno0 = R0_ACT;
-    m_Rno1 = R1_WAIT;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_ACT, R1_WAIT, 0, 0);
 }
 
 void cEm00::clearNoMove() {
@@ -57975,10 +57955,7 @@ void cEm00::setGuard(u8 a) {
     if (m_EmKind == OBJ_ID_EM79) {
         dropWeapon();
     }
-    m_Rno0 = R0_ACT;
-    m_Rno1 = R1_GUARD;
-    m_Rno2 = 0;
-    m_Rno3 = a;
+    setRno(this, R0_ACT, R1_GUARD, 0, a);
     if (a) {
         Snd.SeCall(SE_BLK_CORE, 124, *this, 0, 0, 0, 0);
     }
@@ -58290,10 +58267,7 @@ int cEm00::ckR700Area() {
     }
     m_StateVec = pos;
     m_StateVec2.z = radius;
-    m_Rno0 = R0_ACT;
-    m_Rno1 = R1_TOTTER_AT_EDGE;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_ACT, R1_TOTTER_AT_EDGE, 0, 0);
     return 1;
 }
 
@@ -58305,35 +58279,20 @@ int cEm00::ckR403Pair() {
     if (g_EmManage.m_pEm08->m_Hp <= 0) {
         return 0;
     }
-    m_Rno0 = R0_ACT;
-    m_Rno1 = R1_JUMP_TO_PARTNERS;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_ACT, R1_JUMP_TO_PARTNERS, 0, 0);
     return 1;
 }
 
 void cEm00::setNextAfterDamage() {
     if (m_Hp <= 0) {
         if (m_Flag2 & FLAG2_DIE_VANISH) {
-            m_Rno0 = R0_DIE;
-            m_Rno1 = R1_DIE_VANISH;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DIE, R1_DIE_VANISH, 0, 0);
         } else if (m_Set.m_Flag & SET_FLAG_DEVIL_EVENT) {
-            m_Rno0 = R0_DIE;
-            m_Rno1 = R1_DIE_DEVIL_EVENT;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DIE, R1_DIE_DEVIL_EVENT, 0, 0);
         } else if (createDevil(SET_FLAG_LIE, 0)) {
-            m_Rno0 = R0_DIE;
-            m_Rno1 = R1_DIE_VANISH;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DIE, R1_DIE_VANISH, 0, 0);
         } else {
-            m_Rno0 = R0_DIE;
-            m_Rno1 = R1_DIE_LYING;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DIE, R1_DIE_LYING, 0, 0);
         }
         return;
     }
@@ -58341,26 +58300,17 @@ void cEm00::setNextAfterDamage() {
         return;
     }
     if (checkFall() || m_FallTime > 0.0f) {
-        m_Rno0 = R0_DAMAGE;
-        m_Rno1 = R1_DAMAGE_RECOVER;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DAMAGE, R1_DAMAGE_RECOVER, 0, 0);
         m_MutekiTime = 5.0f;
         return;
     }
     switch (m_EmKind) {
     default:
         if (m_IsStrong && !isDizzy() && m_TgtDistSq < 2.5f * 2.5f && (irand() & 3)) {
-            m_Rno0 = R0_DAMAGE;
-            m_Rno1 = R1_DAMAGE_RECOVER;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DAMAGE, R1_DAMAGE_RECOVER, 0, 0);
             m_MutekiTime = 5.0f;
         } else {
-            m_Rno0 = R0_DAMAGE;
-            m_Rno1 = R1_DAMAGE_STAND_UP;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DAMAGE, R1_DAMAGE_STAND_UP, 0, 0);
         }
         break;
     case OBJ_ID_EM23:
@@ -58368,24 +58318,15 @@ void cEm00::setNextAfterDamage() {
     case OBJ_ID_EM64:
     case OBJ_ID_EM65:
     case OBJ_ID_EM6A:
-        m_Rno0 = R0_DAMAGE;
-        m_Rno1 = R1_DAMAGE_STAND_UP;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DAMAGE, R1_DAMAGE_STAND_UP, 0, 0);
         break;
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
         if (isDizzy()) {
-            m_Rno0 = R0_DAMAGE;
-            m_Rno1 = R1_DAMAGE_STAND_UP;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DAMAGE, R1_DAMAGE_STAND_UP, 0, 0);
         } else {
-            m_Rno0 = R0_DAMAGE;
-            m_Rno1 = R1_DAMAGE_LIE;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DAMAGE, R1_DAMAGE_LIE, 0, 0);
         }
         break;
     }
@@ -58393,10 +58334,7 @@ void cEm00::setNextAfterDamage() {
 
 void cEm00::setR302Switch() {
     if (isKind(OBJ_ID_EM52)) {
-        m_Rno0 = R0_ACT;
-        m_Rno1 = R1_R302_SWITCH;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_ACT, R1_R302_SWITCH, 0, 0);
     }
 }
 
@@ -58752,18 +58690,12 @@ void cEm00::offSunglass(bool a) {
 }
 
 void cEm00::setR608EventEnd() {
-    m_Rno0 = R0_ACT;
-    m_Rno1 = R1_R608_EVENT_END;
-    m_Rno2 = 4;
-    m_Rno3 = 0;
+    setRno(this, R0_ACT, R1_R608_EVENT_END, 4, 0);
 }
 
 void cEm00::setEm65Separate() {
     m_MutekiTime = 3.0f;
-    m_Rno0 = R0_ACT;
-    m_Rno1 = R1_EM65_SEPARATE;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_ACT, R1_EM65_SEPARATE, 0, 0);
 }
 
 void cEm00::setNeckMoveOff() {

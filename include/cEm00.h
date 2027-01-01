@@ -901,7 +901,7 @@ public:
     bool isClothWind(); /* GUESS: the name; for the kind OBJ_ID_EM11 only: cEm12 blows its cloth up */
     void GetPlMotion(EM00_PLMOT_TYPE type, f32 blend, f32 frame);
     int ckDown();
-    int CkDevilEvent();
+    bool CkDevilEvent();
     void setSitChair(const cVec &pos, f32 ang);
     void setDevilFlag();
     void setDevilEventFlag();

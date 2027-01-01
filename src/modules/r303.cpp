@@ -126,7 +126,7 @@ static void checkDance() {
 
 static void checkBossDead() {
     cEmWrap boss(0);
-    while (boss.isDead() != 1) {
+    while (boss.isDead() != true) {
         Sce()->sleep(1);
     }
     Sce()->sleep(30);

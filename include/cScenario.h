@@ -66,12 +66,12 @@ public:
 
     void startSoftEvent(eSoftEventType type);
     void endSoftEvent();
-    int isEventStartOk();
+    bool isEventStartOk();
     void waitEventStartOk();
     int setCam(const char *name);
     int setCam(u32 *data); /* 0: there is no such camera */
     void resetCam();
-    int isCamEnd();
+    bool isCamEnd();
     void waitCam();
     /* a message (0xFFFF: none) and a camera (0: none), while the rest stands still.
        asTask: in a task of its own, no; noWait: it is over at once */
@@ -100,11 +100,11 @@ public:
     int checkSkip(); /* GUESS: the name; the player ends a scene of the room with a button */
     SCE_ROOM_DATA *getRoomData(u16 room); /* 0 when the table does not have it */
     void setOmSuspend(bool on);
-    int isOmBreak(cOmBase *pOm);
-    int isOmBreak(const char *name);
-    int isOmBreak(u64 name);
-    int isOmBreak(u16 room, const char *name);
-    int isOmBreak(u16 room, u64 name);
+    bool isOmBreak(cOmBase *pOm);
+    bool isOmBreak(const char *name);
+    bool isOmBreak(u64 name);
+    bool isOmBreak(u16 room, const char *name);
+    bool isOmBreak(u16 room, u64 name);
     void setOmBreak(const char *name);
     void setOmBreak(u64 name);
 

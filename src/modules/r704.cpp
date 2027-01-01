@@ -95,7 +95,7 @@ static void taskBattle() {
                 Sce()->endSoftEvent();
             }
         }
-        if (boss.isDead() == 1) {
+        if (boss.isDead() == true) {
             break;
         }
         Sce()->sleep(1);

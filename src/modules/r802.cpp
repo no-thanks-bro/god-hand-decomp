@@ -81,7 +81,7 @@ void cR802::checkBattle1stArea() {
     {
         cEmWrap em0(3);
         cEmWrap em1(4);
-        while (em0.isDead() != 1 && em1.isDead() != 1) {
+        while (em0.isDead() != true && em1.isDead() != true) {
             Sce()->sleep(1);
         }
         em0.m_No = 5;
@@ -101,7 +101,7 @@ void cR802::checkBattle1stArea() {
             Sce()->endSoftEvent();
         }
     }
-    while (Room()->getEmNum() || Sce()->isEventStartOk() != 1) {
+    while (Room()->getEmNum() || Sce()->isEventStartOk() != true) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR_1ST;
@@ -180,7 +180,7 @@ void cR802::checkBattle2ndArea() {
         cEmWrap em(emNo[i]);
         em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     }
-    while (Room()->getEmNum() || Sce()->isEventStartOk() != 1) {
+    while (Room()->getEmNum() || Sce()->isEventStartOk() != true) {
         Sce()->sleep(1);
     }
     Sce()->sleep(30);

@@ -348,11 +348,14 @@ void cScenario::endSoftEvent() {
     bitOff(m_Task.m_StopFlag, STOP_SOFT_EVENT);
 }
 
-int cScenario::isEventStartOk() {
+bool cScenario::isEventStartOk() {
     if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_UNPLAYABLE)) {
-        return 0;
+        return false;
     }
-    return ((pl00 *)Getplayer())->isEventStartOk() != 0;
+    if (!((pl00 *)Getplayer())->isEventStartOk()) {
+        return false;
+    }
+    return true;
 }
 
 void cScenario::waitEventStartOk() {
@@ -390,15 +393,15 @@ void cScenario::resetCam() {
     m_CamSet = 0;
 }
 
-int cScenario::isCamEnd() {
+bool cScenario::isCamEnd() {
     if (!m_CamSet) {
-        return 1;
+        return true;
     }
     if (CamManager.m_MotCamera.m_Flag & (1 << cMotCamera::FLAG_END)) {
         m_CamSet = 0;
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 void cScenario::waitCam() {
@@ -757,32 +760,32 @@ void cScenario::setOmSuspend(bool on) {
     }
 }
 
-int cScenario::isOmBreak(cOmBase *pOm) {
+bool cScenario::isOmBreak(cOmBase *pOm) {
     if (!pOm) {
-        return 1;
+        return true;
     }
-    if (g_RoomSave.isOmBreak(pOm->m_SaveName) == 1) {
-        return 1;
+    if (g_RoomSave.isOmBreak(pOm->m_SaveName) == true) {
+        return true;
     }
     if (bitTest(pOm->m_OmStat, cOmBase::OM_STAT_NO_BREAK)) {
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
-int cScenario::isOmBreak(const char *name) {
+bool cScenario::isOmBreak(const char *name) {
     return isOmBreak(objbaseArray.SearchOM(name));
 }
 
-int cScenario::isOmBreak(u64 name) {
+bool cScenario::isOmBreak(u64 name) {
     return isOmBreak(objbaseArray.SearchOM(name));
 }
 
-int cScenario::isOmBreak(u16 room, const char *name) {
+bool cScenario::isOmBreak(u16 room, const char *name) {
     return g_RoomSave.isOmBreak(room, nameToU64(name));
 }
 
-int cScenario::isOmBreak(u16 room, u64 name) {
+bool cScenario::isOmBreak(u16 room, u64 name) {
     return g_RoomSave.isOmBreak(room, name);
 }
 

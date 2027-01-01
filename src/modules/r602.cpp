@@ -52,7 +52,7 @@ static void taskBattle() {
     }
     displayScrollLayer(LAYER_END_GATE, false);
     cEmWrap boss(0);
-    while (boss.isDead() != 1) {
+    while (boss.isDead() != true) {
         Sce()->sleep(1);
     }
     Event.playStartWait(0x26);

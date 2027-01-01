@@ -67,19 +67,19 @@ void cR407::checkEmSet() {
     cEmWrap em4(5);
     while (1) {
         u32 deadNum = 0;
-        if (em0.isDead() == 1) {
+        if (em0.isDead() == true) {
             deadNum++;
         }
-        if (em1.isDead() == 1) {
+        if (em1.isDead() == true) {
             deadNum++;
         }
-        if (em2.isDead() == 1) {
+        if (em2.isDead() == true) {
             deadNum++;
         }
-        if (em3.isDead() == 1) {
+        if (em3.isDead() == true) {
             deadNum++;
         }
-        if (em4.isDead() == 1) {
+        if (em4.isDead() == true) {
             deadNum++;
         }
         if (deadNum >= 3) {

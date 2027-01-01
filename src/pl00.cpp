@@ -11279,10 +11279,10 @@ void pl00::clearMotionCam(u32 keep, u32 force) {
     CamManager.setPlCamera(0);
 }
 
-int pl00::ckMotionCam() {
-    int ret = 0;
+bool pl00::ckMotionCam() {
+    bool ret = false;
     if (m_PlFlag & PLFLAG_PARTS_CAM) {
-        ret = 1;
+        ret = true;
     }
     return ret;
 }
@@ -14678,21 +14678,21 @@ int pl00::CkSubScreen() {
     }
 }
 
-int pl00::isEventStartOk() {
+bool pl00::isEventStartOk() {
     if (m_PlFlag & PLFLAG_EVENT_OK) {
-        return 1;
+        return true;
     }
     if (m_Rno0 != R0_MOVE) {
-        return 0;
+        return false;
     }
     switch (m_Rno1) {
     default:
-        return 0;
+        return false;
     case 0:
     case 1:
     case 2:
     case 3:
-        return 1;
+        return true;
     }
 }
 
@@ -15001,7 +15001,7 @@ bool pl00::isPl03() {
 }
 
 void pl00::changePl03(int on) {
-    pl03 *pl = g_EmManage.m_pPl03;
+    pl03 *pPl = g_EmManage.m_pPl03;
     m_MutekiTime = 15.0f;
     SetEffectPos(eEffDataType_Em52, eEffId_0B, 0, *m_pPos, 1.0f, -1);
     Snd.SeCall(SE_BLK_ROOM, 209, *this, 0, 0, 0, 0);
@@ -15021,18 +15021,18 @@ void pl00::changePl03(int on) {
         calcParts();
         m_IK.InverseKinematics(this);
         calcWorldParts();
-        if (pl) {
-            pl->change(0);
+        if (pPl) {
+            pPl->change(0);
         }
         break;
     case 1:
-        if (pl) {
+        if (pPl) {
             m_PlFlag &= ~PLFLAG_PL03;
             clearMotionCam(0, 0);
             clearActionButton();
             m_ModelFlag |= MODEL_NO_CLIP_OUT;
-            pl->change(1);
-            pl->m_MutekiTime = 15.0f;
+            pPl->change(1);
+            pPl->m_MutekiTime = 15.0f;
         }
         break;
     }

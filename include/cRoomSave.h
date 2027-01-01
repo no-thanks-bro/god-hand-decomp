@@ -116,8 +116,8 @@ public:
     void systemInit();
     void setRoom(u16 room);
     void setOmBreak(u64 name); /* the object is broken from now on */
-    int isOmBreak(u64 name);
-    int isOmBreak(u16 room, u64 name); /* only for a room of the same stage */
+    bool isOmBreak(u64 name);
+    bool isOmBreak(u16 room, u64 name); /* only for a room of the same stage */
     void setEmNum(u32 num);
     u32 getEmNum();
     void initEm(u32 num, const EM_SET *pSet);

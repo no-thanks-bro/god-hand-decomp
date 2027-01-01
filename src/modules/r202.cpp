@@ -80,7 +80,7 @@ static void taskBattle() {
     g_RoomSave.getFree(FREE_BATTLE) = 1;
     Sce()->sleep(1);
     cEmWrap boss(0);
-    while (boss.isDead() != 1) {
+    while (boss.isDead() != true) {
         Sce()->sleep(1);
     }
     Sce()->sleep(30);

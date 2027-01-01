@@ -433,13 +433,13 @@ void cSnd::FadeOutRoom() {
     ClearRoomData();
 }
 
-int cSnd::IsRoomSilent() {
-    int silent = m_pSeTop == 0;
+bool cSnd::IsRoomSilent() {
+    bool silent = m_pSeTop == 0;
     for (cBgm *p = m_pBgmTop; p; p = p->m_pNext) {
         if (p->isOpen() && !p->isPause()) {
             if (p->m_Flag & cBgm::FLAG_STOP) {
                 if (!(p->m_Flag & cBgm::FLAG_SUSPEND)) {
-                    silent = 0;
+                    silent = false;
                 }
             }
         }

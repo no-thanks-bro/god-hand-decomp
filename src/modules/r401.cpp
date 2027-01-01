@@ -47,7 +47,7 @@ void cR401::checkBattle() {
     cEmWrap em1(1);
 
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
-        while (g_SceAt.isHit(AT_OPENING, SCE_HIT_IN) != 1) {
+        while (g_SceAt.isHit(AT_OPENING, SCE_HIT_IN) != true) {
             em2.setMutekiTimer(2.0f);
             Sce()->sleep(1);
         }
@@ -65,7 +65,7 @@ void cR401::checkBattle() {
     }
     getCockpit()->m_MiddleBoss.m_Flag |= cCockMiddleBoss::FLAG_SHOW;
     Snd.SetBgmState(BGM_STATE_1);
-    while (boss.isDead() != 1) {
+    while (boss.isDead() != true) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;

@@ -102,25 +102,25 @@ void cRoomSave::setOmBreak(u64 name) {
     }
 }
 
-int cRoomSave::isOmBreak(u64 name) {
+bool cRoomSave::isOmBreak(u64 name) {
     if (name == 0) {
-        return 0;
+        return false;
     }
     for (u32 i = 0; i < ROOM_SAVE::OM_NUM; i++) {
         if (m_pSave->m_Om[i].m_Name == name) {
             return (m_pSave->m_Om + i)->m_Break == 1;
         }
     }
-    return 0;
+    return false;
 }
 
-int cRoomSave::isOmBreak(u16 room, u64 name) {
+bool cRoomSave::isOmBreak(u16 room, u64 name) {
     if (Sys.m_Stage != room >> 8) {
-        return 0;
+        return false;
     }
     ROOM_SAVE *pSave = m_pSave;
     setRoom(room);
-    int result = isOmBreak(name);
+    bool result = isOmBreak(name);
     m_pSave = pSave;
     return result;
 }

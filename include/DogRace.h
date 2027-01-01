@@ -2,6 +2,7 @@
 #ifndef DOGRACE_H
 #define DOGRACE_H
 
+#include "cSceAtManager.h"
 #include "types.h"
 #include "DogRaceDog.h"
 #include "DogRaceId.h"
@@ -95,6 +96,8 @@ public:
     void Initialize();
     void init();
     void release();
+    /* GUESS: the name */
+    bool isInFront() { return g_SceAt.isHit(m_AtNo, SCE_HIT_IN); }
     void SetActBtn();
     static int startTask(DogRace *pRace);
     static void mainTask(DogRace *pRace);

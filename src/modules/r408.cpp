@@ -82,7 +82,7 @@ void cR408::roomExitFunc() {
 void cR408::checkEvent() {
     g_CollScr.SetCollEnable("crenpas", false);
     g_CollScr.SetCollEnable("hg_la3", true);
-    while (g_SceAt.isHit(AT_EVENT, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EVENT, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     while (!Sce()->isEventStartOk()) {
@@ -115,7 +115,7 @@ void cR408::checkEvent() {
     Sce()->taskExec(cR408::checkEventEmSet, -1);
     cEm00 *pEnemy = 0;
     while (1) {
-        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_WOMAN_DEAD) && woman.isDead() == 1) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_WOMAN_DEAD) && woman.isDead() == true) {
             bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_WOMAN_DEAD);
             for (u32 i = 0; i < EM_NUM; i++) {
                 cEmWrap em(EmNo[i]);
@@ -202,7 +202,7 @@ void cR408::checkEventEmSet() {
     u32 i = 0;
     while (1) {
         cEmWrap em(EmNo[i]);
-        if (em.isDead() == 1 || (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BRIDGE)) {
+        if (em.isDead() == true || (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BRIDGE)) {
             if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BRIDGE)) {
                 Sce()->sleep(80);
             } else {

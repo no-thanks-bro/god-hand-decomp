@@ -122,7 +122,7 @@ static void taskBattle() {
     } while (alpha < 1.0f);
     setAlphaScrollLayer(LAYER_BATTLE, 1.0f);
     cEmWrap boss(0);
-    while (boss.isDead() != 1) {
+    while (boss.isDead() != true) {
         Sce()->sleep(1);
     }
     Sce()->taskExec(taskClear, -1);

@@ -91,7 +91,7 @@ static void checkBattle() {
     }
     Sce()->sleep(1);
     cEmWrap boss(0);
-    while (boss.isDead() != 1) {
+    while (boss.isDead() != true) {
         Sce()->sleep(1);
     }
     Sce()->taskExec(startEvent14, -1);
@@ -138,7 +138,7 @@ static void startEvent14() {
 }
 
 static void checkTrap() {
-    while (g_SceAt.isHit(AT_TRAP, SCE_HIT_IN) != 1 || g_EmManage.CkPlCatched() || g_EmManage.m_SlotWait > 0) {
+    while (g_SceAt.isHit(AT_TRAP, SCE_HIT_IN) != true || g_EmManage.CkPlCatched() || g_EmManage.m_SlotWait > 0) {
         Sce()->sleep(1);
     }
     cEmWrap em0(0); /* not used */
@@ -180,7 +180,7 @@ static void checkTrap() {
 static void checkTrapBattle() {
     cEmWrap em1(1);
     cEmWrap em2(2);
-    while (em1.isDead() != 1 || em2.isDead() != 1) {
+    while (em1.isDead() != true || em2.isDead() != true) {
         Sce()->sleep(1);
     }
     Sce()->sleep(15);

@@ -76,11 +76,11 @@ void R006Move() {
         em.setMutekiTimer(100.0f);
         cVec pos = em.getPos();
         Room()->m_KeeperMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        if ((u8)g_SceAt.isHit(Room()->m_Slot1.m_AtNo, SCE_HIT_IN)) {
+        if (Room()->m_Slot1.isInFront()) {
             Room()->m_Slot1.SetActBtn();
         }
     } else {
-        if ((u8)g_SceAt.isHit(Room()->m_Slot2.m_AtNo, SCE_HIT_IN)) {
+        if (Room()->m_Slot2.isInFront()) {
             Room()->m_Slot2.SetActBtn();
         }
     }

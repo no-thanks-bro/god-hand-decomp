@@ -504,7 +504,7 @@ static void setPlace() {
 /* as many enemies come as are dead, four at most */
 static void taskEmAdd() {
     Sce()->sleep(1);
-    while (g_SceAt.isHit(AT_EM_ADD, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EM_ADD, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EM_ADD;

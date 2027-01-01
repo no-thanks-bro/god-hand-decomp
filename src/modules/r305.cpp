@@ -173,7 +173,7 @@ void R305Move() {
 /* a message, as long as the enemy lives */
 static void taskMess() {
     cEmWrap em(0);
-    if (em.isDead() == 1) {
+    if (em.isDead() == true) {
         g_SceAt.AtDataReset(AT_MESS);
         Sce()->exit();
     }

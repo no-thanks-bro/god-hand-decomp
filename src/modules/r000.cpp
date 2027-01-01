@@ -220,8 +220,7 @@ void R000Move() {
             }
         }
     }
-    u8 isHit = g_SceAt.isHit(Room()->m_AtNo, SCE_HIT_IN);
-    if (isHit) {
+    if (Room()->isInFront()) {
         Room()->SetActBtn();
     }
     checkShop();

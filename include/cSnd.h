@@ -320,7 +320,7 @@ public:
     void InitRoom();
     void StartRoom();
     void FadeOutRoom();
-    int IsRoomSilent(); /* 1: all sounds of the room have ended */
+    bool IsRoomSilent(); /* all sounds of the room have ended */
     void EndRoom();
     int CheckSeArea(f32 *pos);
     void MoveVol();

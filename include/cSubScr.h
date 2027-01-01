@@ -5,7 +5,6 @@
 #include "types.h"
 #include "vec.h"
 
-#include "types.h"
 #include "classFADE.h"
 #include "cSubScrBase.h"
 #include "cSubScrBonus.h"

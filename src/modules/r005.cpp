@@ -35,7 +35,7 @@ void R005Init() {
 }
 
 void R005Move() {
-    if (!(u8)g_SceAt.isHit(Room()->m_AtNo, SCE_HIT_IN)) {
+    if (!Room()->isInFront()) {
         return;
     }
     Room()->SetActBtn();

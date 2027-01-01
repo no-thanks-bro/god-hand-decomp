@@ -41,7 +41,7 @@ int cOmSetParam::setOmData(void *pData) {
         int group;
         if (m_pFile->version >= 2) {
             name = pSet->m_SaveName;
-            if (RoomSave().isOmBreak(name) == 1) {
+            if (RoomSave().isOmBreak(name) == true) {
                 CollScr().SetCollEnable(pSet->m_ScrName, false);
                 continue;
             }

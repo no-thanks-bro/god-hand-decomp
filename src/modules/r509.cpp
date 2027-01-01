@@ -61,7 +61,7 @@ void cR509::Move() {
 
 void cR509::Trig7_8Task() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_SAVED)) {
-        while (g_SceAt.isHit(AT_SCENE, SCE_HIT_IN) != 1) {
+        while (g_SceAt.isHit(AT_SCENE, SCE_HIT_IN) != true) {
             Sce()->sleep(1);
         }
         Sce()->waitEventStartOk();
@@ -74,7 +74,7 @@ void cR509::Trig7_8Task() {
         Sce()->waitCam();
         Sce()->endSoftEvent();
     }
-    while (g_SceAt.isHit(AT_EM_0, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EM_0, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     {
@@ -83,7 +83,7 @@ void cR509::Trig7_8Task() {
         em0.setGoto(cVec(-9.6f, 4.86f, 56.5f), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
         em1.setGoto(cVec(-9.6f, 4.86f, 54.5f), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     }
-    while (g_SceAt.isHit(AT_EM_1, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EM_1, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     cEmWrap em(17);
@@ -92,7 +92,7 @@ void cR509::Trig7_8Task() {
 }
 
 void cR509::Trig10Task() {
-    while (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_SAVED;

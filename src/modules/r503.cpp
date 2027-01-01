@@ -107,7 +107,7 @@ void cR503::Trig2Task() {
         cVec(-22.88f, 1.97f, -19.19f)
     };
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_ENEMIES)) {
-        while (g_SceAt.isHit(AT_ENEMIES, SCE_HIT_IN) != 1 || CoreSave.getKeyNum() <= 0) {
+        while (g_SceAt.isHit(AT_ENEMIES, SCE_HIT_IN) != true || CoreSave.getKeyNum() <= 0) {
             Sce()->sleep(1);
         }
         Sce()->waitEventStartOk();
@@ -159,7 +159,7 @@ void cR503::DoorTask(cR503 *pRoom) {
 }
 
 void cR503::Trig6Task() {
-    while (g_SceAt.isHit(AT_GOTO, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_GOTO, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     cEmWrap em0(0);
@@ -172,7 +172,7 @@ void cR503::Trig6Task() {
 }
 
 void cR503::KeyTask() {
-    while (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CHECK_POINT;

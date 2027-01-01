@@ -18,9 +18,9 @@
 
 cSceAtManager g_SceAt;
 
-int cSceHitArea::HitCheck(const cVec &pos, int ckEnable) {
+bool cSceHitArea::HitCheck(const cVec &pos, int ckEnable) {
     if (ckEnable == 1 && !(m_Flag & FLAG_ENABLE)) {
-        return 0;
+        return false;
     }
     switch (m_Flag & KIND_MASK) {
     case KIND_QUAD:
@@ -30,15 +30,15 @@ int cSceHitArea::HitCheck(const cVec &pos, int ckEnable) {
     case KIND_SPHERE:
         return hitCheckSphere(pos);
     }
-    return 0;
+    return false;
 }
 
-int cSceHitArea::hitCheckQuad(const cVec &pos) {
+bool cSceHitArea::hitCheckQuad(const cVec &pos) {
     if (pos.y < m_Low) {
-        return 0;
+        return false;
     }
     if (pos.y > m_High) {
-        return 0;
+        return false;
     }
     f32 px = pos.x - m_Corner[0].x;
     f32 pz = pos.z - m_Corner[0].z;
@@ -47,10 +47,10 @@ int cSceHitArea::hitCheckQuad(const cVec &pos) {
     f32 bx = m_Corner[3].x - m_Corner[0].x;
     f32 bz = m_Corner[3].z - m_Corner[0].z;
     if (ax * pz > az * px) {
-        return 0;
+        return false;
     }
     if (bx * pz < bz * px) {
-        return 0;
+        return false;
     }
     f32 cx = m_Corner[2].x - m_Corner[0].x;
     f32 cz = m_Corner[2].z - m_Corner[0].z;
@@ -61,36 +61,36 @@ int cSceHitArea::hitCheckQuad(const cVec &pos) {
     bx -= cx;
     bz -= cz;
     if (ax * pz < az * px || bx * pz > bz * px) {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
-int cSceHitArea::hitCheckCircle(const cVec &pos) {
+bool cSceHitArea::hitCheckCircle(const cVec &pos) {
     if (pos.y < m_Low) {
-        return 0;
+        return false;
     }
     if (pos.y > m_High) {
-        return 0;
+        return false;
     }
     f32 x = pos.x - m_Center.x;
     f32 z = pos.z - m_Center.z;
     f32 r = m_Radius;
     if (fpuSqrt(x * x + z * z) > r) {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
-int cSceHitArea::hitCheckSphere(const cVec &pos) {
+bool cSceHitArea::hitCheckSphere(const cVec &pos) {
     f32 x = pos.x - m_Center.x;
     f32 y = pos.y - m_Low;
     f32 z = pos.z - m_Center.z;
     f32 r = m_Radius;
     if (fpuSqrt(x * x + y * y + z * z) > r) {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 void cSceAtUnit::AtInit(eSceAt_id id, eAreaHitType hitType, eAreaTrgType trgType, eActType actType) {
@@ -148,7 +148,7 @@ void cSceAtUnit::getCenterPos(cVec &pos) {
     pos.y += 0.4f;
 }
 
-int cSceAtUnit::isHit(eScehitType type) {
+bool cSceAtUnit::isHit(eScehitType type) {
     u32 *flag = &m_HitFlag;
     switch (type) {
     case SCE_HIT_IN:
@@ -168,7 +168,7 @@ int cSceAtUnit::isHit(eScehitType type) {
     case SCE_HIT_EXEC:
         return bitCkTop(flag, HIT_BIT_EXEC);
     }
-    return 0;
+    return false;
 }
 
 void cSceAtManager::roomInit() {
@@ -705,7 +705,7 @@ int cSceAtManager::isHitFall(const cVec &pos, cVec *back) {
         if ((pUnit->m_Flag & cSceAtUnit::FLAG_ENABLE) && pUnit->m_Id == SCE_AT_FALL) {
             cArea area;
             getWorldArea(area, pUnit);
-            if (area.HitCheck(pos) == 1) {
+            if (area.HitCheck(pos) == true) {
                 if (back) {
                     back->x = pUnit->m_Pos[0];
                     back->y = pUnit->m_Pos[1];
@@ -724,7 +724,7 @@ int cSceAtManager::isHitAt13(const cVec &pos, cVec *back) {
         if (pUnit->m_Id == SCE_AT_13) {
             cArea area;
             getWorldArea(area, pUnit);
-            if (area.HitCheck(pos) == 1) {
+            if (area.HitCheck(pos) == true) {
                 if (back) {
                     back->x = pUnit->m_Pos[0];
                     back->y = pUnit->m_Pos[1];
@@ -746,7 +746,7 @@ int cSceAtManager::isHitAt12(const cVec &pos, cVec *center, f32 *radius) {
         if (pUnit->m_Id == SCE_AT_12) {
             cArea area;
             getWorldArea(area, pUnit);
-            if (area.HitCheck(pos) == 1) {
+            if (area.HitCheck(pos) == true) {
                 if (center) {
                     pUnit->getCenterPos(*center);
                 }
@@ -870,10 +870,10 @@ void cSceAtManager::getCenterPos(u16 no, cVec &pos) {
     }
 }
 
-int cSceAtManager::isHit(u32 no, eScehitType type) {
+bool cSceAtManager::isHit(u32 no, eScehitType type) {
     cSceAtUnit *pUnit = getUnit(no);
     if (!pUnit) {
-        return 0;
+        return false;
     }
     return pUnit->isHit(type);
 }
@@ -900,7 +900,7 @@ int cSceAtManager::getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY) {
         cVec checkPos(pos);
         cArea area;
         getWorldArea(area, pUnit);
-        if (area.HitCheck(checkPos) != 1) {
+        if (area.HitCheck(checkPos) != true) {
             continue;
         }
         SCE_JUMP_FILE *pFile = (SCE_JUMP_FILE *)SearchData(Sys.m_pRoomData, "JMP", 0);

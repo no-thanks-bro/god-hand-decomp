@@ -98,7 +98,7 @@ void cOm1f::R0_wait() {
 }
 
 void cOm1f::checkHit() {
-    if (m_pDamageGive && g_HeatSys.m_HeatMode && m_pDamageGive->isHit(Getplayer()) == 1) {
+    if (m_pDamageGive && g_HeatSys.m_HeatMode && m_pDamageGive->isHit(Getplayer()) == true) {
         setRno(this, R0_BREAK, 0, 0, 0);
         bitOn(m_OmStat, OM_STAT_BREAK);
     }

@@ -133,7 +133,7 @@ void cR409::checkDevilEvent(cEmWrap *pEm) {
 
     while (1) {
         em = Room()->getDevilEm();
-        if (em && em->CkDevilEvent() == 1) {
+        if (em && em->CkDevilEvent() == true) {
             break;
         }
         Sce()->sleep(1);
@@ -224,13 +224,13 @@ void cR409::initFence() {
 }
 
 void cR409::checkFence0() {
-    while (g_SceAt.isHit(AT_FENCE0, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_FENCE0, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_FENCE0;
     Sce()->taskExec((void *)closeFence, 0, -1);
     Sce()->sleep(40);
-    while (Sce()->isEventStartOk() != 1) {
+    while (Sce()->isEventStartOk() != true) {
         Sce()->sleep(1);
     }
     cEmWrap em0(0);
@@ -315,11 +315,11 @@ void cR409::checkFence0() {
     em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
     em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
     em3.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
-    while (getEmNum() != 0 || Sce()->isEventStartOk() != 1) {
+    while (getEmNum() != 0 || Sce()->isEventStartOk() != true) {
         Sce()->sleep(1);
     }
     Sce()->sleep(10);
-    while (getEmNum() != 0 || Sce()->isEventStartOk() != 1) {
+    while (getEmNum() != 0 || Sce()->isEventStartOk() != true) {
         Sce()->sleep(1);
     }
     em0.m_No = 4;
@@ -411,14 +411,14 @@ void cR409::checkFence0() {
 }
 
 void cR409::checkFence1() {
-    while (g_SceAt.isHit(AT_FENCE1, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_FENCE1, SCE_HIT_IN) != true) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_FENCE1;
     Room()->createBombWork();
     Sce()->taskExec((void *)closeFence, (void *)1, -1);
     Sce()->sleep(40);
-    while (Sce()->isEventStartOk() != 1) {
+    while (Sce()->isEventStartOk() != true) {
         Sce()->sleep(1);
     }
     CoreSave.m_pSave->m_Flag |= 0x8000;
@@ -458,7 +458,7 @@ void cR409::checkFence1() {
         Sce()->endSoftEvent();
         em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
-        while (getEmNum() != 0 || Sce()->isEventStartOk() != 1) {
+        while (getEmNum() != 0 || Sce()->isEventStartOk() != true) {
             Room()->checkBomb();
             Sce()->sleep(1);
         }

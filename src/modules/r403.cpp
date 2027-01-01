@@ -56,7 +56,7 @@ void R403Move() {
 void cR403::checkBattle() {
     displayScrollLayer(LAYER_BATTLE, false);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
-        while (g_SceAt.isHit(AT_BATTLE, SCE_HIT_IN) != 1) {
+        while (g_SceAt.isHit(AT_BATTLE, SCE_HIT_IN) != true) {
             Sce()->sleep(1);
         }
         while (!Sce()->isEventStartOk()) {
@@ -89,7 +89,7 @@ void cR403::checkBattle() {
         Sce()->sleep(1);
     } while (alpha < 1.0f);
     setAlphaScrollLayer(LAYER_BATTLE, 1.0f);
-    while (!(em0.isDead() == 1 && em1.isDead() == 1 && em2.isDead() == 1 && Sce()->isEventStartOk() == 1)) {
+    while (!(em0.isDead() == true && em1.isDead() == true && em2.isDead() == true && Sce()->isEventStartOk() == true)) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;

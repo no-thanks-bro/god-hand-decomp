@@ -147,10 +147,10 @@ public:
         KIND_MASK = 6
     };
 
-    int HitCheck(const cVec &pos, int ckEnable);
-    int hitCheckQuad(const cVec &pos);
-    int hitCheckCircle(const cVec &pos);
-    int hitCheckSphere(const cVec &pos);
+    bool HitCheck(const cVec &pos, int ckEnable);
+    bool hitCheckQuad(const cVec &pos);
+    bool hitCheckCircle(const cVec &pos);
+    bool hitCheckSphere(const cVec &pos);
 
     union {
         cArea::Point m_Corner[cArea::CORNER_NUM]; /* 0x00 */
@@ -198,7 +198,7 @@ public:
     void onDisable();
     int isEnable();
     void getCenterPos(cVec &pos);
-    int isHit(eScehitType type);
+    bool isHit(eScehitType type);
 
     u32 m_Tag;            /* 0x00 the next unit or list, the highest bit: it is a unit */
     cArea m_Area;         /* 0x04 */
@@ -323,7 +323,7 @@ public:
     int SetDisable(cSceAtUnit *pUnit);
     int SetDisable(u16 no);
     void getCenterPos(u16 no, cVec &pos);
-    int isHit(u32 no, eScehitType type);
+    bool isHit(u32 no, eScehitType type);
     cSceAtUnit *getJumpPointAt(u32 no);
     int getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY);
     void initUnit();

@@ -64,12 +64,12 @@ void *cDataManager::loadWait(eObjId id, cHeap &heap, bool use) {
     return pData;
 }
 
-int cDataManager::isLoaded(eObjId id) {
+bool cDataManager::isLoaded(eObjId id) {
     int no = getNo(id);
     if (no >= 0) {
         return m_pHolder[no].isLoaded();
     }
-    return 0;
+    return false;
 }
 
 void *cDataManager::seeDataAddress(eObjId id) {
