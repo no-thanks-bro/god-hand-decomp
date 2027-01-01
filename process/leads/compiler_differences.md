@@ -3,7 +3,55 @@
 Copies: **E** = the pattern `extzv` never used (`stl_sort.md`), **1** = late loads, **2** = one constant of two widths (`late_loads.md`), **12** both, **12E** all three. Made by `process/tools/no_extzv.py`, used through `CC_CONFIG` only.
 
 **In short.** E could not be refuted: seven functions of one file, and no source or option was found that gives them with build 1.36. It is one cause in one file, so the terms of `CLAUDE.md` 4 ("many functions of different files") are not met.
-Rule 2 has one function without a known form (`fileLoad`), rule 1 has none. Everything else has a form for build 1.36 and would only become more natural.
+With the marked forms (FAKE) everything but the seven matches with build 1.36; three functions for rule 1 and three for rule 2 have no unmarked one. Newest and most complete: the third reader, below.
+
+## Third reader, 1 January 2027: which original build, and the evidence by file
+
+**Verdict on the terms of `CLAUDE.md` 4 ("no original build gives the game's code, shown on many functions of different files"), each difference for itself: E no, rule 1 no, rule 2 no.** What speaks for and against stands below; nothing new to write in C++ came out of it.
+
+1. **No original build at hand is the game's.** New: 2.95.2 build 2.74 and 2.95.3 build 1.07 (`ps2_compilers.tar.xz` of the same collection, 4,669,488 bytes, sha256 `f337a65a4fbab5cf0e335efe266dcbc7cf69b19c665c6b3a8924736df151a02a`; `cc1plus.exe` sha1 `03fcee9f..`, `a8fbffac..`;
+   its other three SN builds have the same compiler programs as ours). The collection lists no other build of 2.95.
+
+   | build | the seven of `sort()` | `atexit` | `printf` | `$ra` saved with | the eight files of point 6, plain forms |
+   | --- | --- | --- | --- | --- | --- |
+   | 2.73a, 2.74, 1.07 | 47 to 88%, `ld` | 66.7% | 68.0% | `sq` | 89 of 224 |
+   | 1.14 | 47 to 88%, `ld` | 66.7% | 68.0% | `sq` | 93 of 222 (with `-fbyte-bool`; without 89 of 224) |
+   | 1.36 | 83 to 95%, `ld` | 82.1% | 72.0% | `sd`, as the game | 208 of 224 |
+   | 1.36 with E / rule 1 / rule 2 off / all three | MATCH / - / - / MATCH | rule 1 off: MATCH | rule 1 off: MATCH | `sd` | 215 / 211 / 214 / 224 |
+
+2. **The makers changed none of the three places in any build we have.** The compiled functions were compared instruction for instruction over the five SN builds (2.73a to 1.36): `fixed_scalar_and_varying_struct_p`, `combine_movables` and `gen_extzv` are identical in all five,
+   `extract_bit_field` but for the line numbers that it gives `abort`. These show that `expmed.c` itself was edited: 22 lines more from 2.95.2 to 2.95.3, 6 more from 1.14 to 1.36, all in front of line 266 of the file; its functions down to `extract_bit_field` are the same in 1.14 and 1.36 all the same.
+   So none of this says that a later build lacks the three, and nothing ties them together: three files of the compiler, no common cause found.
+3. **The game's tools are not the package of build 1.36, and that is proven on many files, but for the assembler.** 395 loops in 307 functions of 145 files (main and modules, libraries not counted) are filled with `nop` to exactly 6 instructions. The assembler of 1.36 (1.9.25.758) and that of 1.14 (1.9.6.516)
+   fill to 7, that of 2.73a (1.8.19.316) not at all, and no option in its help speaks of it. `cc1plus.exe` of 1.36 is of November 2002. A later package, which the collection does not have, is likely; what its compiler does is not known.
+4. **E in other files: neither for nor against.** 192 samples (24 structures of 3 to 16 bytes and packed or bit-field members; passed by value from a pointer, a local, a result; returned, received, copied, read, written) with 1.36 and with E: 45 differ. What the pattern gives: `ld` of a place on the stack written in
+   smaller pieces (8 bytes), `lw` and a mask with 0xffffffff (4 bytes), `lwl; lwr` / `ldl; ldr` into a register for use (packed members). What E gives: pieces, each `dsll` and `or`. Structures of 3, 5, 6, 7 bytes, returning, receiving, copying and the store side (`insv`) are the same with both: they can decide nothing.
+   Search of main and all 81 modules:
+
+   | picture | places | what they are |
+   | --- | --- | --- |
+   | `ld` of a place on the stack written in smaller pieces, no copy | 0 | |
+   | word with the mask 0xffffffff | 0 | |
+   | `lwl; lwr`, `ldl; ldr` for use | 2 | 0x322138 and the same function in `McPort`: the runtime library, another compiler (`$s0` saved with `sd`) |
+   | `swl; swr`, `sdl; sdr` of a value (`insv`) | 0 | |
+   | pieces of 4 + 4 bytes from the stack | 8 | the seven, and `Gp_draw_fan` (0x15c410): x and y put into a packet by the source, matches with both |
+   | pieces of 1 or 2 bytes, 4 in all, in game code | 3 | `codeEffect`, `isSeqData`, `classFADE::move`: `sll`, so written out in the source (E gives `dsll`); match with both |
+   | pieces of 2 or 3 bytes in game code | 5 | `cModel` (2), `IK`, `cSeData`, `GetNewFile` of `McPort`: sizes for which both are the same |
+   | the same in libraries | 27 | all `sll`, other compilers (but 2 bytes in the runtime library, twice) |
+
+   The game never passes another structure of 8 or 4 bytes with a smaller alignment by value and never reads a packed member. The C library has no such place either, so it says something about rule 1 only.
+5. **Places that exclude something** (507 files, 8,706 matched functions, each rule alone): E none, rule 2 none (every function keeps its match). Rule 1: one, `R021Init` (79.52% without the rule): three stores through the plain `pRoom` with one load; with an inline member function for the three it matches with both.
+6. **The marked places were measured again, independently of `odd_forms.md`; all its numbers are right.** Plain forms, one rule off:
+
+   | difference | functions without an unmarked form for 1.36 | other functions that are plain only without the rule |
+   | --- | --- | --- |
+   | E | 7 in 1 file (`cGameObj.cpp`), one type, one header of the library; no form at all | none |
+   | rule 1 | 3 in 3 files: `moveMovie` (`cSubScr.cpp`), `cActionButton::move` (`cOtTag.cpp`), `_S_chunk_alloc` (`debugParam.cpp`, from `stl_alloc.h`) | 176 in 89 files with plain variables for the getters (8,680 compared; 7 with neither, 1 only with the rule); `atexit` and `printf` of the C library |
+   | rule 2 | 3 in 3 files: `fileLoad` (`cMcBoot.cpp`), `checkLineSolid` (`cCollisionScroll.cpp`), `ElectricTask` (`r505.cpp`) | 3 in 1 file (`CustomIDWork.cpp`) |
+
+   With all three off every function of the eight files matches in plain form (224 of 224); no function needs two of them.
+7. **Why three times no.** E: many functions, but one file and one cause. Rule 2: six functions of four files, all of them with a form for 1.36, natural or not. Rule 1: the only one with many functions in many files, but 1.36 gives the game's code for all of them, through references; only the two C functions, which cannot use
+   references, have no form, and their text is from memory. That the variables were plain is the likelier source, not a proven one. New evidence would be a later build with its own assembler; then compare `cGameObj.cpp`, `atexit` and the loops of 6 first.
 
 ## Proven (measured, or read in the program)
 
