@@ -169,7 +169,7 @@ The spellings: value, reference, macro, one variable or a new one per step, five
 
 ### Third look at the remainder (1 January 2027, a fresh agent): not possible with the allowed helpers, and the reason is simple
 
-23 more forms of each function with `fpuFraction`, `fpuTruncate`, `ftoi` and `itof` around an ordinary division and product (4 of them with the fraction or the pair in another text, as a test): value, reference, macro, locals, one variable, set in place, a step in a loop that runs once.
+23 more forms of each function (one of `Move` did not compile) with `fpuFraction`, `fpuTruncate`, `ftoi` and `itof` around an ordinary division and product (5 of them with the fraction or the pair in another text, as a test): value, reference, macro, locals, one variable, set in place, a step in a loop that runs once.
 Best `Move` 94.44 (in place through a reference, one store too many), `MoveScroll` 96.48 (`q - fpuTruncate(q)`, also in the loop that runs once: there only registers differ).
 - **Why none can match:** the game has the whole number and the fraction both in `$f0` (`cvt.s.w $f0, $f0; sub.s $f0, $f1, $f0`). `fpuTruncate` and `fpuFraction` name `$f0` as used up, so the compiler never puts their result there. Shown by `f32 f(f32 x) { return fpuFraction(x); }`,
   which has to return in `$f0`: `sub.s $f12, $f12, $f0; mov.s $f0, $f12`. Without that name the 11 other places break. `ftoi` and `itof` go through a general register. So spelling, types of members and callees or flags cannot help; `member_variants.py` and `callee_types.py` were not run for this reason.
